@@ -36,36 +36,36 @@ const subjectsByGrade: Record<number, Subject[]> = {
   7: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
   8: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
   9: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-  10: ['English', 'Maths', 'Science', 'Social Studies', 'LifeSkills', 'Communication'],
+  10: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
 };
 
 
 export default function CoursePage() {
-    const allCourses = useMemo(() => {
-        const courses: Course[] = [];
-        const enrolledCourses = [
-            { grade: 3, board: 'State Board' },
-            { grade: 5, board: 'NIOS' },
-        ];
-        const placeholderImage = PlaceHolderImages.find(img => img.id === 'learn-phrases');
+  const allCourses = useMemo(() => {
+    const courses: Course[] = [];
+    const enrolledCourses = [
+        { grade: 3, board: 'State Board' as Board },
+        { grade: 5, board: 'NIOS' as Board },
+    ];
+    const placeholderImage = PlaceHolderImages.find(img => img.id === 'learn-phrases');
 
-        for (const board of boards) {
-            for (let grade = 1; grade <= 10; grade++) {
-                 const isEnrolled = enrolledCourses.some(c => c.grade === grade && c.board === board);
-                courses.push({
-                    id: `${board.toLowerCase().replace(' ', '-')}-grade-${grade}`,
-                    grade,
-                    board,
-                    subjects: subjectsByGrade[grade] || [],
-                    isEnrolled,
-                    progress: isEnrolled ? Math.floor(Math.random() * 80) + 10 : 0,
-                    imageUrl: placeholderImage?.imageUrl || 'https://picsum.photos/seed/course/600/400',
-                    imageHint: placeholderImage?.imageHint || 'learning',
-                });
-            }
+    for (const board of boards) {
+        for (let grade = 1; grade <= 10; grade++) {
+             const isEnrolled = enrolledCourses.some(c => c.grade === grade && c.board === board);
+            courses.push({
+                id: `${board.toLowerCase().replace(' ', '-')}-grade-${grade}`,
+                grade,
+                board,
+                subjects: subjectsByGrade[grade] || [],
+                isEnrolled,
+                progress: isEnrolled ? Math.floor(Math.random() * 80) + 10 : 0,
+                imageUrl: placeholderImage?.imageUrl || 'https://picsum.photos/seed/course/600/400',
+                imageHint: placeholderImage?.imageHint || 'learning',
+            });
         }
-        return courses;
-    }, []);
+    }
+    return courses;
+  }, []);
     
   const [boardFilter, setBoardFilter] = useState<Board | 'All'>('All');
 
