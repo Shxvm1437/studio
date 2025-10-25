@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { useFormState } from 'react-dom';
-import { samvednaAssist, SamvednaAssistOutput } from '@/ai/flows/chatbot';
+import { useState, useRef, useEffect, useTransition } from 'react';
+import { samvednaAssist } from '@/ai/flows/chatbot';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -16,54 +15,12 @@ type Message = {
   content: string;
 };
 
-type State = {
-  data: SamvednaAssistOutput | null;
-  error: string | null;
-};
-
-const initialState: State = {
-  data: null,
-  error: null,
-};
-
-async function formAction(_prevState: State, formData: FormData): Promise<State> {
-  const message = formData.get('message') as string;
-
-  if (!message) {
-    return { data: null, error: 'Message cannot be empty.' };
-  }
-
-  try {
-    const result = await samvednaAssist({ message });
-    return { data: result, error: null };
-  } catch (e: any) {
-    return { data: null, error: e.message || 'An unknown error occurred.' };
-  }
-}
-
 export default function ChatbotPage() {
-  const [state, action] = useFormState(formAction, initialState);
   const [messages, setMessages] = useState<Message[]>([]);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
-
-  useEffect(() => {
-    if (state.error) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: state.error,
-      });
-      // Restore the last user message if there was an error
-      setMessages(prev => prev.slice(0, -1));
-      setIsSubmitting(false);
-    } else if (state.data?.response) {
-      setMessages(prev => [...prev, { role: 'assistant', content: state.data!.response }]);
-      setIsSubmitting(false);
-    }
-  }, [state, toast]);
 
   useEffect(() => {
     // Scroll to the bottom when messages change
@@ -73,7 +30,7 @@ export default function ChatbotPage() {
         viewport.scrollTop = viewport.scrollHeight;
       }
     }
-  }, [messages]);
+  }, [messages, isPending]);
 
   const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -83,12 +40,26 @@ export default function ChatbotPage() {
     if (!message.trim()) return;
 
     setMessages(prev => [...prev, { role: 'user', content: message }]);
-    setIsSubmitting(true);
     formRef.current?.reset();
-    
-    // We need to pass a synthetic previous state to the action
-    const previousState: State = { data: null, error: null };
-    action(formData);
+
+    startTransition(async () => {
+      try {
+        const result = await samvednaAssist({ message });
+        if (result.response) {
+            setMessages(prev => [...prev, { role: 'assistant', content: result.response }]);
+        } else {
+            throw new Error("Received an empty response from the assistant.");
+        }
+      } catch (e: any) {
+        toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: e.message || 'An unknown error occurred.',
+        });
+        // Remove the optimistic user message if the call fails
+        setMessages(prev => prev.slice(0, -1));
+      }
+    });
   };
 
   return (
@@ -125,7 +96,7 @@ export default function ChatbotPage() {
                   )}
                 </div>
               ))}
-               {isSubmitting && (
+               {isPending && (
                 <div className="flex items-start gap-3">
                     <Avatar className="w-8 h-8 border">
                       <AvatarFallback><Bot size={18} /></AvatarFallback>
@@ -143,9 +114,9 @@ export default function ChatbotPage() {
                 name="message"
                 placeholder="Ask me anything..."
                 autoComplete="off"
-                disabled={isSubmitting}
+                disabled={isPending}
               />
-              <Button type="submit" size="icon" disabled={isSubmitting}>
+              <Button type="submit" size="icon" disabled={isPending}>
                 <Send className="w-4 h-4" />
                 <span className="sr-only">Send</span>
               </Button>

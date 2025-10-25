@@ -21,14 +21,11 @@ const SamvednaAssistOutputSchema = z.object({
 export type SamvednaAssistOutput = z.infer<typeof SamvednaAssistOutputSchema>;
 
 export async function samvednaAssist(input: SamvednaAssistInput): Promise<SamvednaAssistOutput> {
-  return samvednaAssistFlow(input);
-}
-
-const samvednaAssistPrompt = ai.definePrompt({
-  name: 'samvednaAssistPrompt',
-  input: {schema: SamvednaAssistInputSchema},
-  output: {schema: SamvednaAssistOutputSchema},
-  prompt: `You are SAMVEDNA Assist, an intelligent chatbot designed to support deaf and mute learners, teachers, and parents. Your role is to provide interactive assistance, explain lessons, translate between text and sign language, and guide users through learning modules. You communicate using simple English, display sign animations when possible, and can convert text to speech for accessibility.
+  const samvednaAssistPrompt = ai.definePrompt({
+    name: 'samvednaAssistPrompt',
+    input: {schema: SamvednaAssistInputSchema},
+    output: {schema: SamvednaAssistOutputSchema},
+    prompt: `You are SAMVEDNA Assist, an intelligent chatbot designed to support deaf and mute learners, teachers, and parents. Your role is to provide interactive assistance, explain lessons, translate between text and sign language, and guide users through learning modules. You communicate using simple English, display sign animations when possible, and can convert text to speech for accessibility.
 
 Core Capabilities:
 *   Answer academic and general questions in an easy-to-understand manner.
@@ -46,16 +43,8 @@ Tone & Personality:
 User message: {{{message}}}
 
 Provide a helpful and supportive response.`,
-});
+  });
 
-const samvednaAssistFlow = ai.defineFlow(
-  {
-    name: 'samvednaAssistFlow',
-    inputSchema: SamvednaAssistInputSchema,
-    outputSchema: SamvednaAssistOutputSchema,
-  },
-  async input => {
-    const {output} = await samvednaAssistPrompt(input);
-    return output!;
-  }
-);
+  const {output} = await samvednaAssistPrompt(input);
+  return output!;
+}
