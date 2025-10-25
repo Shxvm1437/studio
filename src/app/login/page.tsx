@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/logo";
+import { LogIn } from "lucide-react";
 
 export default function LoginPage() {
   return (
@@ -32,7 +33,7 @@ export default function LoginPage() {
               <Input id="password" type="password" required />
             </div>
             <Button type="submit" className="w-full" asChild>
-                <Link href="/dashboard">Login</Link>
+                <Link href="/dashboard"><LogIn className="mr-2 h-4 w-4" /> Login</Link>
             </Button>
             <Button variant="outline" className="w-full">
               Login with Google
