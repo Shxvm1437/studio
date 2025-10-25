@@ -10,12 +10,12 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const SamvednaAssistInputSchema = z.object({
+const SamvednaAssistInputSchema = z.object({
   message: z.string().describe('The user\'s message to the chatbot.'),
 });
 export type SamvednaAssistInput = z.infer<typeof SamvednaAssistInputSchema>;
 
-export const SamvednaAssistOutputSchema = z.object({
+const SamvednaAssistOutputSchema = z.object({
   response: z.string().describe('The chatbot\'s response.'),
 });
 export type SamvednaAssistOutput = z.infer<typeof SamvednaAssistOutputSchema>;
