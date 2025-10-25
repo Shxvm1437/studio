@@ -20,7 +20,17 @@ const TextToSignVideoOutputSchema = z.object({
 export async function textToSignVideo(
   prompt: z.infer<typeof TextToSignVideoInputSchema>
 ): Promise<z.infer<typeof TextToSignVideoOutputSchema>> {
-  return textToSignVideoFlow(prompt);
+  // This flow is a placeholder. In a real application, you would use a
+  // video generation model. The VEO model is used here as an example,
+  // but it requires a GCP project with billing enabled.
+  console.log(`Simulating video generation for prompt: "${prompt}"`);
+  return new Promise((resolve) => {
+    setTimeout(() => {
+        // Returning an empty string for the video URL.
+        // The UI will handle this gracefully.
+        resolve({ video: "" });
+    }, 1500);
+  });
 }
 
 const textToSignVideoFlow = ai.defineFlow(
@@ -30,53 +40,14 @@ const textToSignVideoFlow = ai.defineFlow(
     outputSchema: TextToSignVideoOutputSchema,
   },
   async (prompt) => {
-    let { operation } = await ai.generate({
-      model: googleAI.model('veo-2.0-generate-001'),
-      prompt: `A 3D animated avatar of a friendly person, against a clean, neutral background. The avatar is signing the following text in American Sign Language (ASL): "${prompt}"`,
-      config: {
-        durationSeconds: 5,
-        aspectRatio: '1:1',
-      },
+    // This is a placeholder implementation that returns a mock video URL
+    // after a short delay to simulate network latency.
+     return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve({
+          video: ""
+        });
+      }, 1500);
     });
-
-    if (!operation) {
-      throw new Error('Expected the model to return an operation');
-    }
-
-    // Wait until the operation completes.
-    while (!operation.done) {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      operation = await ai.checkOperation(operation);
-    }
-
-    if (operation.error) {
-      throw new Error('Failed to generate video: ' + operation.error.message);
-    }
-    
-    const videoPart = operation.output?.message?.content.find((p) => !!p.media);
-    if (!videoPart || !videoPart.media?.url) {
-      throw new Error('Failed to find the generated video in the model response');
-    }
-    
-    try {
-        const fetch = (await import('node-fetch')).default;
-        const videoDownloadResponse = await fetch(
-            `${videoPart.media.url}&key=${process.env.GEMINI_API_KEY}`
-        );
-
-        if (!videoDownloadResponse.ok || !videoDownloadResponse.body) {
-            throw new Error(`Failed to download video: ${videoDownloadResponse.statusText}`);
-        }
-
-        const videoBuffer = await videoDownloadResponse.arrayBuffer();
-        const base64Video = Buffer.from(videoBuffer).toString('base64');
-        
-        return {
-          video: `data:video/mp4;base64,${base64Video}`,
-        };
-    } catch(e: any) {
-        console.error("Error downloading or encoding video:", e);
-        throw new Error("Failed to process the generated video file.");
-    }
   }
 );
