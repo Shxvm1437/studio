@@ -1,26 +1,85 @@
 
+'use client';
+
+import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { FileQuestion, History, CheckCircle, XCircle } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
+type Test = {
+    id: string;
+    title: string;
+    grade: number;
+    board: 'State Board' | 'RCL' | 'NIOS';
+    subject: string;
+    questions: number;
+};
 
-const availableTests = [
-    { title: 'Beginner Vocabulary Quiz', topic: 'The Basics', questions: 20 },
-    { title: 'Numbers & Colors Test', topic: 'The Basics', questions: 15 },
-    { title: 'Conversational Phrases Assessment', topic: 'Conversation', questions: 25 },
-    { title: 'Advanced Grammar Challenge', topic: 'Advanced', questions: 30 },
-]
+type TestAttempt = {
+    title: string;
+    date: string;
+    score: number;
+    status: 'Passed' | 'Failed';
+};
 
-const testHistory = [
-    { title: 'Beginner Vocabulary Quiz', date: '2023-10-25', score: 85, status: 'Passed' },
-    { title: 'Numbers & Colors Test', date: '2023-10-22', score: 93, status: 'Passed' },
-    { title: 'Conversational Phrases Assessment', date: '2023-10-20', score: 68, status: 'Failed' },
-]
+const generateTests = (): Test[] => {
+    const boards: ('State Board' | 'RCL' | 'NIOS')[] = ['State Board', 'RCL', 'NIOS'];
+    const subjects = ['Maths', 'Science', 'English', 'Life Skills', 'Communication'];
+    const tests: Test[] = [];
+    let id = 0;
+    for (let grade = 1; grade <= 10; grade++) {
+        for (const board of boards) {
+            for (const subject of subjects) {
+                 tests.push({
+                    id: `test-${++id}`,
+                    title: `${subject} Assessment`,
+                    grade: grade,
+                    board: board,
+                    subject: subject,
+                    questions: Math.floor(Math.random() * 11) + 15, // 15-25 questions
+                });
+            }
+        }
+    }
+    return tests;
+};
+
+const generateTestHistory = (allTests: Test[]): TestAttempt[] => {
+    const history: TestAttempt[] = [];
+    for(let i = 0; i < 5; i++) {
+        const randomTest = allTests[Math.floor(Math.random() * allTests.length)];
+        const score = Math.floor(Math.random() * 71) + 30; // 30-100 score
+        const date = new Date();
+        date.setDate(date.getDate() - Math.floor(Math.random() * 30));
+        history.push({
+            title: `${randomTest.subject} Assessment (Grade ${randomTest.grade})`,
+            date: date.toISOString().split('T')[0],
+            score: score,
+            status: score >= 50 ? 'Passed' : 'Failed',
+        });
+    }
+    return history;
+};
 
 export default function TestPage() {
+    const [gradeFilter, setGradeFilter] = useState<string>('All');
+    const [boardFilter, setBoardFilter] = useState<string>('All');
+
+    const allTests = useMemo(() => generateTests(), []);
+    const testHistory = useMemo(() => generateTestHistory(allTests), [allTests]);
+
+    const filteredTests = useMemo(() => {
+        return allTests.filter(test => {
+            const gradeMatch = gradeFilter === 'All' || test.grade === parseInt(gradeFilter);
+            const boardMatch = boardFilter === 'All' || test.board === boardFilter;
+            return gradeMatch && boardMatch;
+        });
+    }, [allTests, gradeFilter, boardFilter]);
+
   return (
     <div className="space-y-8">
       <div>
@@ -33,14 +92,43 @@ export default function TestPage() {
             <CardTitle className="font-headline flex items-center gap-2">
                 <FileQuestion /> Available Tests
             </CardTitle>
-            <CardDescription>Choose a test to assess your skills.</CardDescription>
+            <div className="flex flex-col sm:flex-row gap-4 justify-between sm:items-center">
+                <CardDescription>Choose a test to assess your skills. Use filters to narrow down the list.</CardDescription>
+                <div className="flex gap-2">
+                    <Select onValueChange={setGradeFilter} defaultValue="All">
+                        <SelectTrigger className="w-full sm:w-[150px]">
+                            <SelectValue placeholder="Filter by Grade" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="All">All Grades</SelectItem>
+                            {[...Array(10)].map((_, i) => (
+                                <SelectItem key={i+1} value={`${i+1}`}>Grade {i+1}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                     <Select onValueChange={setBoardFilter} defaultValue="All">
+                        <SelectTrigger className="w-full sm:w-[150px]">
+                            <SelectValue placeholder="Filter by Board" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="All">All Boards</SelectItem>
+                            <SelectItem value="State Board">State Board</SelectItem>
+                            <SelectItem value="RCL">RCL</SelectItem>
+                            <SelectItem value="NIOS">NIOS</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
-            {availableTests.map((test, index) => (
-                <Card key={index}>
+        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredTests.slice(0, 6).map((test) => (
+                <Card key={test.id}>
                     <CardHeader>
                         <CardTitle className="text-base font-semibold">{test.title}</CardTitle>
-                        <CardDescription>{test.topic}</CardDescription>
+                        <CardDescription>
+                            <Badge variant="secondary" className="mr-2">Grade {test.grade}</Badge>
+                            <Badge variant="outline">{test.board}</Badge>
+                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <p className="text-sm text-muted-foreground">{test.questions} questions</p>
@@ -50,6 +138,11 @@ export default function TestPage() {
                     </CardFooter>
                 </Card>
             ))}
+             {filteredTests.length === 0 && (
+                <div className="sm:col-span-2 lg:col-span-3 text-center text-muted-foreground py-10">
+                    <p>No tests found matching your criteria.</p>
+                </div>
+            )}
         </CardContent>
       </Card>
 
