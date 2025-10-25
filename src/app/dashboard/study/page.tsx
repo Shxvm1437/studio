@@ -1,8 +1,20 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { BookOpen, Sparkles, User, Bot, Download } from "lucide-react";
+import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { BookText, FileQuestion, Download, Bot } from "lucide-react";
 import Link from "next/link";
 
 const studySections = [
+    {
+        title: "Courses",
+        description: "Browse and enroll in grade-specific batches.",
+        icon: BookText,
+        href: "/dashboard/study/course"
+    },
+    {
+        title: "Tests & Quizzes",
+        description: "Assess your knowledge with subject-specific tests.",
+        icon: FileQuestion,
+        href: "/dashboard/study/test"
+    },
     {
         title: "My Downloads",
         description: "Access your saved notes and downloaded materials.",
@@ -27,7 +39,7 @@ export default function StudyPage() {
       <div className="grid gap-4 md:grid-cols-2">
         {studySections.map((section) => (
             <Link href={section.href} key={section.title}>
-                <Card className="hover:bg-accent transition-colors">
+                <Card className="hover:bg-accent transition-colors h-full">
                     <CardHeader className="flex flex-row items-center gap-4">
                         <section.icon className="w-8 h-8 text-primary" />
                         <div>
