@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A person using sign language with digital overlays.",
+      "imageUrl": "https://images.unsplash.com/photo-1640550444366-b94e5752c479?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzaWduJTIwbGFuZ3VhZ2V8ZW58MHx8fHwxNzYxMzkzNjY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sign language"
+    },
+    {
+      "id": "avatar-placeholder",
+      "description": "A default 3D avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1707912079134-becf5a3598e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8M2QlMjBhdmF0YXJ8ZW58MHx8fHwxNzYxNDA1ODk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "3d avatar"
+    },
+    {
+      "id": "camera-feed-placeholder",
+      "description": "Placeholder for a camera feed.",
+      "imageUrl": "https://images.unsplash.com/photo-1567352158340-202b507d6f1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYW1lcmElMjB2aWV3fGVufDB8fHx8MTc2MTQwMjU0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "camera view"
+    },
+    {
+      "id": "learn-alphabet",
+      "description": "Image for the sign language alphabet lesson.",
+      "imageUrl": "https://images.unsplash.com/photo-1607450050974-7d62e2d3a004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbHBoYWJldCUyMHNpZ258ZW58MHx8fHwxNzYxNDA1ODk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "alphabet sign"
+    },
+    {
+      "id": "learn-greetings",
+      "description": "Image for the sign language greetings lesson.",
+      "imageUrl": "https://images.unsplash.com/photo-1761243839303-618ae0906300?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxncmVldGluZyUyMGhhbmRzfGVufDB8fHx8MTc2MTQwNTg5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "greeting hands"
+    },
+    {
+      "id": "learn-phrases",
+      "description": "Image for the common phrases lesson.",
+      "imageUrl": "https://images.unsplash.com/photo-1699531683515-d9c19d9cf9c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb21tdW5pY2F0aW9uJTIwaGFuZHN8ZW58MHx8fHwxNzYxNDA1ODk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "communication hands"
+    }
+  ]
 }
