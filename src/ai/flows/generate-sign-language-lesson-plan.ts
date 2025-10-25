@@ -10,13 +10,13 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const GenerateSignLanguageLessonPlanInputSchema = z.object({
+const GenerateSignLanguageLessonPlanInputSchema = z.object({
   topic: z.string().describe('The topic of the sign language lesson. e.g., "Food and Drink"'),
   objectives: z.string().describe('The desired learning objectives for the lesson. e.g., "Students will be able to sign 10 different food items."'),
 });
 export type GenerateSignLanguageLessonPlanInput = z.infer<typeof GenerateSignLanguageLessonPlanInputSchema>;
 
-export const GenerateSignLanguageLessonPlanOutputSchema = z.object({
+const GenerateSignLanguageLessonPlanOutputSchema = z.object({
   lessonPlan: z.string().describe('The generated sign language lesson plan in Markdown format. It should include sections for Introduction, Vocabulary, Activities, and Assessment.'),
 });
 export type GenerateSignLanguageLessonPlanOutput = z.infer<typeof GenerateSignLanguageLessonPlanOutputSchema>;
