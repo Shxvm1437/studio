@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { generateSignLanguageLessonPlan, GenerateSignLanguageLessonPlanInputSchema } from '@/ai/flows/generate-sign-language-lesson-plan';
+import { generateSignLanguageLessonPlan } from '@/ai/flows/generate-sign-language-lesson-plan';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -20,6 +20,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Bot, CircleDashed, Sparkles } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
+
+const GenerateSignLanguageLessonPlanInputSchema = z.object({
+  topic: z.string().min(3, { message: 'Topic must be at least 3 characters long.' }).describe('The topic of the sign language lesson. e.g., "Food and Drink"'),
+  objectives: z.string().min(10, { message: 'Objectives must be at least 10 characters long.' }).describe('The desired learning objectives for the lesson. e.g., "Students will be able to sign 10 different food items."'),
+});
 
 type LessonPlanGeneratorProps = {
   open: boolean;
