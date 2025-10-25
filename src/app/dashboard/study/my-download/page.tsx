@@ -1,4 +1,6 @@
 
+'use client';
+
 import {
   Table,
   TableBody,
@@ -11,23 +13,18 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Download, FileText, Video, Book } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import appData from '@/lib/app-data.json';
 
-type Download = {
+type DownloadItem = {
   name: string;
   type: 'PDF' | 'Video' | 'E-Book';
   size: string;
   date: string;
 };
 
-const downloads: Download[] = [
-  { name: 'ASL for Beginners.pdf', type: 'PDF', size: '2.5 MB', date: '2023-10-26' },
-  { name: 'Fingerspelling Tutorial.mp4', type: 'Video', size: '50.2 MB', date: '2023-10-25' },
-  { name: 'Advanced Grammar Guide.epub', type: 'E-Book', size: '5.1 MB', date: '2023-10-22' },
-  { name: 'Storytelling Techniques.mp4', type: 'Video', size: '75.8 MB', date: '2023-10-20' },
-  { name: 'Medical Signs Cheatsheet.pdf', type: 'PDF', size: '0.8 MB', date: '2023-10-18' },
-];
+const { downloads } = appData;
 
-const fileTypeIcons: Record<Download['type'], LucideIcon> = {
+const fileTypeIcons: Record<DownloadItem['type'], LucideIcon> = {
   PDF: FileText,
   Video: Video,
   'E-Book': Book,
@@ -89,3 +86,5 @@ export default function MyDownloadPage() {
     </div>
   );
 }
+
+  

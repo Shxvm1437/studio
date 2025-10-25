@@ -1,0 +1,214 @@
+
+{
+  "lessonsData": [
+    {
+      "category": "The Basics",
+      "progress": 0,
+      "lessons": [
+        {
+          "id": "basics-1",
+          "title": "The ASL Alphabet",
+          "progress": 0,
+          "imageId": "learn-alphabet",
+          "description": "Learn to sign all 26 letters of the American Sign Language alphabet."
+        },
+        {
+          "id": "basics-2",
+          "title": "Numbers 1-10",
+          "progress": 0,
+          "imageId": "learn-alphabet",
+          "description": "Master the signs for numbers from one to ten."
+        },
+        {
+          "id": "basics-3",
+          "title": "Basic Greetings",
+          "progress": 0,
+          "imageId": "learn-greetings",
+          "description": "Discover how to say 'hello', 'goodbye', and other common greetings."
+        },
+        {
+          "id": "basics-4",
+          "title": "Colors",
+          "progress": 0,
+          "imageId": "learn-phrases",
+          "description": "Learn the signs for primary colors."
+        }
+      ]
+    },
+    {
+      "category": "Conversation Starters",
+      "progress": 0,
+      "lessons": [
+        {
+          "id": "convo-1",
+          "title": "Introducing Yourself",
+          "progress": 0,
+          "imageId": "learn-greetings",
+          "description": "Learn how to sign your name and introduce yourself to others."
+        },
+        {
+          "id": "convo-2",
+          "title": "Asking Questions",
+          "progress": 0,
+          "imageId": "learn-phrases",
+          "description": "Learn to ask 'who', 'what', 'where', 'when', and 'why'."
+        },
+        {
+          "id": "convo-3",
+          "title": "Family Members",
+          "progress": 0,
+          "imageId": "learn-greetings",
+          "description": "Learn the signs for mother, father, sister, brother, and more."
+        }
+      ]
+    },
+    {
+      "category": "Everyday Life",
+      "progress": 0,
+      "lessons": [
+        {
+          "id": "everyday-1",
+          "title": "Food and Drink",
+          "progress": 0,
+          "imageId": "learn-phrases",
+          "description": "Learn how to sign common food and drink items."
+        },
+        {
+          "id": "everyday-2",
+          "title": "Around the House",
+          "progress": 0,
+          "imageId": "learn-phrases",
+          "description": "Learn signs for objects and rooms in a house."
+        },
+        {
+          "id": "everyday-3",
+          "title": "Daily Activities",
+          "progress": 0,
+          "imageId": "learn-phrases",
+          "description": "Learn to sign about your daily routine."
+        }
+      ]
+    }
+  ],
+  "courses": {
+    "boards": ["State Board", "RCL", "NIOS"],
+    "subjectsByGrade": {
+      "1": ["English", "Maths", "Life Skills", "Communication"],
+      "2": ["English", "Maths", "Life Skills", "Communication"],
+      "3": ["English", "Maths", "Science", "Life Skills", "Communication"],
+      "4": ["English", "Maths", "Science", "Life Skills", "Communication"],
+      "5": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
+      "6": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
+      "7": ["English", 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
+      "8": ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
+      "9": ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
+      "10": ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication']
+    }
+  },
+  "tests": {
+    "boards": ["State Board", "RCL", "NIOS"],
+    "subjects": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
+    "testTypes": ["Unit Test", "Mid-Term", "Final Exam"]
+  },
+  "testHistory": [
+    { "id": "1", "testTitle": "Maths Unit Test", "grade": 5, "subject": "Maths", "date": "2024-07-15", "score": 85 },
+    { "id": "2", "testTitle": "Science Mid-Term", "grade": 7, "subject": "Science", "date": "2024-07-12", "score": 72 },
+    { "id": "3", "testTitle": "English Unit Test", "grade": 5, "subject": "English", "date": "2024-07-10", "score": 91 },
+    { "id": "4", "testTitle": "Social Studies Unit Test", "grade": 8, "subject": "Social Studies", "date": "2024-07-09", "score": 68 }
+  ],
+  "downloads": [
+    { "name": "ASL for Beginners.pdf", "type": "PDF", "size": "2.5 MB", "date": "2023-10-26" },
+    { "name": "Fingerspelling Tutorial.mp4", "type": "Video", "size": "50.2 MB", "date": "2023-10-25" },
+    { "name": "Advanced Grammar Guide.epub", "type": "E-Book", "size": "5.1 MB", "date": "2023-10-22" },
+    { "name": "Storytelling Techniques.mp4", "type": "Video", "size": "75.8 MB", "date": "2023-10-20" },
+    { "name": "Medical Signs Cheatsheet.pdf", "type": "PDF", "size": "0.8 MB", "date": "2023-10-18" }
+  ],
+  "materials": [
+    {
+      "title": "ASL E-Book for Beginners",
+      "type": "E-Book",
+      "category": "Beginner",
+      "description": "A comprehensive guide covering the fundamentals of ASL."
+    },
+    {
+      "title": "Fingerspelling Video Tutorial",
+      "type": "Video",
+      "category": "Beginner",
+      "description": "A high-definition video demonstrating each letter of the ASL alphabet."
+    },
+    {
+      "title": "Conversational Phrases Cheatsheet",
+      "type": "Article",
+      "category": "Intermediate",
+      "description": "A quick reference guide for common conversational phrases in ASL."
+    },
+    {
+      "title": "Advanced Classifiers Explained",
+      "type": "E-Book",
+      "category": "Advanced",
+      "description": "An in-depth look at ASL classifiers and their usage."
+    },
+    {
+      "title": "ASL Storytelling Techniques",
+      "type": "Video",
+      "category": "Advanced",
+      "description": "Learn how to tell engaging stories using expressive sign language."
+    },
+    {
+      "title": "Glossary of Medical Terms in ASL",
+      "type": "Article",
+      "category": "Intermediate",
+      "description": "An article listing important medical signs for healthcare communication."
+    }
+  ],
+  "features": [
+    {
+      "title": "Real-time Translation",
+      "description": "Convert sign language gestures into text and speech instantly using your device's camera."
+    },
+    {
+      "title": "Text & Speech to Sign",
+      "description": "Translate written text and spoken words into clear 3D sign language animations."
+    },
+    {
+      "title": "Interactive Learning Modules",
+      "description": "Master sign language at your own pace with our structured lessons, quizzes, and progress tracking."
+    },
+    {
+      "title": "AI-Powered Accuracy",
+      "description": "Our AI understands context to provide nuanced and accurate translations, which you can help improve."
+    },
+    {
+        "title": "Customizable Avatars",
+        "description": "Personalize your 3D avatar to create a more engaging and relatable learning experience."
+    },
+    {
+        "title": "SAMVEDNA Assist",
+        "description": "An intelligent AI chatbot to help learners, teachers, and parents on their educational journey."
+    }
+  ],
+  "faqs": [
+    {
+        "question": "What is SAMVEDNA?",
+        "answer": "SAMVEDNA is an AI-powered platform for real-time sign language translation, learning, and communication, designed to empower the deaf and mute community."
+    },
+    {
+        "question": "How does the real-time translation work?",
+        "answer": "Our platform uses your device's camera to capture sign language gestures and our advanced AI model translates them into text and speech in real-time."
+    },
+    {
+        "question": "Can I use SAMVEDNA to learn sign language?",
+        "answer": "Yes! We offer a comprehensive set of interactive learning modules, quizzes, and progress tracking to help you master sign language at your own pace."
+    },
+    {
+        "question": "How do I customize my avatar?",
+        "answer": "You can personalize your 3D avatar from the 'Avatar' section in your dashboard. You can change skin tone, hairstyle, and clothing."
+    },
+    {
+        "question": "Is my data secure?",
+        "answer": "We take data privacy and security very seriously. All your data is encrypted and stored securely. Please refer to our Privacy Policy for more details."
+    }
+  ]
+}
+
+  

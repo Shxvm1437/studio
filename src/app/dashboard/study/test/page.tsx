@@ -8,10 +8,11 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from '@/components/ui/table';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import appData from '@/lib/app-data.json';
 
-type Subject = 'English' | 'Maths' | 'Science' | 'Social Studies' | 'Life Skills' | 'Communication';
-type Board = 'State Board' | 'RCL' | 'NIOS';
-type TestType = 'Unit Test' | 'Mid-Term' | 'Final Exam';
+type Subject = string;
+type Board = string;
+type TestType = string;
 
 type Test = {
   id: string;
@@ -32,14 +33,13 @@ type TestAttempt = {
   score: number; // percentage
 };
 
-const boards: Board[] = ['State Board', 'RCL', 'NIOS'];
+const { tests: testConfig, testHistory } = appData;
+const { boards, subjects, testTypes } = testConfig;
+
 
 export default function TestPage() {
-    const allTests = useMemo(() => {
+    const allTests = useMemo((): Test[] => {
         const tests: Test[] = [];
-        const subjects: Subject[] = ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'];
-        const testTypes: TestType[] = ['Unit Test', 'Mid-Term', 'Final Exam'];
-
         for (const board of boards) {
             for (let grade = 1; grade <= 10; grade++) {
                 for (const subject of subjects) {
@@ -61,13 +61,6 @@ export default function TestPage() {
         }
         return tests;
     }, []);
-
-    const testHistory = useMemo((): TestAttempt[] => [
-        { id: '1', testTitle: 'Maths Unit Test', grade: 5, subject: 'Maths', date: '2024-07-15', score: 85 },
-        { id: '2', testTitle: 'Science Mid-Term', grade: 7, subject: 'Science', date: '2024-07-12', score: 72 },
-        { id: '3', testTitle: 'English Unit Test', grade: 5, subject: 'English', date: '2024-07-10', score: 91 },
-        { id: '4', testTitle: 'Social Studies Unit Test', grade: 8, subject: 'Social Studies', date: '2024-07-09', score: 68 },
-    ], []);
 
   const [gradeFilter, setGradeFilter] = useState<number | 'All'>('All');
   const [boardFilter, setBoardFilter] = useState<Board | 'All'>('All');
@@ -110,16 +103,14 @@ export default function TestPage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="All">All Boards</SelectItem>
-                <SelectItem value="State Board">State Board</SelectItem>
-                <SelectItem value="RCL">RCL</SelectItem>
-                <SelectItem value="NIOS">NIOS</SelectItem>
+                {boards.map(board => <SelectItem key={board} value={board}>{board}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
           
           <h3 className="text-lg font-semibold font-headline mb-4">Available Tests</h3>
           <div className="border rounded-lg p-2">
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="single" collapsible className="w-full" defaultValue={Object.keys(groupedByGrade).length > 0 ? `grade-${Object.keys(groupedByGrade)[0]}` : undefined}>
               {Object.keys(groupedByGrade).length > 0 ? Object.entries(groupedByGrade).map(([grade, tests]) => (
                 <AccordionItem value={`grade-${grade}`} key={grade}>
                   <AccordionTrigger className="text-md font-semibold">Grade {grade}</AccordionTrigger>
@@ -170,7 +161,7 @@ export default function TestPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {testHistory.length > 0 ? testHistory.map(attempt => (
+                {testHistory.length > 0 ? (testHistory as TestAttempt[]).map(attempt => (
                   <TableRow key={attempt.id}>
                     <TableCell className="font-medium">{attempt.testTitle}</TableCell>
                     <TableCell>{attempt.grade}</TableCell>
@@ -193,3 +184,5 @@ export default function TestPage() {
     </div>
   );
 }
+
+  

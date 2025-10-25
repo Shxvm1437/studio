@@ -9,29 +9,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { LifeBuoy, Mail, Phone } from "lucide-react";
+import appData from '@/lib/app-data.json';
 
-const faqs = [
-    {
-        question: "What is SAMVEDNA?",
-        answer: "SAMVEDNA is an AI-powered platform for real-time sign language translation, learning, and communication, designed to empower the deaf and mute community."
-    },
-    {
-        question: "How does the real-time translation work?",
-        answer: "Our platform uses your device's camera to capture sign language gestures and our advanced AI model translates them into text and speech in real-time."
-    },
-    {
-        question: "Can I use SAMVEDNA to learn sign language?",
-        answer: "Yes! We offer a comprehensive set of interactive learning modules, quizzes, and progress tracking to help you master sign language at your own pace."
-    },
-    {
-        question: "How do I customize my avatar?",
-        answer: "You can personalize your 3D avatar from the 'Avatar' section in your dashboard. You can change skin tone, hairstyle, and clothing."
-    },
-    {
-        question: "Is my data secure?",
-        answer: "We take data privacy and security very seriously. All your data is encrypted and stored securely. Please refer to our Privacy Policy for more details."
-    }
-];
+const { faqs } = appData;
+
 
 export default function SupportPage() {
     const { toast } = useToast();
@@ -130,3 +111,5 @@ export default function SupportPage() {
     </div>
   );
 }
+
+  

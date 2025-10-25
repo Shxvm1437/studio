@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -11,6 +12,11 @@ import { Save } from "lucide-react";
 
 export default function SettingsPage() {
     const { toast } = useToast();
+    const [firstName, setFirstName] = useState("Max");
+    const [lastName, setLastName] = useState("Robinson");
+    const [email, setEmail] = useState("m@example.com");
+    const [progressUpdates, setProgressUpdates] = useState(true);
+    const [newFeatures, setNewFeatures] = useState(false);
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -37,16 +43,16 @@ export default function SettingsPage() {
                         <div className="grid sm:grid-cols-2 gap-4">
                             <div className="space-y-2">
                                 <Label htmlFor="firstName">First Name</Label>
-                                <Input id="firstName" defaultValue="Max" />
+                                <Input id="firstName" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
                             </div>
                              <div className="space-y-2">
                                 <Label htmlFor="lastName">Last Name</Label>
-                                <Input id="lastName" defaultValue="Robinson" />
+                                <Input id="lastName" value={lastName} onChange={(e) => setLastName(e.target.value)} />
                             </div>
                         </div>
                          <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" defaultValue="m@example.com" />
+                            <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                         </div>
                     </CardContent>
                 </Card>
@@ -58,18 +64,18 @@ export default function SettingsPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="flex items-center justify-between">
-                            <Label htmlFor="progress-updates" className="flex flex-col gap-1">
+                            <Label htmlFor="progress-updates" className="flex flex-col gap-1 cursor-pointer">
                                 <span>Progress Updates</span>
                                 <span className="font-normal text-muted-foreground text-xs">Receive updates on your learning progress.</span>
                             </Label>
-                            <Switch id="progress-updates" defaultChecked />
+                            <Switch id="progress-updates" checked={progressUpdates} onCheckedChange={setProgressUpdates} />
                         </div>
                          <div className="flex items-center justify-between">
-                            <Label htmlFor="new-features" className="flex flex-col gap-1">
+                            <Label htmlFor="new-features" className="flex flex-col gap-1 cursor-pointer">
                                 <span>New Features</span>
                                 <span className="font-normal text-muted-foreground text-xs">Get notified about new features and platform updates.</span>
                             </Label>
-                            <Switch id="new-features" />
+                            <Switch id="new-features" checked={newFeatures} onCheckedChange={setNewFeatures}/>
                         </div>
                     </CardContent>
                 </Card>
@@ -85,3 +91,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+  

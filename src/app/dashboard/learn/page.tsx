@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo, useTransition } from 'react';
 import {
   Accordion,
   AccordionContent,
@@ -23,107 +24,83 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
-import { PlaceHolderImages, ImagePlaceholder } from '@/lib/placeholder-images';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
-import { BookPlus, CheckCircle, PlayCircle } from 'lucide-react';
+import { BookPlus, CheckCircle, PlayCircle, Video, CircleDashed } from 'lucide-react';
 import { LessonPlanGenerator } from '@/components/lesson-plan-generator';
+import appData from '@/lib/app-data.json';
+import { textToSignVideo } from '@/ai/flows/text-to-sign-video';
+import { useToast } from '@/hooks/use-toast';
 
 type Lesson = {
+  id: string;
   title: string;
   progress: number;
   imageId: string;
   description: string;
 };
 
-const lessonsData = [
-  {
-    category: 'The Basics',
-    progress: 75,
-    lessons: [
-      {
-        title: 'The ASL Alphabet',
-        progress: 100,
-        imageId: 'learn-alphabet',
-        description: 'Learn to sign all 26 letters of the American Sign Language alphabet.',
-      },
-      {
-        title: 'Numbers 1-10',
-        progress: 100,
-        imageId: 'learn-alphabet',
-        description: 'Master the signs for numbers from one to ten.',
-      },
-      {
-        title: 'Basic Greetings',
-        progress: 50,
-        imageId: 'learn-greetings',
-        description: "Discover how to say 'hello', 'goodbye', and other common greetings.",
-      },
-      {
-        title: 'Colors',
-        progress: 25,
-        imageId: 'learn-phrases',
-        description: 'Learn the signs for primary colors.',
-      },
-    ],
-  },
-  {
-    category: 'Conversation Starters',
-    progress: 20,
-    lessons: [
-      {
-        title: 'Introducing Yourself',
-        progress: 80,
-        imageId: 'learn-greetings',
-        description: 'Learn how to sign your name and introduce yourself to others.',
-      },
-      {
-        title: 'Asking Questions',
-        progress: 0,
-        imageId: 'learn-phrases',
-        description: "Learn to ask 'who', 'what', 'where', 'when', and 'why'.",
-      },
-      {
-        title: 'Family Members',
-        progress: 0,
-        imageId: 'learn-greetings',
-        description: "Learn the signs for mother, father, sister, brother, and more.",
-      },
-    ],
-  },
-  {
-    category: 'Everyday Life',
-    progress: 0,
-    lessons: [
-      {
-        title: 'Food and Drink',
-        progress: 0,
-        imageId: 'learn-phrases',
-        description: 'Learn how to sign common food and drink items.',
-      },
-      {
-        title: 'Around the House',
-        progress: 0,
-        imageId: 'learn-phrases',
-        description: 'Learn signs for objects and rooms in a house.',
-      },
-      {
-        title: 'Daily Activities',
-        progress: 0,
-        imageId: 'learn-phrases',
-        description: 'Learn to sign about your daily routine.',
-      },
-    ],
-  },
-];
-
+type LessonCategory = {
+  category: string;
+  progress: number;
+  lessons: Lesson[];
+}
 
 export default function LearnPage() {
+  const [lessonsData, setLessonsData] = useState<LessonCategory[]>(appData.lessonsData);
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
+  const [isTranslating, startTranslation] = useTransition();
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const selectedLessonImage = PlaceHolderImages.find(
     (img) => img.id === selectedLesson?.imageId
   );
+  
+  const handleStartLesson = () => {
+    if (!selectedLesson) return;
+    
+    setVideoUrl(null);
+    startTranslation(async () => {
+      try {
+        const result = await textToSignVideo(`Lesson: ${selectedLesson.title}.`);
+        if (result?.video) {
+          setVideoUrl(result.video);
+        } else {
+           throw new Error('Video generation failed. Please try again.');
+        }
+      } catch (e: any) {
+        console.error(e);
+        toast({
+          variant: 'destructive',
+          title: 'Lesson Error',
+          description: e.message || 'Could not load lesson video.',
+        });
+      }
+    });
+
+    // Optimistically update progress
+    setLessonsData(prevData => {
+        return prevData.map(category => ({
+            ...category,
+            lessons: category.lessons.map(lesson => {
+                if (lesson.id === selectedLesson.id && lesson.progress < 100) {
+                    return { ...lesson, progress: Math.min(lesson.progress + 25, 100) };
+                }
+                return lesson;
+            })
+        })).map(category => ({
+            ...category,
+            progress: Math.round(category.lessons.reduce((acc, l) => acc + l.progress, 0) / category.lessons.length)
+        }));
+    });
+  };
+
+  const handleDialogClose = () => {
+    setSelectedLesson(null);
+    setVideoUrl(null);
+  }
 
   return (
     <div className="space-y-4">
@@ -159,13 +136,13 @@ export default function LearnPage() {
             </AccordionTrigger>
             <AccordionContent>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {category.lessons.map((lesson, lessonIndex) => {
+                {category.lessons.map((lesson) => {
                   const lessonImage = PlaceHolderImages.find(
                     (img) => img.id === lesson.imageId
                   );
                   return (
                     <Card
-                      key={lessonIndex}
+                      key={lesson.id}
                       className="overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer flex flex-col"
                       onClick={() => setSelectedLesson(lesson)}
                     >
@@ -209,7 +186,7 @@ export default function LearnPage() {
       
       <LessonPlanGenerator open={isGeneratorOpen} onOpenChange={setIsGeneratorOpen} />
 
-      <Dialog open={!!selectedLesson} onOpenChange={() => setSelectedLesson(null)}>
+      <Dialog open={!!selectedLesson} onOpenChange={handleDialogClose}>
         <DialogContent className="sm:max-w-2xl">
             {selectedLesson && (
                 <>
@@ -218,8 +195,15 @@ export default function LearnPage() {
                     <DialogDescription>{selectedLesson.description}</DialogDescription>
                 </DialogHeader>
                 <div className="my-4">
-                    <div className="aspect-video bg-muted rounded-lg relative overflow-hidden">
-                        {selectedLessonImage && (
+                    <div className="aspect-video bg-muted rounded-lg relative overflow-hidden flex items-center justify-center">
+                        {isTranslating ? (
+                            <div className="flex flex-col items-center text-muted-foreground">
+                                <CircleDashed className="w-16 h-16 mb-2 animate-spin" />
+                                <p>Loading lesson...</p>
+                            </div>
+                        ) : videoUrl ? (
+                            <video src={videoUrl} className="w-full h-full object-contain" controls autoPlay loop />
+                        ) : selectedLessonImage && (
                             <Image
                                 src={selectedLessonImage.imageUrl}
                                 alt={selectedLesson.title}
@@ -231,10 +215,10 @@ export default function LearnPage() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button onClick={() => setSelectedLesson(null)} variant="outline">Close</Button>
-                    <Button>
-                        <PlayCircle className="mr-2"/>
-                        Start Lesson
+                    <Button onClick={handleDialogClose} variant="outline">Close</Button>
+                    <Button onClick={handleStartLesson} disabled={isTranslating}>
+                        {isTranslating ? <CircleDashed className="mr-2 animate-spin"/> : <PlayCircle className="mr-2"/>}
+                        {isTranslating ? 'Loading...' : 'Start Lesson'}
                     </Button>
                 </DialogFooter>
                 </>
@@ -244,3 +228,5 @@ export default function LearnPage() {
     </div>
   );
 }
+
+  

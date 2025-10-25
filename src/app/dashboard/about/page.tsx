@@ -1,36 +1,13 @@
+
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Twitter, Facebook, Instagram, Linkedin } from "lucide-react";
 import Link from "next/link";
+import appData from '@/lib/app-data.json';
 
-const features = [
-    {
-      title: "Real-time Translation",
-      description: "Convert sign language gestures into text and speech instantly using your device's camera.",
-    },
-    {
-      title: "Text & Speech to Sign",
-      description: "Translate written text and spoken words into clear 3D sign language animations.",
-    },
-    {
-      title: "Interactive Learning Modules",
-      description: "Master sign language at your own pace with our structured lessons, quizzes, and progress tracking.",
-    },
-    {
-      title: "AI-Powered Accuracy",
-      description: "Our AI understands context to provide nuanced and accurate translations, which you can help improve.",
-    },
-    {
-        title: "Customizable Avatars",
-        description: "Personalize your 3D avatar to create a more engaging and relatable learning experience.",
-    },
-    {
-        title: "SAMVEDNA Assist",
-        description: "An intelligent AI chatbot to help learners, teachers, and parents on their educational journey.",
-    }
-];
+const { features } = appData;
 
 const socialLinks = [
     { name: "Twitter", icon: Twitter, href: "#" },
@@ -111,3 +88,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+  

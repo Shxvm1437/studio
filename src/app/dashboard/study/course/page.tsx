@@ -10,9 +10,10 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { CheckCircle, Zap } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import appData from '@/lib/app-data.json';
 
-type Subject = 'English' | 'Maths' | 'Science' | 'Social Studies' | 'Life Skills' | 'Communication';
-type Board = 'State Board' | 'RCL' | 'NIOS';
+type Subject = string;
+type Board = string;
 
 type Course = {
   id: string;
@@ -25,47 +26,36 @@ type Course = {
   imageHint: string;
 };
 
-const boards: Board[] = ['State Board', 'RCL', 'NIOS'];
-const subjectsByGrade: Record<number, Subject[]> = {
-  1: ['English', 'Maths', 'Life Skills', 'Communication'],
-  2: ['English', 'Maths', 'Life Skills', 'Communication'],
-  3: ['English', 'Maths', 'Science', 'Life Skills', 'Communication'],
-  4: ['English', 'Maths', 'Science', 'Life Skills', 'Communication'],
-  5: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-  6: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-  7: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-  8: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-  9: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-  10: ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-};
-
+const initialEnrolledCourses = [
+    { grade: 3, board: 'State Board' },
+    { grade: 5, board: 'NIOS' },
+];
 
 export default function CoursePage() {
+  const { boards, subjectsByGrade } = appData.courses;
+  const [enrolledCourses, setEnrolledCourses] = useState(initialEnrolledCourses);
+
   const allCourses = useMemo(() => {
     const courses: Course[] = [];
-    const enrolledCourses = [
-        { grade: 3, board: 'State Board' as Board },
-        { grade: 5, board: 'NIOS' as Board },
-    ];
     const placeholderImage = PlaceHolderImages.find(img => img.id === 'learn-phrases');
 
     for (const board of boards) {
-        for (let grade = 1; grade <= 10; grade++) {
-             const isEnrolled = enrolledCourses.some(c => c.grade === grade && c.board === board);
-            courses.push({
-                id: `${board.toLowerCase().replace(' ', '-')}-grade-${grade}`,
-                grade,
-                board,
-                subjects: subjectsByGrade[grade] || [],
-                isEnrolled,
-                progress: isEnrolled ? Math.floor(Math.random() * 80) + 10 : 0,
-                imageUrl: placeholderImage?.imageUrl || 'https://picsum.photos/seed/course/600/400',
-                imageHint: placeholderImage?.imageHint || 'learning',
-            });
-        }
+      for (let grade = 1; grade <= 10; grade++) {
+        const isEnrolled = enrolledCourses.some(c => c.grade === grade && c.board === board);
+        courses.push({
+          id: `${board.toLowerCase().replace(' ', '-')}-grade-${grade}`,
+          grade,
+          board,
+          subjects: (subjectsByGrade as Record<string, Subject[]>)[grade] || [],
+          isEnrolled,
+          progress: isEnrolled ? Math.floor(Math.random() * 80) + 10 : 0,
+          imageUrl: placeholderImage?.imageUrl || 'https://picsum.photos/seed/course/600/400',
+          imageHint: placeholderImage?.imageHint || 'learning',
+        });
+      }
     }
     return courses;
-  }, []);
+  }, [boards, subjectsByGrade, enrolledCourses]);
     
   const [boardFilter, setBoardFilter] = useState<Board | 'All'>('All');
 
@@ -74,6 +64,11 @@ export default function CoursePage() {
       .filter(course => boardFilter === 'All' || course.board === boardFilter)
       .sort((a, b) => a.grade - b.grade);
   }, [allCourses, boardFilter]);
+
+  const handleEnroll = (grade: number, board: Board) => {
+    setEnrolledCourses(prev => [...prev, { grade, board }]);
+  };
+
 
   return (
     <div className="space-y-6">
@@ -89,9 +84,9 @@ export default function CoursePage() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="All">All Boards</SelectItem>
-            <SelectItem value="State Board">State Board</SelectItem>
-            <SelectItem value="RCL">RCL</SelectItem>
-            <SelectItem value="NIOS">NIOS</SelectItem>
+            {boards.map(board => (
+              <SelectItem key={board} value={board}>{board}</SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>
@@ -129,7 +124,7 @@ export default function CoursePage() {
                   <Button className="w-full">Continue Learning</Button>
                 </>
               ) : (
-                <Button className="w-full">
+                <Button className="w-full" onClick={() => handleEnroll(course.grade, course.board)}>
                   <Zap className="mr-2" />
                   Enroll Now
                 </Button>
@@ -141,3 +136,5 @@ export default function CoursePage() {
     </div>
   );
 }
+
+  

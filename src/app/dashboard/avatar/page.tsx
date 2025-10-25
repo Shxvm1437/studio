@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -6,10 +10,38 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Save } from "lucide-react";
 import Image from "next/image";
+import { useToast } from '@/hooks/use-toast';
 
 const avatarImage = PlaceHolderImages.find(img => img.id === 'avatar-placeholder');
 
+const skinTones = ['#6a473c', '#ad735c', '#c39177', '#f1c2a8', '#ffe4d3'];
+const hairStyles = [
+  { value: "short", label: "Short" },
+  { value: "long", label: "Long" },
+  { value: "buzzcut", label: "Buzz Cut" },
+  { value: "ponytail", label: "Ponytail" }
+];
+const clothingOptions = [
+  { value: "tshirt", label: "T-Shirt" },
+  { value: "hoodie", label: "Hoodie" },
+  { value: "jacket", label: "Jacket" },
+  { value: "sweater", label: "Sweater" }
+];
+
+
 export default function AvatarPage() {
+  const [skinTone, setSkinTone] = useState(skinTones[1]);
+  const [hairStyle, setHairStyle] = useState(hairStyles[0].value);
+  const [clothing, setClothing] = useState(clothingOptions[0].value);
+  const { toast } = useToast();
+
+  const handleSaveChanges = () => {
+    toast({
+      title: "Avatar Saved",
+      description: "Your new look has been saved successfully!",
+    });
+  }
+
   return (
     <div className="space-y-4">
       <div>
@@ -31,6 +63,7 @@ export default function AvatarPage() {
                   width={500}
                   height={500}
                   className="object-contain"
+                  style={{ backgroundColor: skinTone }}
                 />
               )}
             </div>
@@ -44,11 +77,11 @@ export default function AvatarPage() {
           <CardContent className="space-y-6">
             <div className="space-y-2">
               <Label>Skin Tone</Label>
-              <RadioGroup defaultValue="tone2" className="flex gap-2 flex-wrap">
-                {['#6a473c', '#ad735c', '#c39177', '#f1c2a8', '#ffe4d3'].map((color, i) => (
+              <RadioGroup value={skinTone} onValueChange={setSkinTone} className="flex gap-2 flex-wrap">
+                {skinTones.map((color, i) => (
                   <RadioGroupItem
                     key={i}
-                    value={`tone${i + 1}`}
+                    value={color}
                     id={`tone${i + 1}`}
                     className="h-10 w-10 rounded-full border-2"
                     style={{ backgroundColor: color }}
@@ -59,33 +92,31 @@ export default function AvatarPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="hair-style">Hair Style</Label>
-              <Select defaultValue="short">
+              <Select value={hairStyle} onValueChange={setHairStyle}>
                 <SelectTrigger id="hair-style">
                   <SelectValue placeholder="Select hair style" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="short">Short</SelectItem>
-                  <SelectItem value="long">Long</SelectItem>
-                  <SelectItem value="buzzcut">Buzz Cut</SelectItem>
-                  <SelectItem value="ponytail">Ponytail</SelectItem>
+                  {hairStyles.map(style => (
+                    <SelectItem key={style.value} value={style.value}>{style.label}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
               <Label htmlFor="clothing">Clothing</Label>
-              <Select defaultValue="tshirt">
+              <Select value={clothing} onValueChange={setClothing}>
                 <SelectTrigger id="clothing">
                   <SelectValue placeholder="Select clothing" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="tshirt">T-Shirt</SelectItem>
-                  <SelectItem value="hoodie">Hoodie</SelectItem>
-                  <SelectItem value="jacket">Jacket</SelectItem>
-                  <SelectItem value="sweater">Sweater</SelectItem>
+                  {clothingOptions.map(option => (
+                     <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
-             <Button className="w-full">
+             <Button className="w-full" onClick={handleSaveChanges}>
               <Save className="mr-2" /> Save Changes
             </Button>
           </CardContent>
@@ -94,3 +125,5 @@ export default function AvatarPage() {
     </div>
   );
 }
+
+  
