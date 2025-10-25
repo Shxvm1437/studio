@@ -4,18 +4,6 @@ import Link from "next/link";
 
 const studySections = [
     {
-        title: "Courses",
-        description: "Explore structured learning paths and video lectures.",
-        icon: BookOpen,
-        href: "/dashboard/study/course"
-    },
-    {
-        title: "Tests",
-        description: "Assess your knowledge with practice tests and quizzes.",
-        icon: Sparkles,
-        href: "/dashboard/study/test"
-    },
-    {
         title: "My Downloads",
         description: "Access your saved notes and downloaded materials.",
         icon: Download,
