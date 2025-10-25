@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { improveSignLanguageTranslationAccuracy, ImproveSignLanguageTranslationAccuracyOutput } from '@/ai/flows/improve-sign-language-translation-accuracy';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -57,8 +57,7 @@ function SubmitButton({ isSubmitting }: { isSubmitting: boolean }) {
 }
 
 export function ImproveTranslationForm() {
-  const [state, action] = useFormState(formAction, initialState);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [state, action, isSubmitting] = useActionState(formAction, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -76,21 +75,13 @@ export function ImproveTranslationForm() {
         });
         formRef.current?.reset();
     }
-    setIsSubmitting(false);
   }, [state, toast]);
-  
-  const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsSubmitting(true);
-    const formData = new FormData(event.currentTarget);
-    action(formData);
-  };
 
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Card>
-        <form ref={formRef} onSubmit={handleFormSubmit}>
+        <form ref={formRef} action={action}>
           <CardHeader>
             <CardTitle className="font-headline">Improve AI Translation</CardTitle>
             <CardDescription>
