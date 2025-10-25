@@ -21,6 +21,7 @@ function RealTimeTab() {
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isTranslating, setIsTranslating] = useState(false);
   const [translatedText, setTranslatedText] = useState('');
+  const [confidence, setConfidence] = useState(0);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -65,11 +66,13 @@ function RealTimeTab() {
     let interval: NodeJS.Timeout;
     if (isTranslating) {
       setTranslatedText('Hello, how are you?');
+      setConfidence(Math.floor(Math.random() * 10) + 90);
       interval = setInterval(() => {
         // Mock receiving new translations
         const phrases = ['I am doing well, thank you!', 'What is your name?', 'Let\'s learn sign language.'];
         const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
         setTranslatedText(randomPhrase);
+        setConfidence(Math.floor(Math.random() * 10) + 90);
       }, 5000);
     } else {
       setTranslatedText('');
@@ -126,7 +129,7 @@ function RealTimeTab() {
           </div>
           <div className="mt-4 flex items-center justify-between">
             <span className="text-sm text-muted-foreground">
-                {isTranslating ? `Confidence: ${Math.floor(Math.random() * 10) + 90}%` : 'Confidence: --%'}
+                {isTranslating ? `Confidence: ${confidence}%` : 'Confidence: --%'}
             </span>
             <Button variant="ghost" size="icon" disabled={!isTranslating}>
               <Volume2 />
