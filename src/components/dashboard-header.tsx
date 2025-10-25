@@ -47,7 +47,7 @@ export function DashboardHeader() {
           >
             <Avatar>
               <AvatarImage src="https://picsum.photos/seed/avatar/32/32" alt="Avatar" data-ai-hint="user avatar" />
-              <AvatarFallback>JD</AvatarFallback>
+              <AvatarFallback>MR</AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
@@ -59,7 +59,9 @@ export function DashboardHeader() {
           <DropdownMenuItem asChild>
             <Link href="/dashboard/settings">Settings</Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>Support</DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/dashboard/support">Support</Link>
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
             <Link href="/">Logout</Link>

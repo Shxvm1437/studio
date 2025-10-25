@@ -73,7 +73,9 @@ export default function DashboardLayout({
               <p className="text-xs text-muted-foreground mt-1 mb-3">
                 Visit our support center for assistance.
               </p>
-              <Button size="sm" className="w-full">Support</Button>
+              <Button size="sm" className="w-full" asChild>
+                <Link href="/dashboard/support">Support</Link>
+              </Button>
             </div>
           </div>
         </SidebarFooter>

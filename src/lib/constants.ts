@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { LayoutDashboard, Hand, BookOpen, User, Sparkles, Bot, Info } from 'lucide-react';
+import { LayoutDashboard, Hand, BookOpen, User, Sparkles, Bot, Info, LifeBuoy } from 'lucide-react';
 
 export type NavItem = {
   href: string;
@@ -15,5 +15,6 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard/avatar', label: 'Avatar', icon: User, tooltip: 'Customize Avatar' },
   { href: '/dashboard/chatbot', label: 'Assist', icon: Bot, tooltip: 'SAMVEDNA Assist' },
   { href: '/dashboard/improve', label: 'Improve AI', icon: Sparkles, tooltip: 'Improve Translation' },
+  { href: '/dashboard/support', label: 'Support', icon: LifeBuoy, tooltip: 'Support' },
   { href: '/dashboard/about', label: 'About', icon: Info, tooltip: 'About SAMVEDNA' },
 ];
