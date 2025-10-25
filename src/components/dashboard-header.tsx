@@ -15,9 +15,19 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 function ThemeSwitcher() {
+  const [mounted, setMounted] = useState(false)
   const { setTheme, theme } = useTheme();
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return null
+  }
 
   return (
     <Button
