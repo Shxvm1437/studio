@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Hand, Type, BookOpen, Sparkles } from "lucide-react";
+import { Logo } from "@/components/logo";
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero');
 
@@ -34,7 +35,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <header className="px-4 lg:px-6 h-14 flex items-center">
         <Link href="#" className="flex items-center justify-center" prefetch={false}>
-          <Hand className="h-6 w-6 text-primary" />
+          <Logo className="h-6 w-6" />
           <span className="sr-only">SAMVEDNA</span>
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6">

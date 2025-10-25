@@ -15,10 +15,10 @@ import {
   SidebarInset,
 } from '@/components/ui/sidebar';
 import { NAV_ITEMS } from '@/lib/constants';
-import { Hand } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DashboardHeader } from '@/components/dashboard-header';
 import { cn } from '@/lib/utils';
+import { Logo } from '@/components/logo';
 
 export default function DashboardLayout({
   children,
@@ -37,7 +37,7 @@ export default function DashboardLayout({
               'group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0'
             )}
           >
-            <Hand className="size-6 shrink-0 text-primary" />
+            <Logo className="size-6 shrink-0" />
             <span
               className={cn(
                 'text-lg font-semibold font-headline',
