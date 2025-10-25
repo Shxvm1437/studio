@@ -37,16 +37,16 @@ export default function SettingsPage() {
                         <div className="grid sm:grid-cols-2 gap-4">
                             <div className="space-y-2">
                                 <Label htmlFor="firstName">First Name</Label>
-                                <Input id="firstName" defaultValue="Jane" />
+                                <Input id="firstName" defaultValue="Max" />
                             </div>
                              <div className="space-y-2">
                                 <Label htmlFor="lastName">Last Name</Label>
-                                <Input id="lastName" defaultValue="Doe" />
+                                <Input id="lastName" defaultValue="Robinson" />
                             </div>
                         </div>
                          <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" defaultValue="jane.doe@example.com" />
+                            <Input id="email" type="email" defaultValue="m@example.com" />
                         </div>
                     </CardContent>
                 </Card>
