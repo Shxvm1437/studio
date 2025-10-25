@@ -49,7 +49,8 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 relative">
+        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 relative overflow-hidden">
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-primary/10 via-background to-accent/10 animated-gradient opacity-50" />
           <div className="absolute inset-0 z-0">
             {heroImage && (
               <Image
@@ -57,7 +58,7 @@ export default function Home() {
                 alt={heroImage.description}
                 data-ai-hint={heroImage.imageHint}
                 fill
-                className="object-cover opacity-20"
+                className="object-cover opacity-10"
               />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
