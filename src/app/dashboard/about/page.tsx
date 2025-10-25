@@ -1,6 +1,9 @@
 import { Logo } from "@/components/logo";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Twitter, Facebook, Instagram, Linkedin } from "lucide-react";
+import Link from "next/link";
 
 const features = [
     {
@@ -28,6 +31,13 @@ const features = [
         description: "An intelligent AI chatbot to help learners, teachers, and parents on their educational journey.",
     }
 ];
+
+const socialLinks = [
+    { name: "Twitter", icon: Twitter, href: "#" },
+    { name: "Facebook", icon: Facebook, href: "#" },
+    { name: "Instagram", icon: Instagram, href: "#" },
+    { name: "LinkedIn", icon: Linkedin, href: "#" },
+]
 
 export default function AboutPage() {
   return (
@@ -76,6 +86,24 @@ export default function AboutPage() {
                 <p className="text-muted-foreground">{feature.description}</p>
               </CardContent>
             </Card>
+          ))}
+        </div>
+      </div>
+
+      <Separator className="my-12" />
+
+      <div className="text-center space-y-4">
+        <h2 className="text-3xl font-bold font-headline text-primary">Follow Us</h2>
+        <p className="text-muted-foreground">
+          Stay connected and join our community on social media.
+        </p>
+        <div className="flex justify-center gap-4 mt-4">
+          {socialLinks.map((social) => (
+            <Button key={social.name} variant="outline" size="icon" asChild>
+              <Link href={social.href} target="_blank" aria-label={social.name}>
+                <social.icon className="h-5 w-5" />
+              </Link>
+            </Button>
           ))}
         </div>
       </div>
