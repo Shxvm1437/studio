@@ -4,11 +4,12 @@ import { useState, useRef, useEffect, useTransition } from 'react';
 import { samvednaAssist } from '@/ai/flows/chatbot';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Send, CircleDashed, Bot, User } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -57,7 +58,13 @@ export default function ChatbotPage() {
             description: e.message || 'An unknown error occurred.',
         });
         // Remove the optimistic user message if the call fails
-        setMessages(prev => prev.slice(0, -1));
+        setMessages(prev => {
+            const newMessages = [...prev];
+            if(newMessages.at(-1)?.role === 'user') {
+                newMessages.pop();
+            }
+            return newMessages;
+          });
       }
     });
   };
@@ -80,13 +87,13 @@ export default function ChatbotPage() {
                 </div>
               )}
               {messages.map((message, index) => (
-                <div key={index} className={`flex items-start gap-3 ${message.role === 'user' ? 'justify-end' : ''}`}>
+                <div key={index} className={cn('flex items-start gap-3', message.role === 'user' ? 'justify-end' : 'justify-start')}>
                   {message.role === 'assistant' && (
                     <Avatar className="w-8 h-8 border">
                       <AvatarFallback><Bot size={18} /></AvatarFallback>
                     </Avatar>
                   )}
-                  <div className={`rounded-lg p-3 max-w-[80%] ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                  <div className={cn('rounded-lg p-3 max-w-[80%]', message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>
                     <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                   </div>
                   {message.role === 'user' && (
