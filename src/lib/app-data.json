@@ -99,10 +99,10 @@
       "4": ["English", "Maths", "Science", "Life Skills", "Communication"],
       "5": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
       "6": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
-      "7": ["English", 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-      "8": ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-      "9": ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication'],
-      "10": ['English', 'Maths', 'Science', 'Social Studies', 'Life Skills', 'Communication']
+      "7": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
+      "8": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
+      "9": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
+      "10": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"]
     }
   },
   "tests": {
@@ -210,5 +210,3 @@
     }
   ]
 }
-
-  
