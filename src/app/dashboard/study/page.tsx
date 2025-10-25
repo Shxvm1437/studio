@@ -1,5 +1,5 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { BookOpen, Sparkles, User, Bot } from "lucide-react";
+import { BookOpen, Sparkles, User, Bot, Download } from "lucide-react";
 import Link from "next/link";
 
 const studySections = [
@@ -18,7 +18,7 @@ const studySections = [
     {
         title: "My Downloads",
         description: "Access your saved notes and downloaded materials.",
-        icon: User,
+        icon: Download,
         href: "/dashboard/study/my-download"
     },
     {
