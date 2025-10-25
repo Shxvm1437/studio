@@ -64,7 +64,7 @@ export default function LearnPage() {
                 {category.lessons.map((lesson, lessonIndex) => {
                   const lessonImage = PlaceHolderImages.find(img => img.id === lesson.imageId);
                   return (
-                    <Card key={lessonIndex} className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer">
+                    <Card key={lessonIndex} className="overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer">
                       <div className="relative aspect-video">
                         {lessonImage && (
                           <Image 

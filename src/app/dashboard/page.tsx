@@ -7,13 +7,13 @@ import { CardFooter } from "@/components/ui/card";
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-4">
-      <div className="space-y-1.5">
+      <div className="space-y-1.5 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <h1 className="text-2xl font-bold font-headline">Welcome Back!</h1>
         <p className="text-muted-foreground">Here's a quick overview of your journey with SAMVEDNA.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="animate-in fade-in slide-in-from-bottom-6 duration-500" style={{ animationDelay: '100ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Lessons Completed</CardTitle>
             <BookOpen className="h-4 w-4 text-muted-foreground" />
@@ -23,7 +23,7 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">Keep up the great work!</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-in fade-in slide-in-from-bottom-6 duration-500" style={{ animationDelay: '200ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Practice Minutes</CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
@@ -33,7 +33,7 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">+20.1% from last month</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-in fade-in slide-in-from-bottom-6 duration-500" style={{ animationDelay: '300ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Last Translation</CardTitle>
             <Hand className="h-4 w-4 text-muted-foreground" />
@@ -43,7 +43,7 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">Translated 2 hours ago</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-in fade-in slide-in-from-bottom-6 duration-500" style={{ animationDelay: '400ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">AI Contributions</CardTitle>
             <Sparkles className="h-4 w-4 text-muted-foreground" />
@@ -56,7 +56,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="flex flex-col">
+        <Card className="flex flex-col animate-in fade-in slide-in-from-bottom-8 duration-500" style={{ animationDelay: '500ms' }}>
           <CardHeader>
             <CardTitle className="font-headline">Continue Learning</CardTitle>
             <CardDescription>Pick up where you left off in your last lesson.</CardDescription>
@@ -71,7 +71,7 @@ export default function DashboardPage() {
             </Button>
           </CardFooter>
         </Card>
-        <Card className="flex flex-col">
+        <Card className="flex flex-col animate-in fade-in slide-in-from-bottom-8 duration-500" style={{ animationDelay: '600ms' }}>
           <CardHeader>
             <CardTitle className="font-headline">Quick Translate</CardTitle>
             <CardDescription>Instantly translate a word or phrase.</CardDescription>

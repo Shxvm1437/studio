@@ -33,7 +33,7 @@ const features = [
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="px-4 lg:px-6 h-14 flex items-center">
+      <header className="px-4 lg:px-6 h-14 flex items-center animate-in fade-in slide-in-from-top-4 duration-500">
         <Link href="#" className="flex items-center justify-center" prefetch={false}>
           <Logo className="h-6 w-6" />
           <span className="sr-only">SAMVEDNA</span>
@@ -64,7 +64,7 @@ export default function Home() {
           </div>
           <div className="container px-4 md:px-6 relative z-10">
             <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-              <div className="flex flex-col justify-center space-y-4">
+              <div className="flex flex-col justify-center space-y-4 animate-in fade-in slide-in-from-left-8 duration-700">
                 <div className="space-y-2">
                   <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
                     SAMVEDNA
@@ -99,7 +99,11 @@ export default function Home() {
             </div>
             <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-4 mt-12">
               {features.map((feature, index) => (
-                <div key={index} className="grid gap-1 text-center p-6 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow">
+                <div 
+                  key={index}
+                  className="grid gap-1 text-center p-6 rounded-lg bg-card shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105 animate-in fade-in slide-in-from-bottom-8"
+                  style={{ animationDelay: `${index * 150}ms` }}
+                >
                   <div className="flex justify-center items-center mb-4">{feature.icon}</div>
                   <h3 className="text-lg font-bold font-headline">{feature.title}</h3>
                   <p className="text-sm text-muted-foreground">{feature.description}</p>
