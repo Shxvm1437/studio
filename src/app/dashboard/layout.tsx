@@ -13,19 +13,79 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarInset,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
 import { NAV_ITEMS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { DashboardHeader } from '@/components/dashboard-header';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/components/logo';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { ChevronDown } from 'lucide-react';
+
+
+function NavMenu() {
+  const pathname = usePathname();
+  const [openSubMenu, setOpenSubMenu] = React.useState<string | null>(
+    NAV_ITEMS.find(item => item.subItems?.some(sub => pathname.startsWith(sub.href)))?.href || null
+  );
+
+  return (
+    <SidebarMenu>
+      {NAV_ITEMS.map((item) =>
+        item.subItems ? (
+          <Collapsible key={item.href} open={openSubMenu === item.href} onOpenChange={() => setOpenSubMenu(openSubMenu === item.href ? null : item.href)}>
+            <CollapsibleTrigger asChild>
+               <SidebarMenuButton
+                className="[&>svg:last-child]:-rotate-90 [&[data-state=open]>svg:last-child]:rotate-0"
+                isActive={pathname.startsWith(item.href)}
+                tooltip={{ children: item.tooltip }}
+              >
+                <item.icon />
+                <span>{item.label}</span>
+                <ChevronDown className="ml-auto transition-transform duration-200" />
+              </SidebarMenuButton>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                {item.subItems.map((subItem) => (
+                  <SidebarMenuItem key={subItem.href}>
+                     <SidebarMenuSubButton asChild isActive={pathname === subItem.href}>
+                        <Link href={subItem.href}>
+                            <span>{subItem.label}</span>
+                        </Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenuSub>
+            </CollapsibleContent>
+          </Collapsible>
+        ) : (
+          <SidebarMenuItem key={item.href}>
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === item.href}
+              tooltip={{ children: item.tooltip }}
+            >
+              <Link href={item.href}>
+                <item.icon />
+                <span>{item.label}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        )
+      )}
+    </SidebarMenu>
+  );
+}
+
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
 
   return (
     <SidebarProvider>
@@ -49,22 +109,7 @@ export default function DashboardLayout({
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarMenu>
-            {NAV_ITEMS.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  tooltip={{ children: item.tooltip }}
-                >
-                  <Link href={item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+          <NavMenu />
         </SidebarContent>
         <SidebarFooter>
           <div className="group-data-[collapsible=icon]:hidden p-2">
