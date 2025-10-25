@@ -16,10 +16,17 @@ type Message = {
   content: string;
 };
 
+const suggestedQuestions = [
+  "How do I sign 'water'?",
+  "Generate a lesson plan for teaching colors.",
+  "How can I help my child practice at home?",
+];
+
 export default function ChatbotPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isPending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
@@ -33,16 +40,11 @@ export default function ChatbotPage() {
     }
   }, [messages, isPending]);
 
-  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const message = formData.get('message') as string;
-
+  const submitMessage = (message: string) => {
     if (!message.trim()) return;
 
     setMessages(prev => [...prev, { role: 'user', content: message }]);
-    formRef.current?.reset();
-
+    
     startTransition(async () => {
       try {
         const result = await samvednaAssist({ message });
@@ -60,14 +62,28 @@ export default function ChatbotPage() {
         // Remove the optimistic user message if the call fails
         setMessages(prev => {
             const newMessages = [...prev];
-            if(newMessages.at(-1)?.role === 'user') {
+            // Find the user message that caused the error and remove it and the potential failed assistant message
+             if(newMessages.at(-1)?.role === 'user') {
                 newMessages.pop();
             }
             return newMessages;
           });
       }
     });
+  }
+
+  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const message = formData.get('message') as string;
+    submitMessage(message);
+    formRef.current?.reset();
+    inputRef.current?.focus();
   };
+
+  const handleSuggestionClick = (question: string) => {
+    submitMessage(question);
+  }
 
   return (
     <div className="flex flex-col h-[calc(100vh-8rem)]">
@@ -79,15 +95,29 @@ export default function ChatbotPage() {
         <CardContent className="flex-1 p-0 flex flex-col">
           <ScrollArea className="flex-1 p-6" ref={scrollAreaRef}>
             <div className="space-y-6">
-              {messages.length === 0 && (
-                <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full pt-16">
-                    <Bot className="w-12 h-12 mb-4" />
+              {messages.length === 0 && !isPending && (
+                <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full pt-10">
+                    <Avatar className="w-12 h-12 border mb-4">
+                      <AvatarFallback><Bot size={32} /></AvatarFallback>
+                    </Avatar>
                     <p className="text-lg font-medium">Hello! I'm SAMVEDNA Assist.</p>
-                    <p>How can I help you today?</p>
+                    <p className='mb-4'>How can I help you today?</p>
+                    <div className='flex flex-col gap-2 w-full max-w-sm'>
+                      {suggestedQuestions.map((q, i) => (
+                        <Button 
+                          key={i} 
+                          variant="outline" 
+                          className="text-left justify-start"
+                          onClick={() => handleSuggestionClick(q)}
+                        >
+                          {q}
+                        </Button>
+                      ))}
+                    </div>
                 </div>
               )}
               {messages.map((message, index) => (
-                <div key={index} className={cn('flex items-start gap-3', message.role === 'user' ? 'justify-end' : 'justify-start')}>
+                <div key={index} className={cn('flex items-start gap-3', message.role === 'user' ? 'justify-end' : '')}>
                   {message.role === 'assistant' && (
                     <Avatar className="w-8 h-8 border">
                       <AvatarFallback><Bot size={18} /></AvatarFallback>
@@ -118,6 +148,7 @@ export default function ChatbotPage() {
           <div className="p-4 border-t">
             <form onSubmit={handleFormSubmit} ref={formRef} className="flex items-center gap-2">
               <Input
+                ref={inputRef}
                 name="message"
                 placeholder="Ask me anything..."
                 autoComplete="off"

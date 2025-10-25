@@ -16,10 +16,18 @@ type Message = {
   content: string;
 };
 
+const suggestedQuestions = [
+    "How do I sign 'help'?",
+    "Give me ideas for a fun practice game.",
+    "Explain my child's progress.",
+];
+
+
 function ChatContent() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isPending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
@@ -34,15 +42,10 @@ function ChatContent() {
     }
   }, [messages, isPending]);
 
-  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const message = formData.get('message') as string;
-
-    if (!message.trim()) return;
+  const submitMessage = (message: string) => {
+     if (!message.trim()) return;
 
     setMessages(prev => [...prev, { role: 'user', content: message }]);
-    formRef.current?.reset();
 
     startTransition(async () => {
         try {
@@ -68,7 +71,20 @@ function ChatContent() {
           });
         }
     });
+  }
+
+  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const message = formData.get('message') as string;
+    submitMessage(message);
+    formRef.current?.reset();
+    inputRef.current?.focus();
   };
+
+  const handleSuggestionClick = (question: string) => {
+    submitMessage(question);
+  }
 
   return (
     <div className="flex flex-col h-[60vh] w-[350px] sm:w-[400px]">
@@ -78,15 +94,30 @@ function ChatContent() {
       </div>
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
         <div className="space-y-4">
-          {messages.length === 0 && (
-            <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full pt-16">
-                <Bot className="w-10 h-10 mb-2" />
+          {messages.length === 0 && !isPending && (
+            <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full pt-10">
+                <Avatar className="w-10 h-10 border mb-2">
+                    <AvatarFallback><Bot size={24} /></AvatarFallback>
+                </Avatar>
                 <p className="text-sm font-medium">Hello! I'm here to help.</p>
-                <p className='text-xs'>Ask me anything!</p>
+                <p className='text-xs mb-4'>Ask me anything, or try a suggestion:</p>
+                 <div className='flex flex-col gap-2 w-full px-4'>
+                    {suggestedQuestions.map((q, i) => (
+                    <Button 
+                        key={i} 
+                        variant="outline" 
+                        size="sm"
+                        className="text-left justify-start h-auto py-2"
+                        onClick={() => handleSuggestionClick(q)}
+                    >
+                        {q}
+                    </Button>
+                    ))}
+                </div>
             </div>
           )}
           {messages.map((message, index) => (
-            <div key={index} className={cn('flex items-start gap-3', message.role === 'user' ? 'justify-end' : 'justify-start')}>
+            <div key={index} className={cn('flex items-start gap-3', message.role === 'user' ? 'justify-end' : '')}>
               {message.role === 'assistant' && (
                 <Avatar className="w-7 h-7 border">
                   <AvatarFallback><Bot size={16} /></AvatarFallback>
@@ -117,6 +148,7 @@ function ChatContent() {
       <div className="p-3 border-t">
         <form onSubmit={handleFormSubmit} ref={formRef} className="flex items-center gap-2">
           <Input
+            ref={inputRef}
             name="message"
             placeholder="Ask anything..."
             autoComplete="off"
