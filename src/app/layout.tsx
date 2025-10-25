@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
+import { ChatbotPopover } from '@/components/chatbot-popover';
 
 export const metadata: Metadata = {
   title: 'SAMVEDNA',
@@ -30,6 +31,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <ChatbotPopover />
           <Toaster />
         </ThemeProvider>
       </body>
