@@ -87,7 +87,7 @@ function ChatContent() {
   }
 
   return (
-    <div className="flex flex-col h-[60vh] w-[350px] sm:w-[400px]">
+    <div className="flex flex-col h-[70vh] w-[400px] sm:w-[450px]">
       <div className="p-4 border-b text-center">
         <h3 className="font-medium font-headline">SAMVEDNA Assist</h3>
         <p className="text-xs text-muted-foreground">Your AI Companion</p>
