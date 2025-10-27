@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,7 +59,7 @@ export default function Home() {
                 alt={heroImage.description}
                 data-ai-hint={heroImage.imageHint}
                 fill
-                className="object-cover opacity-10"
+                className="object-cover opacity-20"
               />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
