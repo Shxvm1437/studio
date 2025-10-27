@@ -165,8 +165,6 @@ function TextToSignTab() {
         const result = await textToSignVideo(text);
         if (result?.video) {
           setVideoUrl(result.video);
-        } else {
-           throw new Error('Video generation failed. Please try again.');
         }
       } catch (e: any) {
         console.error(e);
@@ -276,8 +274,6 @@ function SpeechToSignTab() {
                const result = await textToSignVideo(mockText);
                if (result?.video) {
                  setVideoUrl(result.video);
-               } else {
-                  throw new Error('Video generation failed. Please try again.');
                }
             } catch (e: any) {
               console.error(e);

@@ -109,8 +109,6 @@ export default function LearnPage() {
 
         if (result?.video) {
           setVideoUrl(result.video);
-        } else {
-           throw new Error('Video generation failed. Please try again.');
         }
 
       } catch (e: any) {
