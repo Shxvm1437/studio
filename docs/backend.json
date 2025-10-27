@@ -410,7 +410,7 @@
           },
           "description": "Stores all community posts. Accessible to all authenticated users.",
           "security": {
-            "read": "auth != null",
+            "read": "request.auth != null",
             "write": "request.auth.uid == request.resource.data.authorId"
           },
           "params": [
