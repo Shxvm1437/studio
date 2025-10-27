@@ -79,38 +79,35 @@ export function CreatePostForm() {
     }
     
     setIsSubmitting(true);
-    try {
-      const postsCollection = collection(firestore, 'communityPosts');
-      
-      const postData: any = {
-        authorId: user.uid,
-        authorName: user.displayName,
-        authorPhotoURL: user.photoURL,
-        content: content.trim(),
-        category: category,
-        createdAt: serverTimestamp(),
-      };
+    
+    const postsCollection = collection(firestore, 'communityPosts');
+    
+    const postData: any = {
+      authorId: user.uid,
+      authorName: user.displayName,
+      authorPhotoURL: user.photoURL,
+      content: content.trim(),
+      category: category,
+      createdAt: serverTimestamp(),
+      imageUrl: null,
+      videoUrl: null,
+    };
 
-      if (file && filePreview) {
-          if (file.type.startsWith('image/')) {
-              postData.imageUrl = filePreview;
-          } else if (file.type.startsWith('video/')) {
-              postData.videoUrl = filePreview;
-          }
-      }
-
-      addDocumentNonBlocking(postsCollection, postData);
-
-      setContent('');
-      setCategory('');
-      removeFile();
-      toast({ title: 'Post submitted!', description: 'Your post has been shared with the community.' });
-    } catch (error) {
-      console.error("Error creating post:", error);
-      toast({ variant: 'destructive', title: 'Error submitting post.' });
-    } finally {
-      setIsSubmitting(false);
+    if (file && filePreview) {
+        if (file.type.startsWith('image/')) {
+            postData.imageUrl = filePreview;
+        } else if (file.type.startsWith('video/')) {
+            postData.videoUrl = filePreview;
+        }
     }
+
+    addDocumentNonBlocking(postsCollection, postData);
+
+    setContent('');
+    setCategory('');
+    removeFile();
+    setIsSubmitting(false);
+    toast({ title: 'Post submitted!', description: 'Your post has been shared with the community.' });
   };
 
   if (!user) {
@@ -154,7 +151,7 @@ export function CreatePostForm() {
                                 ) : (
                                     <video src={filePreview} className="rounded-lg w-full aspect-video bg-black" controls />
                                 )}
-                                <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-7 w-7" onClick={removeFile}>
+                                <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-7 w-7" onClick={removeFile} disabled={isSubmitting}>
                                     <XCircle className="h-4 w-4" />
                                     <span className="sr-only">Remove file</span>
                                 </Button>
