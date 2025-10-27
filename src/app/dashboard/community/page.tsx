@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { CreatePostForm } from '@/components/community/create-post-form';
 import { PostCard } from '@/components/community/post-card';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, query, orderBy, limit, where } from 'firebase/firestore';
+import { collection, query, orderBy, limit, where, QueryConstraint } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
@@ -18,14 +18,18 @@ export default function CommunityPage() {
 
   const postsQuery = useMemoFirebase(() => {
     if (!firestore || isUserLoading) return null;
-    
-    const baseQuery = query(collection(firestore, 'communityPosts'), orderBy('createdAt', 'desc'));
-    
-    if (categoryFilter === 'All') {
-      return limit(baseQuery, 20);
-    } else {
-      return query(baseQuery, where('category', '==', categoryFilter), limit(20));
+
+    const postsCollection = collection(firestore, 'communityPosts');
+    const constraints: QueryConstraint[] = [
+        orderBy('createdAt', 'desc'),
+        limit(20)
+    ];
+
+    if (categoryFilter !== 'All') {
+        constraints.push(where('category', '==', categoryFilter));
     }
+
+    return query(postsCollection, ...constraints);
   }, [firestore, isUserLoading, categoryFilter]);
 
   const { data: posts, isLoading: arePostsLoading } = useCollection(postsQuery);
