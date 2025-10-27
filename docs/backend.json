@@ -409,6 +409,10 @@
             "$ref": "#/backend/entities/Post"
           },
           "description": "Stores all community posts. Accessible to all authenticated users.",
+          "security": {
+            "read": "auth != null",
+            "write": "request.auth.uid == request.resource.data.authorId"
+          },
           "params": [
             {
               "name": "postId",
@@ -461,3 +465,5 @@
     "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the SAMVEDNA platform. It leverages path-based ownership for user-related data and avoids hierarchical authorization dependencies (`get()` calls) by denormalizing data where necessary. The structure supports the core features of the application including user management, avatar customization, learning modules, lessons, user progress tracking, a new community section with posts and replies.\n\n**Authorization Independence (Denormalization):** User-specific data like `AvatarCustomization` and `UserProgress` are stored under the `/users/{userId}` path. This eliminates the need to `get()` user documents in rules and enables atomic operations.\n\n**Structural Segregation (Homogeneous Security Posture):** Each collection serves a specific purpose, ensuring documents within the same collection share identical security needs. The new `/communityPosts` collection is a root collection to allow all authenticated users to read and create posts.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure list operations.  Because user data is stored under their respective user ID, listing operations are always scoped to a single user, preventing unauthorized data access.\n\n**User Roles:** Since the prompt specifies DBAC without custom claims, global roles like 'admin' would typically be handled by the existence of a document in a roles collection (e.g., `/roles_admin/{userId}`).  The absence of explicit admin roles in the entities provided means this is not implemented, but it should be considered as an option for future development."
   }
 }
+
+    
