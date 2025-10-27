@@ -7,11 +7,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { collection, serverTimestamp } from 'firebase/firestore';
-import { useState } from 'react';
-import { CircleDashed, Send, FileImage, Video } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { CircleDashed, Send, FileImage, Video, XCircle } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Label } from '../ui/label';
+import Image from 'next/image';
 
 const categories = ["Question", "Signing Tip", "Lesson Discussion", "General"];
 
@@ -26,7 +27,41 @@ export function CreatePostForm() {
   const [content, setContent] = useState('');
   const [category, setCategory] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [filePreview, setFilePreview] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = event.target.files?.[0];
+    if (selectedFile) {
+        if (selectedFile.size > 5 * 1024 * 1024) { // 5MB limit
+            toast({ variant: 'destructive', title: 'File is too large', description: 'Please select a file smaller than 5MB.' });
+            return;
+        }
+        setFile(selectedFile);
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            setFilePreview(reader.result as string);
+        };
+        reader.readAsDataURL(selectedFile);
+    }
+  };
+
+  const triggerFileSelect = (accept: string) => {
+    if (fileInputRef.current) {
+        fileInputRef.current.accept = accept;
+        fileInputRef.current.click();
+    }
+  };
+  
+  const removeFile = () => {
+      setFile(null);
+      setFilePreview(null);
+      if (fileInputRef.current) {
+          fileInputRef.current.value = '';
+      }
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,16 +81,29 @@ export function CreatePostForm() {
     setIsSubmitting(true);
     try {
       const postsCollection = collection(firestore, 'communityPosts');
-      addDocumentNonBlocking(postsCollection, {
+      
+      const postData: any = {
         authorId: user.uid,
         authorName: user.displayName,
         authorPhotoURL: user.photoURL,
         content: content.trim(),
         category: category,
         createdAt: serverTimestamp(),
-      });
+      };
+
+      if (file && filePreview) {
+          if (file.type.startsWith('image/')) {
+              postData.imageUrl = filePreview;
+          } else if (file.type.startsWith('video/')) {
+              postData.videoUrl = filePreview;
+          }
+      }
+
+      addDocumentNonBlocking(postsCollection, postData);
+
       setContent('');
       setCategory('');
+      removeFile();
       toast({ title: 'Post submitted!', description: 'Your post has been shared with the community.' });
     } catch (error) {
       console.error("Error creating post:", error);
@@ -99,6 +147,19 @@ export function CreatePostForm() {
                             className="min-h-[120px] text-base"
                             disabled={isSubmitting}
                         />
+                         {filePreview && (
+                            <div className="relative">
+                                {file?.type.startsWith('image/') ? (
+                                    <Image src={filePreview} alt="Preview" width={500} height={300} className="rounded-lg object-cover w-full aspect-video" />
+                                ) : (
+                                    <video src={filePreview} className="rounded-lg w-full aspect-video bg-black" controls />
+                                )}
+                                <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-7 w-7" onClick={removeFile}>
+                                    <XCircle className="h-4 w-4" />
+                                    <span className="sr-only">Remove file</span>
+                                </Button>
+                            </div>
+                        )}
                         <div>
                           <Label htmlFor='category-select'>Category</Label>
                           <Select onValueChange={setCategory} value={category} disabled={isSubmitting}>
@@ -116,10 +177,11 @@ export function CreatePostForm() {
                 </div>
                 <div className="flex justify-between items-center">
                     <div className="flex gap-2">
-                        <Button variant="ghost" size="icon" type="button" disabled>
+                         <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" />
+                        <Button variant="ghost" size="icon" type="button" onClick={() => triggerFileSelect('image/*')} disabled={isSubmitting || !!file}>
                             <FileImage className="text-muted-foreground" />
                         </Button>
-                         <Button variant="ghost" size="icon" type="button" disabled>
+                         <Button variant="ghost" size="icon" type="button" onClick={() => triggerFileSelect('video/*')} disabled={isSubmitting || !!file}>
                             <Video className="text-muted-foreground" />
                         </Button>
                     </div>
