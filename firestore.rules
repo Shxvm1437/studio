@@ -1,0 +1,140 @@
+/**
+ * @fileoverview Firestore Security Rules for the SAMVEDNA platform.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for personal data (profile, avatar, progress),
+ * while allowing public read access to learning module content. Write access to user-specific
+ * data is limited to the authenticated user.
+ *
+ * Data Structure:
+ * - /users/{userId}: User profiles, owned by the user with matching {userId}.
+ * - /users/{userId}/avatarCustomization: Avatar customization settings for a specific user.
+ * - /learningModules/{learningModuleId}: Publicly readable learning modules.
+ * - /learningModules/{learningModuleId}/lessons/{lessonId}: Publicly readable lessons within modules.
+ * - /users/{userId}/userProgress/{userProgressId}: Tracks user progress, owned by the user.
+ *
+ * Key Security Decisions:
+ * - User data is namespaced under /users/{userId} for strict ownership.
+ * - No user listing is allowed to prevent unauthorized data access.
+ * - Learning modules and lessons are publicly readable, but write access is not defined in the data model and is currently denied.
+ *
+ * Denormalization for Authorization:
+ * - AvatarCustomization documents include a 'userId' field to allow ownership validation without requiring a `get()` operation.
+ * - UserProgress documents include 'userId' and 'lessonId' fields for similar reasons.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Checks if the user is signed in.
+     * @path N/A (Helper function)
+     * @allow N/A
+     * @deny N/A
+     * @principle Verifies user authentication.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the user ID matches the authenticated user's ID.
+     * @path N/A (Helper function)
+     * @allow N/A
+     * @deny N/A
+     * @principle Enforces user ownership based on Firebase Authentication.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the user is the owner and the resource exists.
+     * @path N/A (Helper function)
+     * @allow N/A
+     * @deny N/A
+     * @principle Combines ownership and existence checks for safer destructive operations.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Rule set for user profiles.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' creates their profile.
+     * @allow (get) User with ID 'user123' reads their profile.
+     * @allow (update) User with ID 'user123' updates their profile.
+     * @deny (create) User with ID 'user123' tries to create profile for 'user456'.
+     * @deny (update) User with ID 'user123' tries to update profile for 'user456'.
+     * @principle Enforces document ownership for writes, allows owner to read.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rule set for avatar customizations.
+     * @path /users/{userId}/avatarCustomization
+     * @allow (create) User with ID 'user123' creates their avatar customization.
+     * @allow (get) User with ID 'user123' reads their avatar customization.
+     * @allow (update) User with ID 'user123' updates their avatar customization.
+     * @deny (create) User with ID 'user123' tries to create avatar customization for 'user456'.
+     * @deny (update) User with ID 'user123' tries to update avatar customization for 'user456'.
+     * @principle Enforces document ownership for writes, allows owner to read.
+     */
+    match /users/{userId}/avatarCustomization {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rule set for learning modules.
+     * @path /learningModules/{learningModuleId}
+     * @allow (get) Any user can read learning modules.
+     * @deny (create) No write permissions defined for learning modules in the prompt.
+     * @principle Allows public read access.
+     */
+    match /learningModules/{learningModuleId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // TODO: Add admin role validation
+    }
+
+    /**
+     * @description Rule set for lessons within learning modules.
+     * @path /learningModules/{learningModuleId}/lessons/{lessonId}
+     * @allow (get) Any user can read lessons.
+     * @deny (create) No write permissions defined for lessons in the prompt.
+     * @principle Allows public read access.
+     */
+    match /learningModules/{learningModuleId}/lessons/{lessonId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // TODO: Add admin role validation
+    }
+
+    /**
+     * @description Rule set for user progress.
+     * @path /users/{userId}/userProgress/{userProgressId}
+     * @allow (create) User with ID 'user123' creates their progress.
+     * @allow (get) User with ID 'user123' reads their progress.
+     * @allow (update) User with ID 'user123' updates their progress.
+     * @deny (create) User with ID 'user123' tries to create progress for 'user456'.
+     * @deny (update) User with ID 'user123' tries to update progress for 'user456'.
+     * @principle Enforces document ownership for writes, allows owner to read.
+     */
+    match /users/{userId}/userProgress/{userProgressId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the SAMVEDNA platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name."
+        },
+        "avatarCustomization": {
+          "type": "string",
+          "description": "Reference to AvatarCustomization. (Relationship: User 1:1 AvatarCustomization)"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "displayName"
+      ]
+    },
+    "AvatarCustomization": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AvatarCustomization",
+      "type": "object",
+      "description": "Represents the customization options for a user's 3D avatar.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the avatar customization."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 AvatarCustomization)"
+        },
+        "skinColor": {
+          "type": "string",
+          "description": "Skin color of the avatar (e.g., hex code)."
+        },
+        "hairStyle": {
+          "type": "string",
+          "description": "Hair style of the avatar."
+        },
+        "clothing": {
+          "type": "string",
+          "description": "Avatar's clothing style."
+        }
+      },
+      "required": [
+        "id",
+        "userId"
+      ]
+    },
+    "LearningModule": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LearningModule",
+      "type": "object",
+      "description": "Represents a learning module for sign language.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the learning module."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the learning module."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the learning module."
+        },
+        "lessons": {
+          "type": "array",
+          "description": "List of lesson ids in this module.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "Lesson": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Lesson",
+      "type": "object",
+      "description": "Represents a lesson within a learning module.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the lesson."
+        },
+        "moduleId": {
+          "type": "string",
+          "description": "Reference to LearningModule. (Relationship: LearningModule 1:N Lesson)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the lesson."
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the lesson (e.g., text, video URL)."
+        }
+      },
+      "required": [
+        "id",
+        "moduleId",
+        "title"
+      ]
+    },
+    "UserProgress": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProgress",
+      "type": "object",
+      "description": "Tracks a user's progress within a learning module or lesson.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user progress entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserProgress)"
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "Reference to Lesson. (Relationship: Lesson 1:N UserProgress)"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Indicates whether the lesson is completed by the user."
+        },
+        "score": {
+          "type": "number",
+          "description": "User's score for the lesson, if applicable."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "lessonId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles.  Root-level collection for user data. Contains the user's core information.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, derived from Firebase Authentication."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/avatarCustomization",
+        "definition": {
+          "entityName": "AvatarCustomization",
+          "schema": {
+            "$ref": "#/backend/entities/AvatarCustomization"
+          },
+          "description": "Stores user avatar customizations.  A subcollection of users ensures only the user can modify their own avatar. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, derived from Firebase Authentication."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/learningModules/{learningModuleId}",
+        "definition": {
+          "entityName": "LearningModule",
+          "schema": {
+            "$ref": "#/backend/entities/LearningModule"
+          },
+          "description": "Stores learning module definitions.  Accessible to all users for viewing, but potentially restricted access for creation/modification.",
+          "params": [
+            {
+              "name": "learningModuleId",
+              "description": "The unique identifier for the learning module."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/learningModules/{learningModuleId}/lessons/{lessonId}",
+        "definition": {
+          "entityName": "Lesson",
+          "schema": {
+            "$ref": "#/backend/entities/Lesson"
+          },
+          "description": "Stores lessons associated with a learning module. A subcollection of learningModules ensures lessons are scoped correctly. Includes denormalized 'moduleId' for potential authorization needs.  Potentially read-only for regular users, with restricted access for content creators.",
+          "params": [
+            {
+              "name": "learningModuleId",
+              "description": "The unique identifier for the learning module."
+            },
+            {
+              "name": "lessonId",
+              "description": "The unique identifier for the lesson."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/userProgress/{userProgressId}",
+        "definition": {
+          "entityName": "UserProgress",
+          "schema": {
+            "$ref": "#/backend/entities/UserProgress"
+          },
+          "description": "Stores user progress for each lesson.  A subcollection of users ensures only the user can modify their own progress. Includes denormalized 'userId' and 'lessonId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, derived from Firebase Authentication."
+            },
+            {
+              "name": "userProgressId",
+              "description": "The unique identifier for the user progress entry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the SAMVEDNA platform. It leverages path-based ownership for user-related data and avoids hierarchical authorization dependencies (`get()` calls) by denormalizing data where necessary. The structure supports the core features of the application including user management, avatar customization, learning modules, lessons, and user progress tracking.\n\n**Authorization Independence (Denormalization):** User-specific data like `AvatarCustomization` and `UserProgress` are stored under the `/users/{userId}` path. This eliminates the need to `get()` user documents in rules and enables atomic operations.\n\n**Structural Segregation (Homogeneous Security Posture):** Each collection serves a specific purpose, ensuring documents within the same collection share identical security needs.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure list operations.  Because user data is stored under their respective user ID, listing operations are always scoped to a single user, preventing unauthorized data access.\n\n**User Roles:** Since the prompt specifies DBAC without custom claims, global roles like 'admin' would typically be handled by the existence of a document in a roles collection (e.g., `/roles_admin/{userId}`).  The absence of explicit admin roles in the entities provided means this is not implemented, but it should be considered as an option for future development."
+  }
+}
