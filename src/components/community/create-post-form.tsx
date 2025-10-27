@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
@@ -36,7 +37,7 @@ export function CreatePostForm() {
     setIsSubmitting(true);
     try {
       const postsCollection = collection(firestore, 'communityPosts');
-      await addDocumentNonBlocking(postsCollection, {
+      addDocumentNonBlocking(postsCollection, {
         authorId: user.uid,
         authorName: user.displayName,
         authorPhotoURL: user.photoURL,
