@@ -183,6 +183,20 @@
           "type": "string",
           "description": "The text content of the post."
         },
+        "category": {
+          "type": "string",
+          "description": "The category of the post (e.g., 'Question', 'Signing Tip')."
+        },
+        "imageUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "An optional URL for an image attached to the post."
+        },
+        "videoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "An optional URL for a video attached to the post."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -194,6 +208,7 @@
         "authorId",
         "authorName",
         "content",
+        "category",
         "createdAt"
       ]
     },

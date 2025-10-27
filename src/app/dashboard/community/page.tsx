@@ -1,26 +1,35 @@
 
 'use client';
 
+import { useState } from 'react';
 import { CreatePostForm } from '@/components/community/create-post-form';
 import { PostCard } from '@/components/community/post-card';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, query, orderBy, limit } from 'firebase/firestore';
+import { collection, query, orderBy, limit, where } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+const categories = ["All", "Question", "Signing Tip", "Lesson Discussion", "General"];
 
 export default function CommunityPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
+  const [categoryFilter, setCategoryFilter] = useState('All');
 
   const postsQuery = useMemoFirebase(() => {
-    // Only create the query if the user is logged in and firestore is available.
-    // The `isUserLoading` check is crucial to prevent this from running before auth is confirmed.
     if (!firestore || isUserLoading) return null;
-    return query(collection(firestore, 'communityPosts'), orderBy('createdAt', 'desc'), limit(20));
-  }, [firestore, isUserLoading]);
+    
+    const baseQuery = query(collection(firestore, 'communityPosts'), orderBy('createdAt', 'desc'));
+    
+    if (categoryFilter === 'All') {
+      return limit(baseQuery, 20);
+    } else {
+      return query(baseQuery, where('category', '==', categoryFilter), limit(20));
+    }
+  }, [firestore, isUserLoading, categoryFilter]);
 
   const { data: posts, isLoading: arePostsLoading } = useCollection(postsQuery);
 
-  // The overall loading state depends on both user auth and post fetching.
   const isLoading = isUserLoading || arePostsLoading;
 
   return (
@@ -40,19 +49,29 @@ export default function CommunityPage() {
               <p className="text-sm text-accent-foreground/80 mt-2">
                 This is a safe space for learning. Ask questions, share tips, and collaborate with others. Remember to be kind and respectful.
               </p>
-              <button className="text-sm mt-4 font-semibold text-primary hover:underline">
-                Back to Learning
-              </button>
             </div>
         </div>
 
         <div className="lg:col-span-2 space-y-4">
-          <h2 className="text-2xl font-bold font-headline">Recent Posts</h2>
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-bold font-headline">Recent Posts</h2>
+            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Filter by category" />
+              </SelectTrigger>
+              <SelectContent>
+                {categories.map(cat => (
+                  <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
           {isLoading ? (
             <div className="space-y-4">
-              <Skeleton className="h-24 w-full rounded-lg" />
-              <Skeleton className="h-24 w-full rounded-lg" />
-              <Skeleton className="h-24 w-full rounded-lg" />
+              <Skeleton className="h-32 w-full rounded-lg" />
+              <Skeleton className="h-32 w-full rounded-lg" />
+              <Skeleton className="h-32 w-full rounded-lg" />
             </div>
           ) : posts && posts.length > 0 ? (
             posts.map(post => (
@@ -60,7 +79,8 @@ export default function CommunityPage() {
             ))
           ) : (
             <div className="text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg">
-                <p>No posts yet. Be the first to start a conversation!</p>
+                <p>No posts found for this category.</p>
+                <p className="text-sm">Be the first to start a conversation!</p>
             </div>
           )}
         </div>

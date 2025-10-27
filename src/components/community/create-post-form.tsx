@@ -8,8 +8,12 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { useState } from 'react';
-import { CircleDashed, Send } from 'lucide-react';
+import { CircleDashed, Send, FileImage, Video } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import { Label } from '../ui/label';
+
+const categories = ["Question", "Signing Tip", "Lesson Discussion", "General"];
 
 function getInitials(name: string | null | undefined) {
     if (!name) return 'U';
@@ -20,6 +24,7 @@ export function CreatePostForm() {
   const { user } = useUser();
   const firestore = useFirestore();
   const [content, setContent] = useState('');
+  const [category, setCategory] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -33,6 +38,10 @@ export function CreatePostForm() {
         toast({ variant: 'destructive', title: 'Post is too short.' });
         return;
     }
+    if (!category) {
+        toast({ variant: 'destructive', title: 'Please select a category.' });
+        return;
+    }
     
     setIsSubmitting(true);
     try {
@@ -42,10 +51,12 @@ export function CreatePostForm() {
         authorName: user.displayName,
         authorPhotoURL: user.photoURL,
         content: content.trim(),
+        category: category,
         createdAt: serverTimestamp(),
       });
       setContent('');
-      toast({ title: 'Post submitted!', description: 'Your question has been shared with the community.' });
+      setCategory('');
+      toast({ title: 'Post submitted!', description: 'Your post has been shared with the community.' });
     } catch (error) {
       console.error("Error creating post:", error);
       toast({ variant: 'destructive', title: 'Error submitting post.' });
@@ -70,7 +81,7 @@ export function CreatePostForm() {
   return (
     <Card>
         <CardHeader>
-            <CardTitle className="font-headline">Ask a Question</CardTitle>
+            <CardTitle className="font-headline">Create a New Post</CardTitle>
             <CardDescription>Share a tip or ask for help from the community.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -80,7 +91,7 @@ export function CreatePostForm() {
                         <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${user.uid}/40/40`} alt={user.displayName || 'User'} />
                         <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
                     </Avatar>
-                    <div className="flex-1">
+                    <div className="flex-1 space-y-4">
                         <Textarea
                             placeholder="What's on your mind? How can the community help?"
                             value={content}
@@ -88,10 +99,31 @@ export function CreatePostForm() {
                             className="min-h-[120px] text-base"
                             disabled={isSubmitting}
                         />
+                        <div>
+                          <Label htmlFor='category-select'>Category</Label>
+                          <Select onValueChange={setCategory} value={category} disabled={isSubmitting}>
+                            <SelectTrigger id='category-select'>
+                              <SelectValue placeholder="Select a category..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {categories.map(cat => (
+                                <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
                     </div>
                 </div>
-                <div className="flex justify-end">
-                    <Button type="submit" disabled={isSubmitting || content.trim().length < 10}>
+                <div className="flex justify-between items-center">
+                    <div className="flex gap-2">
+                        <Button variant="ghost" size="icon" type="button" disabled>
+                            <FileImage className="text-muted-foreground" />
+                        </Button>
+                         <Button variant="ghost" size="icon" type="button" disabled>
+                            <Video className="text-muted-foreground" />
+                        </Button>
+                    </div>
+                    <Button type="submit" disabled={isSubmitting || content.trim().length < 10 || !category}>
                         {isSubmitting ? (
                             <CircleDashed className="mr-2 animate-spin" />
                         ) : (
