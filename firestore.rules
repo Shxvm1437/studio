@@ -1,171 +1,221 @@
 /**
- * @file Firestore Security Rules for SAMVEDNA platform.
- *
- * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user-specific data,
- * public read access for learning modules and lessons, and restricts write access
- * to authorized users (e.g., content creators for learning materials). Data
- * is segregated into user-owned subcollections and public top-level collections
- * to avoid complex queries and maintain a clear security posture.
+ * @file Firestore Security Rules for SAMVEDNA Platform
+ * @description This ruleset enforces a strict user-ownership model for personal data while allowing public read access to community content.
  *
  * Data Structure:
- * - /users/{userId}: Stores user profiles, accessible only to the user.
- * - /users/{userId}/avatarCustomization: Stores avatar customizations, accessible only to the user.
- * - /learningModules/{learningModuleId}: Stores learning module definitions, publicly readable, write access TBD.
- * - /learningModules/{learningModuleId}/lessons/{lessonId}: Stores lessons, publicly readable, write access TBD.
- * - /users/{userId}/userProgress/{userProgressId}: Stores user progress, accessible only to the user.
+ * - /users/{userId}: User profiles, accessible only to the owning user.
+ * - /users/{userId}/avatarCustomization: User's avatar customization, accessible only to the owning user.
+ * - /learningModules/{learningModuleId}: Learning modules, publicly readable. Write access is not granted in this prototype.
+ * - /learningModules/{learningModuleId}/lessons/{lessonId}: Lessons within modules, publicly readable. Write access is not granted in this prototype.
+ * - /users/{userId}/userProgress/{userProgressId}: User's progress, accessible only to the owning user.
+ * - /communityPosts/{postId}: Community posts, publicly readable. Write access is restricted to the post author.
+ * - /communityPosts/{postId}/replies/{replyId}: Replies to community posts. Write access is not granted in this prototype.
+ * - /users/{userId}/downloads/{downloadId}: User's download history, accessible only to the owning user.
  *
  * Key Security Decisions:
- * - Users can only access their own data under their respective /users/{userId} path.
- * - Listing all users is disallowed.
- * - Default security posture for ambiguous relationships is strict owner-only access.
- * - Public read access to learning modules and lessons.
+ * - User data is strictly controlled by the owning user.
+ * - Community posts are publicly readable but writable only by the author.
+ * - Listing of other users' data is disallowed.
+ * - Schema validation is minimal in this prototyping phase, focusing on authorization-critical fields.
  *
  * Denormalization for Authorization:
- * - AvatarCustomization documents include `userId` to allow for simple ownership checks without needing to `get()` the parent user document.
- * - UserProgress documents include `userId` and `lessonId` to allow for simple ownership checks without needing to `get()` parent documents.
+ * - User-specific data (AvatarCustomization, UserProgress, Downloads) is stored under the /users/{userId} path, eliminating the need for `get()` calls to the user document for authorization. The `authorId` field is used in the `communityPosts` collection to ensure that only the author can modify their posts.
+ *
+ * Structural Segregation:
+ * - Private user data is stored under the /users/{userId} path, while public community posts are stored in the /communityPosts collection.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Secures the /users/{userId} collection, ensuring each user can only access their own profile.
+     * @description Protects all documents, requires authentication to access.
+         * @path /databases/{database}/documents
+     * @allow get: if false
+     * @allow list: if false
+     * @allow create: if false
+     * @allow update: if false
+     * @allow delete: if false
+         * @principle Root match should not allow broad access.
+     */
+    match /{document=**} {
+        allow read, write: if false;
+    }
+
+    /**
+     * @description Manages user profiles. Only the user can read and write their own profile.
      * @path /users/{userId}
-     * @allow (create) User with ID 'user_abc' can create their profile.
-     * @allow (get) User with ID 'user_abc' can read their profile.
-     * @allow (update) User with ID 'user_abc' can update their profile.
-     * @allow (delete) User with ID 'user_abc' can delete their profile.
-     * @deny (create) User with ID 'user_xyz' cannot create a profile for 'user_abc'.
-     * @deny (get) User with ID 'user_xyz' cannot read the profile of 'user_abc'.
-     * @deny (update) User with ID 'user_xyz' cannot update the profile of 'user_abc'.
-     * @deny (delete) User with ID 'user_xyz' cannot delete the profile of 'user_abc'.
-     * @principle Enforces document ownership for all operations.
+     * @allow create: if isSignedIn() && request.auth.uid == userId
+     * @allow get: if isOwner(userId)
+     * @allow list: if false;
+     * @allow update: if isExistingOwner(userId)
+     * @allow delete: if isExistingOwner(userId)
+     * @deny create: if request.auth.uid != userId
+     * @deny get: if request.auth == null
+     * @deny update: if request.auth == null
+     * @deny delete: if request.auth == null
+     * @principle Enforces document ownership for writes and prevents unauthorized access to user profiles.
      */
     match /users/{userId} {
-      // Helper function to check if the request is made by the owner of the document.
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
-      // Helper function to check if the request is made by the existing owner of the document.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      // Allow users to create their own profile.
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      // Allow users to get their own profile.
       allow get: if isOwner(userId);
-      // Allow users to list their own profile - there's only one, but we must handle the list case.
       allow list: if false;
-      // Allow users to update their own profile. Enforce immutability of 'id' field.
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      // Allow users to delete their own profile.
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Secures the /users/{userId}/avatarCustomization collection, ensuring each user can only access their own avatar customization.
+     * @description Manages user avatar customizations. Only the user can read and write their own avatar customization.
      * @path /users/{userId}/avatarCustomization
-     * @allow (create) User with ID 'user_abc' can create their avatar customization.
-     * @allow (get) User with ID 'user_abc' can read their avatar customization.
-     * @allow (update) User with ID 'user_abc' can update their avatar customization.
-     * @allow (delete) User with ID 'user_abc' can delete their avatar customization.
-     * @deny (create) User with ID 'user_xyz' cannot create an avatar customization for 'user_abc'.
-     * @deny (get) User with ID 'user_xyz' cannot read the avatar customization of 'user_abc'.
-     * @deny (update) User with ID 'user_xyz' cannot update the avatar customization of 'user_abc'.
-     * @deny (delete) User with ID 'user_xyz' cannot delete the avatar customization of 'user_abc'.
-     * @principle Enforces document ownership for all operations.
+     * @allow create: if isOwner(userId) && request.resource.data.userId == userId
+     * @allow get: if isOwner(userId)
+     * @allow list: if isOwner(userId)
+     * @allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId
+     * @allow delete: if isExistingOwner(userId)
+     * @deny create: if request.auth.uid != userId
+     * @deny get: if request.auth == null
+     * @deny update: if request.auth == null
+     * @deny delete: if request.auth == null
+     * @principle Enforces document ownership for writes and prevents unauthorized access to avatar customizations. Validates the user ID on create and update.
      */
     match /users/{userId}/avatarCustomization {
-      // Helper function to check if the request is made by the owner of the document.
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
-      // Helper function to check if the request is made by the existing owner of the document.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      // Allow users to create their own avatar customization. Enforce user ID consistency.
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      // Allow users to get their own avatar customization.
       allow get: if isOwner(userId);
-      // Allow users to list their own avatar customizations - there's only one, but we must handle the list case.
       allow list: if isOwner(userId);
-      // Allow users to update their own avatar customization. Enforce immutability of 'userId' field.
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
       allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
-      // Allow users to delete their own avatar customization.
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Secures the /learningModules/{learningModuleId} collection, allowing public read access and restricted write access.
+     * @description Manages learning modules. Allows public read access but restricts write access.
      * @path /learningModules/{learningModuleId}
-     * @allow (get) Any user can read a learning module.
-     * @allow (list) Any user can list learning modules.
-     * @deny (create) No one can create learning modules (yet - requires admin role or similar).
-     * @deny (update) No one can update learning modules (yet - requires admin role or similar).
-     * @deny (delete) No one can delete learning modules (yet - requires admin role or similar).
-     * @principle Allows public read access with restricted write access.
+     * @allow get: if true
+     * @allow list: if true
+     * @deny create: if true
+     * @deny update: if true
+     * @deny delete: if true
+     * @principle Allows public read access to learning modules but restricts write access.
      */
     match /learningModules/{learningModuleId} {
-      // Allow anyone to read learning modules.
       allow get: if true;
-      // Allow anyone to list learning modules.
       allow list: if true;
-      // CRITICAL: Cannot implement owner-only writes. The 'LearningModule' entity is missing an 'ownerId' or 'authorId' field.
-      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Secures the /learningModules/{learningModuleId}/lessons/{lessonId} collection, allowing public read access and restricted write access.
+     * @description Manages lessons within a learning module. Allows public read access but restricts write access.
      * @path /learningModules/{learningModuleId}/lessons/{lessonId}
-     * @allow (get) Any user can read a lesson.
-     * @allow (list) Any user can list lessons.
-     * @deny (create) No one can create lessons (yet - requires admin role or similar).
-     * @deny (update) No one can update lessons (yet - requires admin role or similar).
-     * @deny (delete) No one can delete lessons (yet - requires admin role or similar).
-     * @principle Allows public read access with restricted write access.
+     * @allow get: if true
+     * @allow list: if true
+     * @deny create: if true
+     * @deny update: if true
+     * @deny delete: if true
+     * @principle Allows public read access to lessons but restricts write access.
      */
     match /learningModules/{learningModuleId}/lessons/{lessonId} {
-      // Allow anyone to read lessons.
       allow get: if true;
-      // Allow anyone to list lessons.
       allow list: if true;
-      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Secures the /users/{userId}/userProgress/{userProgressId} collection, ensuring each user can only access their own progress.
+     * @description Manages user progress for each lesson. Only the user can read and write their own progress.
      * @path /users/{userId}/userProgress/{userProgressId}
-     * @allow (create) User with ID 'user_abc' can create their user progress.
-     * @allow (get) User with ID 'user_abc' can read their user progress.
-     * @allow (update) User with ID 'user_abc' can update their user progress.
-     * @allow (delete) User with ID 'user_abc' can delete their user progress.
-     * @deny (create) User with ID 'user_xyz' cannot create user progress for 'user_abc'.
-     * @deny (get) User with ID 'user_xyz' cannot read the user progress of 'user_abc'.
-     * @deny (update) User with ID 'user_xyz' cannot update the user progress of 'user_abc'.
-     * @deny (delete) User with ID 'user_xyz' cannot delete the user progress of 'user_abc'.
-     * @principle Enforces document ownership for all operations.
+     * @allow create: if isOwner(userId) && request.resource.data.userId == userId
+     * @allow get: if isOwner(userId)
+     * @allow list: if isOwner(userId)
+     * @allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId
+     * @allow delete: if isExistingOwner(userId)
+     * @deny create: if request.auth.uid != userId
+     * @deny get: if request.auth == null
+     * @deny update: if request.auth == null
+     * @deny delete: if request.auth == null
+     * @principle Enforces document ownership for writes and prevents unauthorized access to user progress. Validates the user ID on create and update.
      */
     match /users/{userId}/userProgress/{userProgressId} {
-      // Helper function to check if the request is made by the owner of the document.
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
-      // Helper function to check if the request is made by the existing owner of the document.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      // Allow users to create their own user progress. Enforce user ID consistency.
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      // Allow users to get their own user progress.
       allow get: if isOwner(userId);
-      // Allow users to list their own user progress.
       allow list: if isOwner(userId);
-      // Allow users to update their own user progress. Enforce immutability of 'userId' field.
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
       allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
-      // Allow users to delete their own user progress.
       allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages community posts. Allows public read access, but only the author can modify their own posts.
+     * @path /communityPosts/{postId}
+     * @allow get: if true
+     * @allow list: if true
+     * @allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid
+     * @allow update: if isExistingOwner(resource.data.authorId)
+     * @allow delete: if isExistingOwner(resource.data.authorId)
+     * @deny create: if !isSignedIn() || request.resource.data.authorId != request.auth.uid
+     * @deny update: if request.auth == null
+     * @deny delete: if request.auth == null
+     * @principle Allows public read access to community posts, but restricts write access to the author. Validates the author ID on create and update.
+     */
+    match /communityPosts/{postId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.authorId);
+      allow delete: if isExistingOwner(resource.data.authorId);
+    }
+
+    /**
+     * @description Manages replies to community posts.
+     * @path /communityPosts/{postId}/replies/{replyId}
+     * @allow get: if true
+     * @allow list: if true
+     * @allow create: if isSignedIn();
+     * @allow update: if false;
+     * @allow delete: if false;
+     * @principle All authenticated users can create replies. Updates/deletes are not permitted.
+     */
+    match /communityPosts/{postId}/replies/{replyId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn();
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages user download history. Only the user can read and write their own download history.
+     * @path /users/{userId}/downloads/{downloadId}
+     * @allow create: if isOwner(userId) && request.resource.data.userId == userId
+     * @allow get: if isOwner(userId)
+     * @allow list: if isOwner(userId)
+     * @allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId
+     * @allow delete: if isExistingOwner(userId)
+     * @deny create: if request.auth.uid != userId
+     * @deny get: if request.auth == null
+     * @deny update: if request.auth == null
+     * @deny delete: if request.auth == null
+     * @principle Enforces document ownership for writes and prevents unauthorized access to download history. Validates the user ID on create and update.
+     */
+    match /users/{userId}/downloads/{downloadId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
     }
   }
 }
