@@ -6,10 +6,6 @@
       "type": "object",
       "description": "Represents a user of the SAMVEDNA platform.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user."
-        },
         "email": {
           "type": "string",
           "description": "User's email address.",
@@ -25,7 +21,6 @@
         }
       },
       "required": [
-        "id",
         "email",
         "displayName"
       ]

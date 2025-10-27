@@ -9,24 +9,40 @@ import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/logo";
 import { LogIn, CircleDashed } from "lucide-react";
 import { useState, useEffect } from "react";
-import { useAuth, useUser } from "@/firebase";
+import { useAuth, useUser, useFirestore } from "@/firebase";
 import {
   GoogleAuthProvider,
   signInWithPopup,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  Auth,
+  updateProfile,
+  UserCredential,
 } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-type AuthFormProps = {
-  auth: Auth;
-  toast: ReturnType<typeof useToast>['toast'];
+async function createUserProfileDocument(firestore: any, userCredential: UserCredential, additionalData: { displayName: string }) {
+    if (!userCredential.user) return;
+    const userRef = doc(firestore, `users/${userCredential.user.uid}`);
+    const { displayName } = additionalData;
+    const { email } = userCredential.user;
+
+    try {
+        await setDoc(userRef, {
+            displayName,
+            email,
+        });
+    } catch (error) {
+        console.error("Error creating user document", error);
+    }
 }
 
-function LoginForm({ auth, toast }: AuthFormProps) {
+
+function LoginForm() {
+    const auth = useAuth();
+    const { toast } = useToast();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
@@ -69,7 +85,10 @@ function LoginForm({ auth, toast }: AuthFormProps) {
     );
 }
 
-function SignUpForm({ auth, toast }: AuthFormProps) {
+function SignUpForm() {
+    const auth = useAuth();
+    const firestore = useFirestore();
+    const { toast } = useToast();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [firstName, setFirstName] = useState('');
@@ -78,7 +97,11 @@ function SignUpForm({ auth, toast }: AuthFormProps) {
     const handleEmailSignUp = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            await createUserWithEmailAndPassword(auth, email, password);
+            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            const displayName = `${firstName} ${lastName}`;
+            await updateProfile(userCredential.user, { displayName });
+            await createUserProfileDocument(firestore, userCredential, { displayName });
+            
             toast({
                 title: "Sign Up Successful",
                 description: "Welcome to SAMVEDNA! You can now log in.",
@@ -122,6 +145,7 @@ function SignUpForm({ auth, toast }: AuthFormProps) {
 
 export default function LoginPage() {
   const auth = useAuth();
+  const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
   const { toast } = useToast();
@@ -135,7 +159,9 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
+      const userCredential = await signInWithPopup(auth, provider);
+      const displayName = userCredential.user.displayName || 'User';
+      await createUserProfileDocument(firestore, userCredential, { displayName });
       toast({
         title: "Login Successful",
         description: "Welcome back!",
@@ -174,10 +200,10 @@ export default function LoginPage() {
               <TabsTrigger value="signup">Sign Up</TabsTrigger>
             </TabsList>
             <TabsContent value="login">
-                <LoginForm auth={auth} toast={toast} />
+                <LoginForm />
             </TabsContent>
             <TabsContent value="signup">
-                <SignUpForm auth={auth} toast={toast} />
+                <SignUpForm />
             </TabsContent>
           </Tabs>
 
