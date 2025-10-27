@@ -178,7 +178,7 @@ export function ChatbotPopover() {
             <span className="sr-only">Open AI Assistant</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="p-0 border-0" side="top" align="end">
+      <PopoverContent className="p-0 border-0" side="top">
         <ChatContent />
       </PopoverContent>
     </Popover>
