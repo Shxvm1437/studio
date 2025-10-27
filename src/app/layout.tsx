@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ChatbotPopover } from '@/components/chatbot-popover';
 import { FirebaseClientProvider } from '@/firebase';
+import { LanguageProvider } from '@/components/language-provider';
 
 export const metadata: Metadata = {
   title: 'SAMVEDNA',
@@ -32,9 +33,11 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <FirebaseClientProvider>
-            {children}
-            <ChatbotPopover />
-            <Toaster />
+            <LanguageProvider>
+              {children}
+              <ChatbotPopover />
+              <Toaster />
+            </LanguageProvider>
           </FirebaseClientProvider>
         </ThemeProvider>
       </body>
