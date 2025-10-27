@@ -31,6 +31,8 @@ import { LessonPlanGenerator } from '@/components/lesson-plan-generator';
 import appData from '@/lib/app-data.json';
 import { textToSignVideo } from '@/ai/flows/text-to-sign-video';
 import { useToast } from '@/hooks/use-toast';
+import { useUser, useFirestore, useCollection, useMemoFirebase, setDocumentNonBlocking } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 
 type Lesson = {
   id: string;
@@ -38,6 +40,7 @@ type Lesson = {
   progress: number;
   imageId: string;
   description: string;
+  completed: boolean;
 };
 
 type LessonCategory = {
@@ -47,29 +50,69 @@ type LessonCategory = {
 }
 
 export default function LearnPage() {
-  const [lessonsData, setLessonsData] = useState<LessonCategory[]>(appData.lessonsData);
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [isTranslating, startTranslation] = useTransition();
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const { toast } = useToast();
+  const { user } = useUser();
+  const firestore = useFirestore();
 
+  const userProgressRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return collection(firestore, `users/${user.uid}/userProgress`);
+  }, [user, firestore]);
+
+  const { data: userProgress, isLoading: isProgressLoading } = useCollection(userProgressRef);
+
+  const lessonsData: LessonCategory[] = useMemo(() => {
+    const progressMap = new Map(userProgress?.map(p => [p.lessonId, p.completed]));
+
+    return appData.lessonsData.map(category => {
+      const lessonsWithProgress = category.lessons.map(lesson => ({
+        ...lesson,
+        completed: progressMap.get(lesson.id) || false,
+        progress: progressMap.has(lesson.id) ? 100 : 0,
+      }));
+
+      const categoryProgress = Math.round(
+        lessonsWithProgress.filter(l => l.completed).length / lessonsWithProgress.length * 100
+      );
+
+      return {
+        ...category,
+        lessons: lessonsWithProgress,
+        progress: categoryProgress,
+      };
+    });
+  }, [userProgress]);
+  
   const selectedLessonImage = PlaceHolderImages.find(
     (img) => img.id === selectedLesson?.imageId
   );
   
   const handleStartLesson = () => {
-    if (!selectedLesson) return;
+    if (!selectedLesson || !user || !firestore) return;
     
     setVideoUrl(null);
     startTranslation(async () => {
       try {
         const result = await textToSignVideo(`Lesson: ${selectedLesson.title}.`);
+        
+        // Save progress to Firestore
+        const progressDocRef = doc(firestore, `users/${user.uid}/userProgress/${selectedLesson.id}`);
+        setDocumentNonBlocking(progressDocRef, { 
+          lessonId: selectedLesson.id,
+          completed: true,
+          startedAt: new Date().toISOString()
+        }, { merge: true });
+
         if (result?.video) {
           setVideoUrl(result.video);
         } else {
            throw new Error('Video generation failed. Please try again.');
         }
+
       } catch (e: any) {
         console.error(e);
         toast({
@@ -78,22 +121,6 @@ export default function LearnPage() {
           description: e.message || 'Could not load lesson video.',
         });
       }
-    });
-
-    // Optimistically update progress
-    setLessonsData(prevData => {
-        return prevData.map(category => ({
-            ...category,
-            lessons: category.lessons.map(lesson => {
-                if (lesson.id === selectedLesson.id && lesson.progress < 100) {
-                    return { ...lesson, progress: Math.min(lesson.progress + 25, 100) };
-                }
-                return lesson;
-            })
-        })).map(category => ({
-            ...category,
-            progress: Math.round(category.lessons.reduce((acc, l) => acc + l.progress, 0) / category.lessons.length)
-        }));
     });
   };
 
@@ -216,9 +243,9 @@ export default function LearnPage() {
                 </div>
                 <DialogFooter>
                     <Button onClick={handleDialogClose} variant="outline">Close</Button>
-                    <Button onClick={handleStartLesson} disabled={isTranslating}>
+                    <Button onClick={handleStartLesson} disabled={isTranslating || selectedLesson.completed}>
                         {isTranslating ? <CircleDashed className="mr-2 animate-spin"/> : <PlayCircle className="mr-2"/>}
-                        {isTranslating ? 'Loading...' : 'Start Lesson'}
+                        {isTranslating ? 'Loading...' : selectedLesson.completed ? 'Lesson Completed' : 'Start Lesson'}
                     </Button>
                 </DialogFooter>
                 </>
@@ -230,3 +257,5 @@ export default function LearnPage() {
 }
 
   
+
+    
