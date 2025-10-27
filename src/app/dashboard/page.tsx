@@ -9,7 +9,7 @@ import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebas
 import { collection } from "firebase/firestore";
 import appData from '@/lib/app-data.json';
 import { useLanguage } from "@/components/language-provider";
-import { translateText } from "@/ai/flows/translate-text";
+import { translateDashboardContent } from '@/ai/flows/translate-dashboard';
 import { useState, useEffect, useTransition } from "react";
 
 type TranslatedContent = {
@@ -65,20 +65,11 @@ export default function DashboardPage() {
         }
 
         startTranslation(async () => {
-            const keysToTranslate = Object.keys(defaultContent) as (keyof TranslatedContent)[];
-            const translationPromises = keysToTranslate.map(key => 
-                translateText({ text: defaultContent[key], targetLanguage: language })
-            );
-
-            const results = await Promise.all(translationPromises);
-            
-            const newContent = results.reduce((acc, result, index) => {
-                const key = keysToTranslate[index];
-                acc[key] = result.translatedText;
-                return acc;
-            }, {} as TranslatedContent);
-            
-            setTranslatedContent(newContent);
+            const result = await translateDashboardContent({
+                contentToTranslate: defaultContent,
+                targetLanguage: language
+            });
+            setTranslatedContent(result);
         });
     }, [language]);
 
