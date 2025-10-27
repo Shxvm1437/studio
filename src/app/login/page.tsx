@@ -16,23 +16,21 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   updateProfile,
-  type UserCredential,
-  type User,
+  type User as FirebaseUser,
 } from "firebase/auth";
 import { doc, setDoc, getDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-async function createUserProfileDocument(firestore: any, user: User, additionalData: { displayName: string }) {
+async function createUserProfileDocument(firestore: any, user: FirebaseUser, additionalData: { displayName: string }) {
     if (!user) return;
     const userRef = doc(firestore, `users/${user.uid}`);
-    const { displayName } = additionalData;
-    const { email } = user;
-
     const snapshot = await getDoc(userRef);
 
     if (!snapshot.exists()) {
+        const { displayName } = additionalData;
+        const { email } = user;
         try {
             await setDoc(userRef, {
                 displayName,
@@ -111,7 +109,7 @@ function SignUpForm() {
         setIsLoading(true);
         try {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            const displayName = `${firstName} ${lastName}`;
+            const displayName = `${firstName} ${lastName}`.trim();
             await updateProfile(userCredential.user, { displayName });
             await createUserProfileDocument(firestore, userCredential.user, { displayName });
             
