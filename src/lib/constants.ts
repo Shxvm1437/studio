@@ -17,6 +17,7 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, tooltip: 'Dashboard' },
+  { href: '/dashboard/profile', label: 'My Profile', icon: User, tooltip: 'Your Profile' },
   { href: '/dashboard/translate', label: 'Translate', icon: Hand, tooltip: 'Translation Tools' },
   { href: '/dashboard/learn', label: 'Learn', icon: BookOpen, tooltip: 'Learning Modules' },
   { 

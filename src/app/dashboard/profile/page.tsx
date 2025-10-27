@@ -1,0 +1,109 @@
+
+'use client';
+
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Activity, BookOpen, Edit, Hand, Mail, User as UserIcon } from 'lucide-react';
+import Link from 'next/link';
+
+export default function ProfilePage() {
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [firestore, user]);
+
+  const { data: userData, isLoading: isProfileLoading } = useDoc(userDocRef);
+  
+  const getInitials = (name: string | null | undefined) => {
+    if (!name) return 'U';
+    return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+  }
+
+  const isLoading = isUserLoading || isProfileLoading;
+
+  return (
+    <div className="max-w-4xl mx-auto py-8 px-4">
+      <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
+        <div className="flex-shrink-0 flex flex-col items-center gap-4">
+          {isLoading ? (
+            <Skeleton className="w-32 h-32 rounded-full" />
+          ) : (
+            <Avatar className="w-32 h-32 border-4 border-primary">
+              <AvatarImage src={user?.photoURL || `https://picsum.photos/seed/${user?.uid}/128/128`} data-ai-hint="user avatar" />
+              <AvatarFallback className="text-4xl">
+                {getInitials(userData?.displayName)}
+              </AvatarFallback>
+            </Avatar>
+          )}
+          <Button asChild>
+            <Link href="/dashboard/settings">
+              <Edit className="mr-2" /> Edit Profile
+            </Link>
+          </Button>
+        </div>
+        <div className="flex-1 w-full">
+          <Card>
+            <CardHeader>
+              {isLoading ? (
+                <>
+                  <Skeleton className="h-8 w-48 mb-2" />
+                  <Skeleton className="h-5 w-64" />
+                </>
+              ) : (
+                <>
+                  <CardTitle className="text-3xl font-headline flex items-center gap-3">
+                    <UserIcon /> {userData?.displayName || 'Welcome!'}
+                  </CardTitle>
+                  <CardDescription className="flex items-center gap-2 pt-1 text-base">
+                    <Mail className="w-4 h-4" /> {userData?.email}
+                  </CardDescription>
+                </>
+              )}
+            </CardHeader>
+            <CardContent>
+              <div className="mt-4 space-y-2">
+                <h3 className="text-lg font-semibold font-headline">My Stats</h3>
+                <div className="grid gap-4 md:grid-cols-3">
+                  <Card className="bg-muted/50">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                      <CardTitle className="text-sm font-medium">Lessons Completed</CardTitle>
+                      <BookOpen className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-2xl font-bold">12</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-muted/50">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                      <CardTitle className="text-sm font-medium">Practice Minutes</CardTitle>
+                      <Activity className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-2xl font-bold">453</div>
+                    </CardContent>
+                  </Card>
+                   <Card className="bg-muted/50">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                      <CardTitle className="text-sm font-medium">Last Translation</CardTitle>
+                      <Hand className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-2xl font-bold">"Hello"</div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

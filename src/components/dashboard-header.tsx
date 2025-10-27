@@ -16,7 +16,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useAuth } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 
@@ -47,12 +47,18 @@ function ThemeSwitcher() {
 
 export function DashboardHeader() {
   const auth = useAuth();
+  const { user } = useUser();
   const router = useRouter();
 
   const handleLogout = async () => {
     await signOut(auth);
     router.push('/');
   };
+  
+  const getInitials = (name: string | null | undefined) => {
+    if (!name) return 'U';
+    return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+  }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
@@ -67,14 +73,14 @@ export function DashboardHeader() {
             className="overflow-hidden rounded-full"
           >
             <Avatar>
-              <AvatarImage src="https://picsum.photos/seed/avatar/32/32" alt="Avatar" data-ai-hint="user avatar" />
-              <AvatarFallback>MR</AvatarFallback>
+              <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/avatar/32/32"} alt="Avatar" data-ai-hint="user avatar" />
+              <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuLabel asChild>
-            <Link href="/dashboard/settings" className='cursor-pointer'>My Account</Link>
+            <Link href="/dashboard/profile" className='cursor-pointer'>My Account</Link>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
