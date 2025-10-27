@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Activity, BookOpen, Hand, Sparkles, CircleDashed } from "lucide-react";
+import { Activity, BookOpen, Hand, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { CardFooter } from "@/components/ui/card";
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
@@ -30,17 +30,19 @@ export default function DashboardPage() {
         lastStudied: "The Basics",
         aiContributions: 5
     };
+    
+    const allLessons = appData.lessonsData.flatMap(category => category.lessons);
+    const defaultNextLesson = allLessons[0];
 
     // Dynamic values
     const lessonsCompleted = userProgress?.filter(item => item.completed).length || 0;
     const practiceSessions = userProgress?.length || 0;
     
-    const allLessons = appData.lessonsData.flatMap(category => category.lessons);
     const lastProgressItem = userProgress?.sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime())[0];
     const lastStudiedLesson = lastProgressItem ? allLessons.find(l => l.id === lastProgressItem.lessonId) : null;
 
     const completedLessonIds = new Set(userProgress?.filter(p => p.completed).map(p => p.lessonId));
-    const nextLesson = allLessons.find(l => !completedLessonIds.has(l.id)) || allLessons[0];
+    const nextLesson = allLessons.find(l => !completedLessonIds.has(l.id)) || defaultNextLesson;
 
 
     return (
@@ -100,7 +102,12 @@ export default function DashboardPage() {
                         <CardDescription>Pick up where you left off or start the next lesson.</CardDescription>
                     </CardHeader>
                     <CardContent className="flex-grow">
-                        {isLoading ? <CircleDashed className="h-6 w-6 animate-spin" /> : (
+                        {isLoading ? (
+                             <>
+                                <h3 className="font-semibold">{defaultNextLesson.title}</h3>
+                                <p className="text-sm text-muted-foreground mt-1">{defaultNextLesson.description}</p>
+                            </>
+                        ) : (
                             <>
                                 <h3 className="font-semibold">{nextLesson.title}</h3>
                                 <p className="text-sm text-muted-foreground mt-1">{nextLesson.description}</p>
