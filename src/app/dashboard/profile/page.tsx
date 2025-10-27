@@ -1,14 +1,15 @@
 
 'use client';
 
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Activity, BookOpen, Edit, Hand, Mail, User as UserIcon } from 'lucide-react';
 import Link from 'next/link';
+import appData from '@/lib/app-data.json';
 
 export default function ProfilePage() {
   const { user, isUserLoading } = useUser();
@@ -20,13 +21,27 @@ export default function ProfilePage() {
   }, [firestore, user]);
 
   const { data: userData, isLoading: isProfileLoading } = useDoc(userDocRef);
+
+  const userProgressRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return collection(firestore, `users/${user.uid}/userProgress`);
+  }, [user, firestore]);
+
+  const { data: userProgress, isLoading: isProgressLoading } = useCollection(userProgressRef);
   
   const getInitials = (name: string | null | undefined) => {
     if (!name) return 'U';
     return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
   }
 
-  const isLoading = isUserLoading || isProfileLoading;
+  const isLoading = isUserLoading || isProfileLoading || isProgressLoading;
+
+  const allLessons = appData.lessonsData.flatMap(category => category.lessons);
+  const lessonsCompleted = userProgress?.filter(item => item.completed).length || 0;
+  const practiceSessions = userProgress?.length || 0;
+  
+  const lastProgressItem = userProgress?.sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime())[0];
+  const lastStudiedLesson = lastProgressItem ? allLessons.find(l => l.id === lastProgressItem.lessonId) : null;
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4">
@@ -77,25 +92,25 @@ export default function ProfilePage() {
                       <BookOpen className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold">12</div>
+                      {isLoading ? <Skeleton className="h-7 w-12" /> : <div className="text-2xl font-bold">{lessonsCompleted}</div>}
                     </CardContent>
                   </Card>
                   <Card className="bg-muted/50">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium">Practice Minutes</CardTitle>
+                      <CardTitle className="text-sm font-medium">Practice Sessions</CardTitle>
                       <Activity className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold">453</div>
+                      {isLoading ? <Skeleton className="h-7 w-12" /> : <div className="text-2xl font-bold">{practiceSessions}</div>}
                     </CardContent>
                   </Card>
                    <Card className="bg-muted/50">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium">Last Translation</CardTitle>
+                      <CardTitle className="text-sm font-medium">Last Studied</CardTitle>
                       <Hand className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold">"Hello"</div>
+                       {isLoading ? <Skeleton className="h-7 w-24" /> : <div className="text-2xl font-bold truncate">"{lastStudiedLesson?.title || 'N/A'}"</div>}
                     </CardContent>
                   </Card>
                 </div>

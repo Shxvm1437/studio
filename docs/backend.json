@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -142,12 +143,18 @@
         "score": {
           "type": "number",
           "description": "User's score for the lesson, if applicable."
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of when the lesson was started."
         }
       },
       "required": [
         "id",
         "userId",
-        "lessonId"
+        "lessonId",
+        "startedAt"
       ]
     },
     "Post": {
