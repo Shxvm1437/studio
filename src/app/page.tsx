@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Hand, Type, BookOpen, Sparkles } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { HomeTranslateSection } from "@/components/home-translate-section";
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero');
 
@@ -114,8 +115,25 @@ export default function Home() {
             </div>
           </div>
         </section>
+        
+        <section id="translate" className="w-full py-12 md:py-24 lg:py-32">
+            <div className="container px-4 md:px-6">
+                 <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                    <div className="space-y-2">
+                        <div className="inline-block rounded-lg bg-primary/10 text-primary px-3 py-1 text-sm font-medium">Try It Now</div>
+                        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Live Translation Tools</h2>
+                        <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                            Experience the power of SAMVEDNA firsthand. Use our translation tools below to see how easy communication can be.
+                        </p>
+                    </div>
+                </div>
+                <div className="mt-12">
+                    <HomeTranslateSection />
+                </div>
+            </div>
+        </section>
 
-        <section className="w-full py-12 md:py-24 lg:py-32">
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-accent">
           <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">
