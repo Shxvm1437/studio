@@ -10,22 +10,29 @@ import {
     DashboardContentInputSchema, 
     DashboardContentOutputSchema, 
     type DashboardContentInput, 
-    type DashboardContentOutput
+    type DashboardContentOutput,
+    TranslatedContentSchema
 } from './translate-dashboard.types';
+import { z } from 'zod';
 
 
 export async function translateDashboardContent(input: DashboardContentInput): Promise<DashboardContentOutput> {
   return translateDashboardContentFlow(input);
 }
 
+const PromptInputSchema = z.object({
+    contentToTranslateString: z.string(),
+    targetLanguage: z.string(),
+});
+
 const translateDashboardContentPrompt = ai.definePrompt({
     name: 'translateDashboardContentPrompt',
-    input: {schema: DashboardContentInputSchema},
+    input: {schema: PromptInputSchema},
     output: {schema: DashboardContentOutputSchema},
     prompt: `Translate every field in the following JSON object to {{{targetLanguage}}}.
     
     JSON object:
-    {{{json_stringify contentToTranslate}}}
+    {{{contentToTranslateString}}}
     
     Return only the translated JSON object.`,
 });
@@ -38,7 +45,10 @@ const translateDashboardContentFlow = ai.defineFlow(
     outputSchema: DashboardContentOutputSchema,
   },
   async (input) => {
-    const {output} = await translateDashboardContentPrompt(input);
+    const {output} = await translateDashboardContentPrompt({
+        targetLanguage: input.targetLanguage,
+        contentToTranslateString: JSON.stringify(input.contentToTranslate),
+    });
     return output!;
   }
 );
