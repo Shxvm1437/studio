@@ -3,23 +3,16 @@
  * @fileOverview A flow to translate text into a specified language.
  *
  * - translateText - A function that translates text.
- * - TranslateTextInput - The input type for the translateText function.
- * - TranslateTextOutput - The return type for the translateText function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {
+    TranslateTextInputSchema, 
+    TranslateTextOutputSchema, 
+    type TranslateTextInput, 
+    type TranslateTextOutput
+} from './translate-text.types';
 
-export const TranslateTextInputSchema = z.object({
-  text: z.string().describe('The text to translate.'),
-  targetLanguage: z.string().describe('The target language to translate to (e.g., "Spanish", "French", "Hindi").'),
-});
-export type TranslateTextInput = z.infer<typeof TranslateTextInputSchema>;
-
-export const TranslateTextOutputSchema = z.object({
-  translatedText: z.string().describe('The translated text.'),
-});
-export type TranslateTextOutput = z.infer<typeof TranslateTextOutputSchema>;
 
 export async function translateText(input: TranslateTextInput): Promise<TranslateTextOutput> {
   return translateTextFlow(input);
