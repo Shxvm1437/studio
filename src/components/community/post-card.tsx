@@ -8,10 +8,10 @@ import { ThumbsUp, Lightbulb, MessageSquare, Check, Send } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, DocumentData, Timestamp } from 'firebase/firestore';
-import { useState } from 'react';
-import { useToast } from '@/hooks/use-toast';
+import { useState }from 'react';
 import { Badge } from '../ui/badge';
 import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
 
 type Post = {
   id: string;
@@ -50,7 +50,7 @@ export function PostCard({ post }: { post: DocumentData | Post }) {
   
   const { data: replies } = useCollection(repliesQuery);
 
-  const formattedDate = postData.createdAt 
+  const formattedDate = postData.createdAt
     ? formatDistanceToNow(postData.createdAt.toDate(), { addSuffix: true })
     : 'just now';
 
