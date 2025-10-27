@@ -88,7 +88,7 @@ export function CreatePostForm() {
             <form onSubmit={handleSubmit} className="space-y-4">
                  <div className="flex items-start space-x-4">
                     <Avatar className="h-10 w-10 border">
-                        <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${user.uid}/40/40`} alt={user.displayName || 'User'} />
+                        <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${'user.uid'}/40/40`} alt={user.displayName || 'User'} />
                         <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
                     </Avatar>
                     <div className="flex-1 space-y-4">
