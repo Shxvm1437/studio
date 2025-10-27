@@ -95,13 +95,16 @@ function ChatContent() {
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
         <div className="space-y-4">
           {messages.length === 0 && !isPending && (
-            <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full pt-10">
-                <Avatar className="w-10 h-10 border mb-2">
-                    <AvatarFallback><Bot size={24} /></AvatarFallback>
-                </Avatar>
-                <p className="text-sm font-medium">Hello! I'm here to help.</p>
-                <p className='text-xs mb-4'>Ask me anything, or try a suggestion:</p>
-                 <div className='flex flex-col gap-2 w-full px-4'>
+             <div className="space-y-4">
+                <div className={cn('flex items-start gap-3')}>
+                    <Avatar className="w-7 h-7 border">
+                    <AvatarFallback><Bot size={16} /></AvatarFallback>
+                    </Avatar>
+                    <div className={cn('rounded-lg p-2.5 max-w-[85%] text-sm bg-muted')}>
+                        <p className="whitespace-pre-wrap">Hello! I'm here to help. How can I assist you today?</p>
+                    </div>
+                </div>
+                 <div className='flex flex-col gap-2 w-full pl-10'>
                     {suggestedQuestions.map((q, i) => (
                     <Button 
                         key={i} 
