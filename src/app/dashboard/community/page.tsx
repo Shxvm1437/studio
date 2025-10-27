@@ -12,12 +12,15 @@ export default function CommunityPage() {
   const firestore = useFirestore();
 
   const postsQuery = useMemoFirebase(() => {
-    if (!firestore || isUserLoading) return null;
+    // Only create the query if the user is logged in and firestore is available.
+    // The `isUserLoading` check is crucial to prevent this from running before auth is confirmed.
+    if (!firestore || isUserLoading || !user) return null;
     return query(collection(firestore, 'communityPosts'), orderBy('createdAt', 'desc'), limit(20));
-  }, [firestore, isUserLoading]);
+  }, [firestore, user, isUserLoading]);
 
   const { data: posts, isLoading: arePostsLoading } = useCollection(postsQuery);
 
+  // The overall loading state depends on both user auth and post fetching.
   const isLoading = isUserLoading || arePostsLoading;
 
   return (
