@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { LayoutDashboard, Hand, BookOpen, User, Sparkles, Bot, Info, LifeBuoy, FolderKanban, Download } from 'lucide-react';
+import { LayoutDashboard, Hand, BookOpen, User, Sparkles, Bot, Info, LifeBuoy, FolderKanban, Download, MessageSquare } from 'lucide-react';
 
 export type NavSubItem = {
   href: string;
@@ -26,6 +26,7 @@ export const NAV_ITEMS: NavItem[] = [
     icon: FolderKanban, 
     tooltip: 'Study Resources',
   },
+  { href: '/dashboard/community', label: 'Community', icon: MessageSquare, tooltip: 'Community Forum' },
   { href: '/dashboard/avatar', label: 'Avatar', icon: User, tooltip: 'Customize Avatar' },
   { href: '/dashboard/chatbot', label: 'Assist', icon: Bot, tooltip: 'SAMVEDNA Assist' },
   { href: '/dashboard/improve', label: 'Improve AI', icon: Sparkles, tooltip: 'Improve Translation' },

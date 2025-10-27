@@ -149,6 +149,91 @@
         "userId",
         "lessonId"
       ]
+    },
+    "Post": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Post",
+      "type": "object",
+      "description": "A post in the community section, can be a question or a tip.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the post."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The ID of the user who created the post."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The display name of the user who created the post."
+        },
+        "authorPhotoURL": {
+          "type": "string",
+          "description": "The photo URL of the user who created the post."
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the post was created."
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "content",
+        "createdAt"
+      ]
+    },
+    "Reply": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Reply",
+      "type": "object",
+      "description": "A reply to a community post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the reply."
+        },
+        "postId": {
+          "type": "string",
+          "description": "The ID of the post this reply belongs to."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The ID of the user who created the reply."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The display name of the user who created the reply."
+        },
+        "authorPhotoURL": {
+          "type": "string",
+          "description": "The photo URL of the user who created the reply."
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the reply."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the reply was created."
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "authorId",
+        "authorName",
+        "content",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -246,8 +331,44 @@
             }
           ]
         }
+      },
+      {
+        "path": "/communityPosts/{postId}",
+        "definition": {
+          "entityName": "Post",
+          "schema": {
+            "$ref": "#/backend/entities/Post"
+          },
+          "description": "Stores all community posts. Accessible to all authenticated users.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier for the community post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/communityPosts/{postId}/replies/{replyId}",
+        "definition": {
+          "entityName": "Reply",
+          "schema": {
+            "$ref": "#/backend/entities/Reply"
+          },
+          "description": "Stores replies for a specific community post.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier for the community post."
+            },
+            {
+              "name": "replyId",
+              "description": "The unique identifier for the reply."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the SAMVEDNA platform. It leverages path-based ownership for user-related data and avoids hierarchical authorization dependencies (`get()` calls) by denormalizing data where necessary. The structure supports the core features of the application including user management, avatar customization, learning modules, lessons, and user progress tracking.\n\n**Authorization Independence (Denormalization):** User-specific data like `AvatarCustomization` and `UserProgress` are stored under the `/users/{userId}` path. This eliminates the need to `get()` user documents in rules and enables atomic operations.\n\n**Structural Segregation (Homogeneous Security Posture):** Each collection serves a specific purpose, ensuring documents within the same collection share identical security needs.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure list operations.  Because user data is stored under their respective user ID, listing operations are always scoped to a single user, preventing unauthorized data access.\n\n**User Roles:** Since the prompt specifies DBAC without custom claims, global roles like 'admin' would typically be handled by the existence of a document in a roles collection (e.g., `/roles_admin/{userId}`).  The absence of explicit admin roles in the entities provided means this is not implemented, but it should be considered as an option for future development."
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the SAMVEDNA platform. It leverages path-based ownership for user-related data and avoids hierarchical authorization dependencies (`get()` calls) by denormalizing data where necessary. The structure supports the core features of the application including user management, avatar customization, learning modules, lessons, user progress tracking, and a new community section with posts and replies.\n\n**Authorization Independence (Denormalization):** User-specific data like `AvatarCustomization` and `UserProgress` are stored under the `/users/{userId}` path. This eliminates the need to `get()` user documents in rules and enables atomic operations.\n\n**Structural Segregation (Homogeneous Security Posture):** Each collection serves a specific purpose, ensuring documents within the same collection share identical security needs. The new `/communityPosts` collection is a root collection to allow all authenticated users to read and create posts.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure list operations.  Because user data is stored under their respective user ID, listing operations are always scoped to a single user, preventing unauthorized data access.\n\n**User Roles:** Since the prompt specifies DBAC without custom claims, global roles like 'admin' would typically be handled by the existence of a document in a roles collection (e.g., `/roles_admin/{userId}`).  The absence of explicit admin roles in the entities provided means this is not implemented, but it should be considered as an option for future development."
   }
 }
