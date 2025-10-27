@@ -11,31 +11,45 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Download, FileText, Video, Book } from 'lucide-react';
+import { Download, FileText, Video, Book, Loader2 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import appData from '@/lib/app-data.json';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, orderBy, query, Timestamp } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
+import { formatDistanceToNow } from 'date-fns';
 
 type DownloadItem = {
+  id: string;
   name: string;
-  type: 'PDF' | 'Video' | 'E-Book';
+  type: 'PDF' | 'Video' | 'E-Book' | 'Article';
   size: string;
-  date: string;
+  downloadedAt: Timestamp;
 };
-
-const { downloads } = appData;
 
 const fileTypeIcons: Record<DownloadItem['type'], LucideIcon> = {
   PDF: FileText,
   Video: Video,
   'E-Book': Book,
+  'Article': FileText,
 };
 
 export default function MyDownloadPage() {
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const downloadsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(firestore, `users/${user.uid}/downloads`), orderBy('downloadedAt', 'desc'));
+  }, [user, firestore]);
+
+  const { data: downloads, isLoading: areDownloadsLoading } = useCollection(downloadsQuery);
+  const isLoading = isUserLoading || areDownloadsLoading;
+
   return (
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-bold font-headline">My Downloads</h1>
-        <p className="text-muted-foreground">Access all your downloaded materials.</p>
+        <p className="text-muted-foreground">Access all your downloaded materials in real-time.</p>
       </div>
       <div className="border rounded-lg">
         <Table>
@@ -49,34 +63,49 @@ export default function MyDownloadPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {downloads.map((item, index) => {
-                const Icon = fileTypeIcons[item.type];
-                return (
-                    <TableRow key={index}>
-                        <TableCell className="font-medium">
-                            <div className='flex items-center gap-3'>
-                                <Icon className="w-5 h-5 text-muted-foreground" />
-                                <span>{item.name}</span>
-                            </div>
-                        </TableCell>
-                        <TableCell>
-                            <Badge variant="outline">{item.type}</Badge>
-                        </TableCell>
-                        <TableCell>{item.size}</TableCell>
-                        <TableCell>{item.date}</TableCell>
-                        <TableCell className="text-right">
-                            <Button variant="ghost" size="icon">
-                                <Download className="h-4 w-4" />
-                                <span className="sr-only">Download</span>
-                            </Button>
-                        </TableCell>
-                    </TableRow>
-                )
-            })}
-             {downloads.length === 0 && (
+            {isLoading ? (
+              [...Array(3)].map((_, index) => (
+                <TableRow key={index}>
+                  <TableCell><Skeleton className="h-5 w-3/4" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-16" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-12" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell className="text-right"><Skeleton className="h-8 w-8 rounded-full ml-auto" /></TableCell>
+                </TableRow>
+              ))
+            ) : downloads && downloads.length > 0 ? (
+                downloads.map((item) => {
+                    const Icon = fileTypeIcons[item.type as keyof typeof fileTypeIcons] || FileText;
+                    const formattedDate = item.downloadedAt
+                        ? formatDistanceToNow(item.downloadedAt.toDate(), { addSuffix: true })
+                        : 'a moment ago';
+
+                    return (
+                        <TableRow key={item.id}>
+                            <TableCell className="font-medium">
+                                <div className='flex items-center gap-3'>
+                                    <Icon className="w-5 h-5 text-muted-foreground" />
+                                    <span>{item.name}</span>
+                                </div>
+                            </TableCell>
+                            <TableCell>
+                                <Badge variant="outline">{item.type}</Badge>
+                            </TableCell>
+                            <TableCell>{item.size}</TableCell>
+                            <TableCell>{formattedDate}</TableCell>
+                            <TableCell className="text-right">
+                                <Button variant="ghost" size="icon">
+                                    <Download className="h-4 w-4" />
+                                    <span className="sr-only">Download</span>
+                                </Button>
+                            </TableCell>
+                        </TableRow>
+                    )
+                })
+            ) : (
                 <TableRow>
                     <TableCell colSpan={5} className="h-24 text-center">
-                    No downloaded files yet.
+                    You haven't downloaded any materials yet.
                     </TableCell>
                 </TableRow>
             )}
@@ -86,5 +115,3 @@ export default function MyDownloadPage() {
     </div>
   );
 }
-
-  

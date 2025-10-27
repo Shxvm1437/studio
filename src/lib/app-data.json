@@ -116,45 +116,44 @@
     { "id": "3", "testTitle": "English Unit Test", "grade": 5, "subject": "English", "date": "2024-07-10", "score": 91 },
     { "id": "4", "testTitle": "Social Studies Unit Test", "grade": 8, "subject": "Social Studies", "date": "2024-07-09", "score": 68 }
   ],
-  "downloads": [
-    { "name": "ASL for Beginners.pdf", "type": "PDF", "size": "2.5 MB", "date": "2023-10-26" },
-    { "name": "Fingerspelling Tutorial.mp4", "type": "Video", "size": "50.2 MB", "date": "2023-10-25" },
-    { "name": "Advanced Grammar Guide.epub", "type": "E-Book", "size": "5.1 MB", "date": "2023-10-22" },
-    { "name": "Storytelling Techniques.mp4", "type": "Video", "size": "75.8 MB", "date": "2023-10-20" },
-    { "name": "Medical Signs Cheatsheet.pdf", "type": "PDF", "size": "0.8 MB", "date": "2023-10-18" }
-  ],
   "materials": [
     {
+      "id": "material-1",
       "title": "ASL E-Book for Beginners",
       "type": "E-Book",
       "category": "Beginner",
       "description": "A comprehensive guide covering the fundamentals of ASL."
     },
     {
+      "id": "material-2",
       "title": "Fingerspelling Video Tutorial",
       "type": "Video",
       "category": "Beginner",
       "description": "A high-definition video demonstrating each letter of the ASL alphabet."
     },
     {
+      "id": "material-3",
       "title": "Conversational Phrases Cheatsheet",
       "type": "Article",
       "category": "Intermediate",
       "description": "A quick reference guide for common conversational phrases in ASL."
     },
     {
+      "id": "material-4",
       "title": "Advanced Classifiers Explained",
       "type": "E-Book",
       "category": "Advanced",
       "description": "An in-depth look at ASL classifiers and their usage."
     },
     {
+      "id": "material-5",
       "title": "ASL Storytelling Techniques",
       "type": "Video",
       "category": "Advanced",
       "description": "Learn how to tell engaging stories using expressive sign language."
     },
     {
+      "id": "material-6",
       "title": "Glossary of Medical Terms in ASL",
       "type": "Article",
       "category": "Intermediate",

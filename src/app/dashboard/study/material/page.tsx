@@ -6,9 +6,12 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Book, Video, FileText, Download } from 'lucide-react';
+import { Book, Video, FileText, Download, CircleDashed } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import appData from '@/lib/app-data.json';
+import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
+import { collection, serverTimestamp } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
 
 const { materials } = appData;
 
@@ -21,12 +24,43 @@ const icons = {
 export default function MaterialPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('All');
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const { toast } = useToast();
 
   const filteredMaterials = materials.filter(material => {
     const matchesSearch = material.title.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesType = typeFilter === 'All' || material.type === typeFilter;
     return matchesSearch && matchesType;
   });
+
+  const handleDownload = (material: typeof materials[0]) => {
+    if (!user || !firestore) {
+      toast({ variant: 'destructive', title: 'You must be logged in to download materials.' });
+      return;
+    }
+    setDownloadingId(material.id);
+
+    const downloadsCollection = collection(firestore, `users/${user.uid}/downloads`);
+    
+    // Simulate a download process before adding to Firestore
+    setTimeout(() => {
+        addDocumentNonBlocking(downloadsCollection, {
+            materialId: material.id,
+            name: material.title,
+            type: material.type,
+            size: `${(Math.random() * 20 + 1).toFixed(1)} MB`,
+            downloadedAt: serverTimestamp(),
+        });
+
+        toast({
+            title: 'Download Complete!',
+            description: `${material.title} has been added to 'My Downloads'.`,
+        });
+        setDownloadingId(null);
+    }, 1500); // Simulate 1.5 second download
+  };
 
   return (
     <div className="space-y-6">
@@ -56,10 +90,11 @@ export default function MaterialPage() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredMaterials.map((material, index) => {
+        {filteredMaterials.map((material) => {
           const Icon = icons[material.type as keyof typeof icons] || FileText;
+          const isDownloading = downloadingId === material.id;
           return (
-            <Card key={index} className="flex flex-col">
+            <Card key={material.id} className="flex flex-col">
               <CardHeader>
                 <div className="flex justify-between items-start">
                     <div className="flex items-center gap-3">
@@ -73,9 +108,13 @@ export default function MaterialPage() {
                 <p className="text-sm text-muted-foreground">{material.description}</p>
               </CardContent>
               <CardFooter>
-                <Button className="w-full">
-                  <Download className="mr-2 h-4 w-4" />
-                  Download {material.type}
+                <Button className="w-full" onClick={() => handleDownload(material)} disabled={isDownloading}>
+                  {isDownloading ? (
+                    <CircleDashed className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <Download className="mr-2 h-4 w-4" />
+                  )}
+                  {isDownloading ? 'Downloading...' : `Download ${material.type}`}
                 </Button>
               </CardFooter>
             </Card>
@@ -90,5 +129,3 @@ export default function MaterialPage() {
     </div>
   );
 }
-
-  
