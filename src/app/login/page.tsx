@@ -15,31 +15,35 @@ import {
   signInWithPopup,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  Auth,
 } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-function LoginForm() {
+type AuthFormProps = {
+  auth: Auth;
+  toast: ReturnType<typeof useToast>['toast'];
+}
+
+function LoginForm({ auth, toast }: AuthFormProps) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const auth = useAuth();
-    const { toast } = useToast();
 
     const handleEmailSignIn = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-        await signInWithEmailAndPassword(auth, email, password);
-        toast({
-            title: "Login Successful",
-            description: "Welcome back!",
-        });
+            await signInWithEmailAndPassword(auth, email, password);
+            toast({
+                title: "Login Successful",
+                description: "Welcome back!",
+            });
         } catch (error: any) {
-        toast({
-            variant: "destructive",
-            title: "Login Failed",
-            description: error.message,
-        });
+            toast({
+                variant: "destructive",
+                title: "Login Failed",
+                description: "Invalid email or password.",
+            });
         }
     };
 
@@ -51,10 +55,10 @@ function LoginForm() {
             </div>
             <div className="space-y-2">
                 <div className="flex items-center">
-                <Label htmlFor="login-password">Password</Label>
-                <Link href="#" className="ml-auto inline-block text-sm underline" prefetch={false}>
-                    Forgot password?
-                </Link>
+                    <Label htmlFor="login-password">Password</Label>
+                    <Link href="#" className="ml-auto inline-block text-sm underline" prefetch={false}>
+                        Forgot password?
+                    </Link>
                 </div>
                 <Input id="login-password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
@@ -65,28 +69,26 @@ function LoginForm() {
     );
 }
 
-function SignUpForm() {
+function SignUpForm({ auth, toast }: AuthFormProps) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
-    const auth = useAuth();
-    const { toast } = useToast();
 
     const handleEmailSignUp = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-        await createUserWithEmailAndPassword(auth, email, password);
-        toast({
-            title: "Sign Up Successful",
-            description: "Welcome to SAMVEDNA!",
-        });
+            await createUserWithEmailAndPassword(auth, email, password);
+            toast({
+                title: "Sign Up Successful",
+                description: "Welcome to SAMVEDNA! You can now log in.",
+            });
         } catch (error: any) {
-        toast({
-            variant: "destructive",
-            title: "Sign Up Failed",
-            description: error.message,
-        });
+            toast({
+                variant: "destructive",
+                title: "Sign Up Failed",
+                description: error.message,
+            });
         }
     };
     
@@ -125,10 +127,10 @@ export default function LoginPage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (user) {
+    if (!isUserLoading && user) {
       router.push('/dashboard');
     }
-  }, [user, router]);
+  }, [user, isUserLoading, router]);
 
   const handleGoogleSignIn = async () => {
     const provider = new GoogleAuthProvider();
@@ -172,10 +174,10 @@ export default function LoginPage() {
               <TabsTrigger value="signup">Sign Up</TabsTrigger>
             </TabsList>
             <TabsContent value="login">
-                <LoginForm />
+                <LoginForm auth={auth} toast={toast} />
             </TabsContent>
             <TabsContent value="signup">
-                <SignUpForm />
+                <SignUpForm auth={auth} toast={toast} />
             </TabsContent>
           </Tabs>
 

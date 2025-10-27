@@ -16,6 +16,9 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 function ThemeSwitcher() {
   const [mounted, setMounted] = useState(false)
@@ -43,6 +46,14 @@ function ThemeSwitcher() {
 }
 
 export function DashboardHeader() {
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.push('/');
+  };
+
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <SidebarTrigger className="md:hidden" />
@@ -73,8 +84,8 @@ export function DashboardHeader() {
             <Link href="/dashboard/support">Support</Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem asChild>
-            <Link href="/">Logout</Link>
+          <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+            Logout
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
