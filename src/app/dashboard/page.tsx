@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -6,7 +7,7 @@ import { Activity, BookOpen, Hand, Sparkles, CircleDashed } from "lucide-react";
 import Link from "next/link";
 import { CardFooter } from "@/components/ui/card";
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
-import { collection, query, where } from "firebase/firestore";
+import { collection } from "firebase/firestore";
 import appData from '@/lib/app-data.json';
 
 export default function DashboardPage() {
@@ -20,19 +21,27 @@ export default function DashboardPage() {
     
     const { data: userProgress, isLoading: isProgressLoading } = useCollection(userProgressRef);
 
+    const isLoading = isUserLoading || isProgressLoading;
+
+    // Default values
+    const defaultStats = {
+        lessonsCompleted: 12,
+        practiceSessions: 25,
+        lastStudied: "The Basics",
+        aiContributions: 5
+    };
+
+    // Dynamic values
     const lessonsCompleted = userProgress?.filter(item => item.completed).length || 0;
     const practiceSessions = userProgress?.length || 0;
     
-    // Find the last studied lesson
     const allLessons = appData.lessonsData.flatMap(category => category.lessons);
-    const lastProgressItem = userProgress?.[userProgress.length - 1];
+    const lastProgressItem = userProgress?.sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime())[0];
     const lastStudiedLesson = lastProgressItem ? allLessons.find(l => l.id === lastProgressItem.lessonId) : null;
 
-    // Determine the next lesson
     const completedLessonIds = new Set(userProgress?.filter(p => p.completed).map(p => p.lessonId));
     const nextLesson = allLessons.find(l => !completedLessonIds.has(l.id)) || allLessons[0];
 
-    const isLoading = isUserLoading || isProgressLoading;
 
     return (
         <div className="flex flex-col gap-4">
@@ -48,7 +57,7 @@ export default function DashboardPage() {
                         <BookOpen className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        {isLoading ? <CircleDashed className="h-6 w-6 animate-spin" /> : <div className="text-2xl font-bold">{lessonsCompleted}</div>}
+                        {isLoading ? <div className="text-2xl font-bold">{defaultStats.lessonsCompleted}</div> : <div className="text-2xl font-bold">{lessonsCompleted}</div>}
                         <p className="text-xs text-muted-foreground">Keep up the great work!</p>
                     </CardContent>
                 </Card>
@@ -58,7 +67,7 @@ export default function DashboardPage() {
                         <Activity className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        {isLoading ? <CircleDashed className="h-6 w-6 animate-spin" /> : <div className="text-2xl font-bold">{practiceSessions}</div>}
+                        {isLoading ? <div className="text-2xl font-bold">{defaultStats.practiceSessions}</div> : <div className="text-2xl font-bold">{practiceSessions}</div>}
                         <p className="text-xs text-muted-foreground">Practice makes perfect.</p>
                     </CardContent>
                 </Card>
@@ -68,7 +77,7 @@ export default function DashboardPage() {
                         <Hand className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        {isLoading ? <CircleDashed className="h-6 w-6 animate-spin" /> : <div className="text-2xl font-bold truncate">"{lastStudiedLesson?.title || 'N/A'}"</div>}
+                        {isLoading ? <div className="text-2xl font-bold truncate">"{defaultStats.lastStudied}"</div> : <div className="text-2xl font-bold truncate">"{lastStudiedLesson?.title || 'N/A'}"</div>}
                         <p className="text-xs text-muted-foreground">Studied recently</p>
                     </CardContent>
                 </Card>
@@ -78,7 +87,7 @@ export default function DashboardPage() {
                         <Sparkles className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">5</div>
+                        <div className="text-2xl font-bold">{defaultStats.aiContributions}</div>
                         <p className="text-xs text-muted-foreground">Improvements submitted</p>
                     </CardContent>
                 </Card>
