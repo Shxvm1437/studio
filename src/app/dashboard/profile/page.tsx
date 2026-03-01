@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Activity, BookOpen, Edit, Hand, Mail, User as UserIcon } from 'lucide-react';
+import { Activity, BookOpen, Edit, Hand, Mail, User as UserIcon, CircleDashed } from 'lucide-react';
 import Link from 'next/link';
 import appData from '@/lib/app-data.json';
 import { useLanguage } from "@/components/language-provider";
@@ -39,11 +39,15 @@ export default function ProfilePage() {
     }
 
     startTranslation(async () => {
-        const result = await translateDashboardContent({
-            contentToTranslate: defaultContent,
-            targetLanguage: language
-        });
-        setTranslatedContent(result as typeof defaultContent);
+        try {
+            const result = await translateDashboardContent({
+                contentToTranslate: defaultContent,
+                targetLanguage: language
+            });
+            setTranslatedContent(result as typeof defaultContent);
+        } catch (error) {
+            console.error("Translation failed:", error);
+        }
     });
   }, [language]);
 
@@ -76,7 +80,12 @@ export default function ProfilePage() {
   const lastStudiedLesson = lastProgressItem ? allLessons.find(l => l.id === lastProgressItem.lessonId) : null;
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4">
+    <div className="max-w-4xl mx-auto py-8 px-4 relative">
+      {isTranslating && (
+        <div className="absolute top-0 right-0 p-4">
+          <CircleDashed className="animate-spin text-primary" />
+        </div>
+      )}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
         <div className="flex-shrink-0 flex flex-col items-center gap-4">
           {isLoading ? (
@@ -99,10 +108,10 @@ export default function ProfilePage() {
           <Card>
             <CardHeader>
               {isLoading ? (
-                <>
-                  <Skeleton className="h-8 w-48 mb-2" />
+                <div className="space-y-2">
+                  <Skeleton className="h-8 w-48" />
                   <Skeleton className="h-5 w-64" />
-                </>
+                </div>
               ) : (
                 <>
                   <CardTitle className="text-3xl font-headline flex items-center gap-3">
@@ -127,6 +136,7 @@ export default function ProfilePage() {
                       {isLoading ? <Skeleton className="h-7 w-12" /> : <div className="text-2xl font-bold">{lessonsCompleted}</div>}
                     </CardContent>
                   </Card>
+                  
                   <Card className="bg-muted/50">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-sm font-medium">{translatedContent.practiceSessions}</CardTitle>
@@ -135,7 +145,9 @@ export default function ProfilePage() {
                     <CardContent>
                       {isLoading ? <Skeleton className="h-7 w-12" /> : <div className="text-2xl font-bold">{practiceSessions}</div>}
                     </CardContent>
-                   <Card className="bg-muted/50">
+                  </Card>
+
+                  <Card className="bg-muted/50">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-sm font-medium">{translatedContent.lastStudied}</CardTitle>
                       <Hand className="h-4 w-4 text-muted-foreground" />

@@ -12,21 +12,14 @@ service cloud.firestore {
     }
 
     /**
-     * @description User profiles and their private subcollections.
+     * @description User profiles and all their private subcollections.
+     * Recursively allow access if the path matches the owner's UID.
      */
     match /users/{userId} {
-      allow get, list, create, update, delete: if isOwner(userId);
-
-      match /avatarCustomization/{id} {
-        allow get, list, create, update, delete: if isOwner(userId);
-      }
-
-      match /userProgress/{id} {
-        allow get, list, create, update, delete: if isOwner(userId);
-      }
-
-      match /downloads/{id} {
-        allow get, list, create, update, delete: if isOwner(userId);
+      allow read, write: if isOwner(userId);
+      
+      match /{allSubcollections=**} {
+        allow read, write: if isOwner(userId);
       }
     }
 
