@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
@@ -10,10 +9,43 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Activity, BookOpen, Edit, Hand, Mail, User as UserIcon } from 'lucide-react';
 import Link from 'next/link';
 import appData from '@/lib/app-data.json';
+import { useLanguage } from "@/components/language-provider";
+import { translateDashboardContent } from '@/ai/flows/translate-dashboard';
+import { useState, useEffect, useTransition } from "react";
+
+const defaultContent = {
+    title: "Profile",
+    description: "Manage your personal information and view your learning stats.",
+    editProfile: "Edit Profile",
+    myStats: "My Stats",
+    lessonsCompleted: "Lessons Completed",
+    practiceSessions: "Practice Sessions",
+    lastStudied: "Last Studied",
+    welcome: "Welcome!",
+    email: "Email"
+};
 
 export default function ProfilePage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
+  const { language } = useLanguage();
+  const [translatedContent, setTranslatedContent] = useState(defaultContent);
+  const [isTranslating, startTranslation] = useTransition();
+
+  useEffect(() => {
+    if (language === 'English') {
+        setTranslatedContent(defaultContent);
+        return;
+    }
+
+    startTranslation(async () => {
+        const result = await translateDashboardContent({
+            contentToTranslate: defaultContent,
+            targetLanguage: language
+        });
+        setTranslatedContent(result as typeof defaultContent);
+    });
+  }, [language]);
 
   const userDocRef = useMemoFirebase(() => {
     if (!user) return null;
@@ -57,9 +89,9 @@ export default function ProfilePage() {
               </AvatarFallback>
             </Avatar>
           )}
-          <Button asChild>
+          <Button asChild disabled={isTranslating}>
             <Link href="/dashboard/settings">
-              <Edit className="mr-2" /> Edit Profile
+              <Edit className="mr-2" /> {translatedContent.editProfile}
             </Link>
           </Button>
         </div>
@@ -74,7 +106,7 @@ export default function ProfilePage() {
               ) : (
                 <>
                   <CardTitle className="text-3xl font-headline flex items-center gap-3">
-                    <UserIcon /> {userData?.displayName || 'Welcome!'}
+                    <UserIcon /> {userData?.displayName || translatedContent.welcome}
                   </CardTitle>
                   <CardDescription className="flex items-center gap-2 pt-1 text-base">
                     <Mail className="w-4 h-4" /> {userData?.email}
@@ -84,11 +116,11 @@ export default function ProfilePage() {
             </CardHeader>
             <CardContent>
               <div className="mt-4 space-y-2">
-                <h3 className="text-lg font-semibold font-headline">My Stats</h3>
+                <h3 className="text-lg font-semibold font-headline">{translatedContent.myStats}</h3>
                 <div className="grid gap-4 md:grid-cols-3">
                   <Card className="bg-muted/50">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium">Lessons Completed</CardTitle>
+                      <CardTitle className="text-sm font-medium">{translatedContent.lessonsCompleted}</CardTitle>
                       <BookOpen className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
@@ -97,16 +129,15 @@ export default function ProfilePage() {
                   </Card>
                   <Card className="bg-muted/50">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium">Practice Sessions</CardTitle>
+                      <CardTitle className="text-sm font-medium">{translatedContent.practiceSessions}</CardTitle>
                       <Activity className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
                       {isLoading ? <Skeleton className="h-7 w-12" /> : <div className="text-2xl font-bold">{practiceSessions}</div>}
                     </CardContent>
-                  </Card>
                    <Card className="bg-muted/50">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium">Last Studied</CardTitle>
+                      <CardTitle className="text-sm font-medium">{translatedContent.lastStudied}</CardTitle>
                       <Hand className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>

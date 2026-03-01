@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState, useMemo, useTransition } from 'react';
+import { useState, useMemo, useTransition, useEffect } from 'react';
 import {
   Accordion,
   AccordionContent,
@@ -33,6 +32,20 @@ import { textToSignVideo } from '@/ai/flows/text-to-sign-video';
 import { useToast } from '@/hooks/use-toast';
 import { useUser, useFirestore, useCollection, useMemoFirebase, setDocumentNonBlocking } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
+import { useLanguage } from "@/components/language-provider";
+import { translateDashboardContent } from '@/ai/flows/translate-dashboard';
+
+const defaultContent = {
+    title: "Interactive Learning",
+    subtitle: "Master sign language at your own pace with our structured lessons.",
+    createPlan: "Create Lesson Plan",
+    loading: "Loading lesson...",
+    close: "Close",
+    startLesson: "Start Lesson",
+    lessonCompleted: "Lesson Completed",
+    generating: "Generating video...",
+    progress: "Progress"
+};
 
 type Lesson = {
   id: string;
@@ -57,6 +70,23 @@ export default function LearnPage() {
   const { toast } = useToast();
   const { user } = useUser();
   const firestore = useFirestore();
+  const { language } = useLanguage();
+  const [translatedContent, setTranslatedContent] = useState(defaultContent);
+
+  useEffect(() => {
+    if (language === 'English') {
+        setTranslatedContent(defaultContent);
+        return;
+    }
+
+    startTranslation(async () => {
+        const result = await translateDashboardContent({
+            contentToTranslate: defaultContent,
+            targetLanguage: language
+        });
+        setTranslatedContent(result as typeof defaultContent);
+    });
+  }, [language]);
 
   const userProgressRef = useMemoFirebase(() => {
     if (!user || !firestore) return null;
@@ -131,13 +161,13 @@ export default function LearnPage() {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="flex-1">
-          <h1 className="text-2xl font-bold font-headline">Interactive Learning</h1>
+          <h1 className="text-2xl font-bold font-headline">{translatedContent.title}</h1>
           <p className="text-muted-foreground">
-            Master sign language at your own pace with our structured lessons.
+            {translatedContent.subtitle}
           </p>
         </div>
          <Button onClick={() => setIsGeneratorOpen(true)}>
-            <BookPlus className="mr-2" /> Create Lesson Plan
+            <BookPlus className="mr-2" /> {translatedContent.createPlan}
         </Button>
       </div>
       <Accordion
@@ -224,7 +254,7 @@ export default function LearnPage() {
                         {isTranslating ? (
                             <div className="flex flex-col items-center text-muted-foreground">
                                 <CircleDashed className="w-16 h-16 mb-2 animate-spin" />
-                                <p>Loading lesson...</p>
+                                <p>{translatedContent.loading}</p>
                             </div>
                         ) : videoUrl ? (
                             <video src={videoUrl} className="w-full h-full object-contain" controls autoPlay loop />
@@ -240,10 +270,10 @@ export default function LearnPage() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button onClick={handleDialogClose} variant="outline">Close</Button>
+                    <Button onClick={handleDialogClose} variant="outline">{translatedContent.close}</Button>
                     <Button onClick={handleStartLesson} disabled={isTranslating || selectedLesson.completed}>
                         {isTranslating ? <CircleDashed className="mr-2 animate-spin"/> : <PlayCircle className="mr-2"/>}
-                        {isTranslating ? 'Loading...' : selectedLesson.completed ? 'Lesson Completed' : 'Start Lesson'}
+                        {isTranslating ? '...' : selectedLesson.completed ? translatedContent.lessonCompleted : translatedContent.startLesson}
                     </Button>
                 </DialogFooter>
                 </>
@@ -253,7 +283,3 @@ export default function LearnPage() {
     </div>
   );
 }
-
-  
-
-    

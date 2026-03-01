@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper functions
+    // Global helper functions
     function isSignedIn() {
       return request.auth != null;
     }
@@ -13,41 +13,38 @@ service cloud.firestore {
 
     /**
      * @description User profiles and their private subcollections.
-     * Only the user themselves can access or modify their own data.
      */
     match /users/{userId} {
       allow get, list, create, update, delete: if isOwner(userId);
 
-      match /avatarCustomization/{avatarCustomizationId} {
+      match /avatarCustomization/{id} {
         allow get, list, create, update, delete: if isOwner(userId);
       }
 
-      match /userProgress/{userProgressId} {
+      match /userProgress/{id} {
         allow get, list, create, update, delete: if isOwner(userId);
       }
 
-      match /downloads/{downloadId} {
+      match /downloads/{id} {
         allow get, list, create, update, delete: if isOwner(userId);
       }
     }
 
     /**
-     * @description Learning content.
-     * Publicly readable for all users, but write access is restricted.
+     * @description Learning content - read-only for users.
      */
-    match /learningModules/{learningModuleId} {
+    match /learningModules/{id} {
       allow get, list: if true;
-      allow create, update, delete: if false; // Admin only
+      allow write: if false;
 
       match /lessons/{lessonId} {
         allow get, list: if true;
-        allow create, update, delete: if false; // Admin only
+        allow write: if false;
       }
     }
 
     /**
      * @description Community forum.
-     * Any signed-in user can read posts. Only the author can modify or delete their own posts/replies.
      */
     match /communityPosts/{postId} {
       allow get, list: if isSignedIn();

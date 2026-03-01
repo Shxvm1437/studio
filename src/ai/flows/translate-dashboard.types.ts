@@ -4,24 +4,11 @@
 
 import {z} from 'genkit';
 
-export const TranslatedContentSchema = z.object({
-    welcome: z.string(),
-    description: z.string(),
-    lessonsCompleted: z.string(),
-    lessonsCompletedDesc: z.string(),
-    practiceSessions: z.string(),
-    practiceSessionsDesc: z.string(),
-    lastStudied: z.string(),
-    lastStudiedDesc: z.string(),
-    aiContributions: z.string(),
-    aiContributionsDesc: z.string(),
-    continueLearning: z.string(),
-    continueLearningDesc: z.string(),
-    goToLesson: z.string(),
-    quickTranslate: z.string(),
-    quickTranslateDesc: z.string(),
-    startTranslating: z.string(),
-});
+/**
+ * A generalized schema for translating a dictionary of strings.
+ * This allows the flow to handle any set of keys from any page.
+ */
+export const TranslatedContentSchema = z.record(z.string());
 
 export const DashboardContentInputSchema = z.object({
   contentToTranslate: TranslatedContentSchema,
