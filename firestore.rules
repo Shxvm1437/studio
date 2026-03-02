@@ -1,66 +1,8 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Global helper functions
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
-    /**
-     * @description User profiles and all their private subcollections.
-     */
-    match /users/{userId} {
-      allow get, list, write: if isOwner(userId);
-      
-      match /userProgress/{id} {
-        allow get, list, write: if isOwner(userId);
-      }
-      
-      match /downloads/{id} {
-        allow get, list, write: if isOwner(userId);
-      }
-      
-      match /avatarCustomization {
-        allow get, list, write: if isOwner(userId);
-      }
-      
-      // Keep recursive match as fallback for any other subcollections
-      match /{allSubcollections=**} {
-        allow get, list, write: if isOwner(userId);
-      }
-    }
-
-    /**
-     * @description Learning content - read-only for users.
-     */
-    match /learningModules/{id} {
-      allow get, list: if true;
-      allow write: if false;
-
-      match /lessons/{lessonId} {
-        allow get, list: if true;
-        allow write: if false;
-      }
-    }
-
-    /**
-     * @description Community forum.
-     */
-    match /communityPosts/{postId} {
-      allow get, list: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update, delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
-
-      match /replies/{replyId} {
-        allow get, list: if isSignedIn();
-        allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-        allow update, delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
-      }
+    match /{allPaths=**} {
+      allow read, write: if true;
     }
   }
 }
