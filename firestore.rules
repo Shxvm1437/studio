@@ -1,10 +1,10 @@
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // TESTING MODE: Allows all read and write access.
-    // Ensure these rules are deployed to the Firebase Console.
+    // TESTING MODE: Allows all read and write access until Oct 5, 2026.
     match /{allPaths=**} {
-      allow read, write: if true;
+      allow read, write: if request.time < timestamp.date(2026, 10, 5);
     }
   }
 }

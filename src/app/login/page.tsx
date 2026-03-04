@@ -35,6 +35,7 @@ async function createUserProfileDocument(firestore: any, user: FirebaseUser, add
             await setDoc(userRef, {
                 displayName,
                 email,
+                createdAt: new Date().toISOString()
             });
         } catch (error) {
             console.error("Error creating user document", error);
@@ -64,7 +65,7 @@ function LoginForm() {
             toast({
                 variant: "destructive",
                 title: "Login Failed",
-                description: "Invalid email or password.",
+                description: error.message || "Invalid email or password.",
             });
         } finally {
             setIsLoading(false);
@@ -115,7 +116,7 @@ function SignUpForm() {
             
             toast({
                 title: "Sign Up Successful",
-                description: "Welcome to SAMVEDNA! You can now log in.",
+                description: "Welcome to SAMVEDNA!",
             });
         } catch (error: any) {
             toast({
