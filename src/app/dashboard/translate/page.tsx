@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -352,7 +351,6 @@ export default function TranslatePage() {
         <TabsContent value="real-time"><RealTimeTab /></TabsContent>
         <TabsContent value="text-to-sign"><TextToSignTab /></TabsContent>
         <TabsContent value="speech-to-sign"><SpeechToSignTab /></TabsContent>
-        <TabsContent value="text-translator"><TextToSignTab /></TabsContent>
         <TabsContent value="text-translator"><TextTranslatorTab /></TabsContent>
       </Tabs>
     </div>
