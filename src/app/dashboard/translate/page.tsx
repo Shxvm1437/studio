@@ -42,8 +42,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 // Speech Recognition
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 
-// Mock animation logic for demonstration
-// In a real app, these would come from your Animations folder
+// Mock implementations for animations (User should provide these in src/animations/)
+// In a real scenario, these would be imported from the user's Animations folder
 const words: any = {
     wordList: ["HELLO", "GOODBYE", "PLEASE", "THANK YOU", "WATER", "FOOD", "HELP", "FRIEND", "SCHOOL", "FAMILY", "LOVE", "MOTHER", "FATHER", "YES", "NO"]
 };
@@ -129,17 +129,17 @@ function RealTimeTab() {
           <div className="aspect-video bg-muted rounded-lg flex items-center justify-center relative overflow-hidden">
             <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
             {hasCameraPermission === false && (
-                <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white p-4">
+                <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white p-4 text-center">
                     <Camera className="w-16 h-16 text-white/70 mb-4" />
                     <p className='font-semibold'>Camera access is required.</p>
                 </div>
             )}
           </div>
           <div className="flex items-center gap-4 mt-4">
-            <Button onClick={() => setIsTranslating(true)} disabled={isTranslating || !hasCameraPermission}>
+            <Button onClick={() => setIsTranslating(true)} disabled={isTranslating || !hasCameraPermission} className="flex-1">
               <PlayCircle className="mr-2" /> Start Translation
             </Button>
-            <Button variant="outline" onClick={() => setIsTranslating(false)} disabled={!isTranslating}>
+            <Button variant="outline" onClick={() => setIsTranslating(false)} disabled={!isTranslating} className="flex-1">
               <PauseCircle className="mr-2" /> Pause
             </Button>
           </div>
@@ -151,7 +151,7 @@ function RealTimeTab() {
           <CardDescription>View the translated text and hear the audio.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="h-[200px] bg-muted rounded-lg p-4 text-lg font-medium flex items-center justify-center">
+          <div className="h-[200px] bg-muted rounded-lg p-4 text-lg font-medium flex items-center justify-center text-center">
             {isTranslating ? <p>{translatedText}</p> : <p className='text-muted-foreground text-sm'>Translation will appear here.</p>}
           </div>
           <div className="mt-4 flex items-center justify-between">
@@ -236,7 +236,7 @@ function TextTranslatorTab() {
             ) : translatedText ? (
               <p className="text-xl font-medium">{translatedText}</p>
             ) : (
-              <p className="text-muted-foreground">Result will appear here.</p>
+              <p className="text-muted-foreground text-sm">Result will appear here.</p>
             )}
           </div>
         </CardContent>
@@ -274,7 +274,7 @@ function TextToSignTab() {
     const updateSize = () => {
       if (canvasRef.current) {
         const width = canvasRef.current.clientWidth;
-        const height = canvasRef.current.clientHeight || 450;
+        const height = 450;
         ref.renderer.setSize(width, height);
         ref.camera.aspect = width / height;
         ref.camera.updateProjectionMatrix();
@@ -324,7 +324,7 @@ function TextToSignTab() {
       if (!ref.flag) {
         for (let i = 0; i < ref.animations[0].length; ) {
           let [boneName, action, axis, limit, sign] = ref.animations[0][i];
-          const bone = ref.avatar.getObjectByName(boneName);
+          const bone = ref.avatar?.getObjectByName(boneName);
           if (bone) {
             if (sign === "+" && bone[action][axis] < limit) {
               bone[action][axis] += speed;
@@ -353,7 +353,7 @@ function TextToSignTab() {
   };
 
   const playAnimation = (item: string, type: 'alphabet' | 'word') => {
-    if (ref.animations.length > 0) return;
+    if (!ref.avatar || ref.animations.length > 0) return;
     
     if (type === 'alphabet') {
         if (alphabets[item]) alphabets[item](ref);
@@ -440,26 +440,26 @@ function TextToSignTab() {
               <button 
                 onClick={() => setBotPath("/models/xbot.glb")}
                 className={cn(
-                  "border-2 rounded-lg p-1 transition-all", 
-                  botPath === "/models/xbot.glb" ? "border-primary bg-primary/5" : "border-transparent"
+                  "border-2 rounded-lg p-2 transition-all hover:bg-muted/50 text-center", 
+                  botPath === "/models/xbot.glb" ? "border-primary bg-primary/5 shadow-sm" : "border-transparent"
                 )}
               >
-                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative">
-                  <Image src="https://picsum.photos/seed/xbot/100/100" alt="XBOT" fill className="object-cover" />
+                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
+                  <Image src="https://picsum.photos/seed/xbot-red/200/200" alt="XBOT" fill className="object-cover" />
                 </div>
-                <span className="text-xs font-medium">XBOT</span>
+                <span className="text-xs font-bold uppercase tracking-tighter">XBOT (Red)</span>
               </button>
               <button 
                 onClick={() => setBotPath("/models/ybot.glb")}
                 className={cn(
-                  "border-2 rounded-lg p-1 transition-all", 
-                  botPath === "/models/ybot.glb" ? "border-primary bg-primary/5" : "border-transparent"
+                  "border-2 rounded-lg p-2 transition-all hover:bg-muted/50 text-center", 
+                  botPath === "/models/ybot.glb" ? "border-primary bg-primary/5 shadow-sm" : "border-transparent"
                 )}
               >
-                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative">
-                   <Image src="https://picsum.photos/seed/ybot/100/100" alt="YBOT" fill className="object-cover" />
+                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
+                   <Image src="https://picsum.photos/seed/ybot-grey/200/200" alt="YBOT" fill className="object-cover" />
                 </div>
-                <span className="text-xs font-medium">YBOT</span>
+                <span className="text-xs font-bold uppercase tracking-tighter">YBOT (Grey)</span>
               </button>
             </div>
           </div>
@@ -467,7 +467,7 @@ function TextToSignTab() {
           <div className="space-y-6 pt-4 border-t">
             <div className="space-y-3">
               <div className="flex justify-between">
-                <Label className="text-xs font-medium text-muted-foreground uppercase">Animation Speed</Label>
+                <Label className="text-xs font-medium text-muted-foreground uppercase">Speed</Label>
                 <span className="text-xs font-mono">{speed.toFixed(2)}</span>
               </div>
               <Slider 
@@ -540,7 +540,7 @@ function SpeechToSignTab() {
     const updateSize = () => {
       if (canvasRef.current) {
         const width = canvasRef.current.clientWidth;
-        const height = canvasRef.current.clientHeight || 400;
+        const height = 400;
         ref.renderer.setSize(width, height);
         ref.camera.aspect = width / height;
         ref.camera.updateProjectionMatrix();
@@ -594,7 +594,7 @@ function SpeechToSignTab() {
         } else {
           for (let i = 0; i < ref.animations[0].length; ) {
             let [boneName, action, axis, limit, sign] = ref.animations[0][i];
-            const bone = ref.avatar.getObjectByName(boneName);
+            const bone = ref.avatar?.getObjectByName(boneName);
             if (bone) {
               if (sign === "+" && bone[action][axis] < limit) {
                 bone[action][axis] += speed;
@@ -624,7 +624,7 @@ function SpeechToSignTab() {
   };
 
   const startSignAnimations = (inputText: string) => {
-    if (!inputText) return;
+    if (!inputText || !ref.avatar) return;
     
     const str = inputText.toUpperCase();
     const strWords = str.split(' ');
@@ -641,7 +641,7 @@ function SpeechToSignTab() {
             ref.animations.push(['add-text', ch + ' ']);
           else 
             ref.animations.push(['add-text', ch]);
-          if (alphabets[char]) alphabets[char](ref);
+          if (alphabets[ch]) alphabets[ch](ref);
         }
       }
     }
@@ -755,31 +755,31 @@ function SpeechToSignTab() {
               <button 
                 onClick={() => setBotPath("/models/xbot.glb")}
                 className={cn(
-                  "border-2 rounded-lg p-1 transition-all", 
-                  botPath === "/models/xbot.glb" ? "border-primary bg-primary/5" : "border-transparent"
+                  "border-2 rounded-lg p-2 transition-all hover:bg-muted/50 text-center", 
+                  botPath === "/models/xbot.glb" ? "border-primary bg-primary/5 shadow-sm" : "border-transparent"
                 )}
               >
-                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative">
-                  <Image src="https://picsum.photos/seed/xbot/100/100" alt="XBOT" fill className="object-cover" />
+                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
+                  <Image src="https://picsum.photos/seed/xbot-red/200/200" alt="XBOT" fill className="object-cover" />
                 </div>
-                <span className="text-xs font-medium">XBOT</span>
+                <span className="text-xs font-bold uppercase tracking-tighter">XBOT (Red)</span>
               </button>
               <button 
                 onClick={() => setBotPath("/models/ybot.glb")}
                 className={cn(
-                  "border-2 rounded-lg p-1 transition-all", 
-                  botPath === "/models/ybot.glb" ? "border-primary bg-primary/5" : "border-transparent"
+                  "border-2 rounded-lg p-2 transition-all hover:bg-muted/50 text-center", 
+                  botPath === "/models/ybot.glb" ? "border-primary bg-primary/5 shadow-sm" : "border-transparent"
                 )}
               >
-                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative">
-                   <Image src="https://picsum.photos/seed/ybot/100/100" alt="YBOT" fill className="object-cover" />
+                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
+                   <Image src="https://picsum.photos/seed/ybot-grey/200/200" alt="YBOT" fill className="object-cover" />
                 </div>
-                <span className="text-xs font-medium">YBOT</span>
+                <span className="text-xs font-bold uppercase tracking-tighter">YBOT (Grey)</span>
               </button>
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-6 pt-4 border-t">
             <div className="space-y-3">
               <div className="flex justify-between">
                 <Label className="text-sm font-medium">Speed</Label>
