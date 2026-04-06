@@ -27,8 +27,6 @@ export const NAV_ITEMS: NavItem[] = [
     tooltip: 'Study Resources',
   },
   { href: '/dashboard/community', label: 'Community', icon: MessageSquare, tooltip: 'Community Forum' },
-  { href: '/dashboard/avatar', label: 'Avatar', icon: User, tooltip: 'Customize Avatar' },
   { href: '/dashboard/chatbot', label: 'Assist', icon: Bot, tooltip: 'SAMVEDNA Assist' },
-  { href: '/dashboard/improve', label: 'Improve AI', icon: Sparkles, tooltip: 'Improve Translation' },
   { href: '/dashboard/about', label: 'About', icon: Info, tooltip: 'About SAMVEDNA' },
 ];
