@@ -33,7 +33,6 @@ import { textToSignVideo } from '@/ai/flows/text-to-sign-video';
 import { translateText } from '@/ai/flows/translate-text';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Badge } from '@/components/ui/badge';
 
 // Three.js Imports
 import * as THREE from "three";
@@ -42,17 +41,10 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 // Speech Recognition
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 
-// Mock implementations for animations (User should provide these in src/animations/)
-const words: any = {
-    wordList: ["HELLO", "GOODBYE", "PLEASE", "THANK YOU", "WATER", "FOOD", "HELP", "FRIEND", "SCHOOL", "FAMILY", "LOVE", "MOTHER", "FATHER", "YES", "NO"]
-};
-const alphabets: any = {};
-const defaultPose = (ref: any) => { 
-    if (!ref.avatar) return;
-};
-
-const avatarImage = PlaceHolderImages.find((img) => img.id === 'avatar-placeholder');
-const supportedLanguages = ['Hindi', 'Spanish', 'French', 'German', 'Japanese', 'Marathi', 'Gujarati', 'Tamil', 'Telugu'];
+// Real Animations
+import * as alphabets from '@/animations/alphabets';
+import * as words from '@/animations/words';
+import { defaultPose } from '@/animations/defaultPose';
 
 function RealTimeTab() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -206,7 +198,7 @@ function TextTranslatorTab() {
                   <SelectValue placeholder="Select Language" />
                 </SelectTrigger>
                 <SelectContent>
-                  {supportedLanguages.map(lang => (
+                  {['Hindi', 'Spanish', 'French', 'German', 'Japanese', 'Marathi', 'Gujarati', 'Tamil', 'Telugu'].map(lang => (
                     <SelectItem key={lang} value={lang}>{lang}</SelectItem>
                   ))}
                 </SelectContent>
@@ -354,9 +346,11 @@ function TextToSignTab() {
     if (!ref.avatar || ref.animations.length > 0) return;
     
     if (type === 'alphabet') {
-        if (alphabets[item]) alphabets[item](ref);
+        const char = item.toUpperCase();
+        if ((alphabets as any)[char]) (alphabets as any)[char](ref);
     } else {
-        if (words[item]) words[item](ref);
+        const word = item.toUpperCase();
+        if ((words as any)[word]) (words as any)[word](ref);
     }
     
     if (!ref.pending) {
@@ -630,16 +624,16 @@ function SpeechToSignTab() {
     ref.animations = [];
 
     for (let word of strWords) {
-      if (words[word]) {
+      if ((words as any)[word]) {
         ref.animations.push(['add-text', word + ' ']);
-        words[word](ref);
+        (words as any)[word](ref);
       } else {
         for (const [index, ch] of word.split('').entries()) {
           if (index === word.length - 1)
             ref.animations.push(['add-text', ch + ' ']);
           else 
             ref.animations.push(['add-text', ch]);
-          if (alphabets[ch]) alphabets[ch](ref);
+          if ((alphabets as any)[ch]) (alphabets as any)[ch](ref);
         }
       }
     }
