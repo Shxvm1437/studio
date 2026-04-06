@@ -43,14 +43,12 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 
 // Mock implementations for animations (User should provide these in src/animations/)
-// In a real scenario, these would be imported from the user's Animations folder
 const words: any = {
     wordList: ["HELLO", "GOODBYE", "PLEASE", "THANK YOU", "WATER", "FOOD", "HELP", "FRIEND", "SCHOOL", "FAMILY", "LOVE", "MOTHER", "FATHER", "YES", "NO"]
 };
 const alphabets: any = {};
 const defaultPose = (ref: any) => { 
     if (!ref.avatar) return;
-    // Set default rotation/position for bones
 };
 
 const avatarImage = PlaceHolderImages.find((img) => img.id === 'avatar-placeholder');
@@ -445,7 +443,7 @@ function TextToSignTab() {
                 )}
               >
                 <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
-                  <Image src="https://picsum.photos/seed/xbot-red/200/200" alt="XBOT" fill className="object-cover" />
+                  <Image src="https://picsum.photos/seed/xbot-3d/200/200" alt="XBOT" fill className="object-cover" data-ai-hint="robot 3d" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-tighter">XBOT (Red)</span>
               </button>
@@ -457,7 +455,7 @@ function TextToSignTab() {
                 )}
               >
                 <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
-                   <Image src="https://picsum.photos/seed/ybot-grey/200/200" alt="YBOT" fill className="object-cover" />
+                   <Image src="https://picsum.photos/seed/ybot-3d/200/200" alt="YBOT" fill className="object-cover" data-ai-hint="robot 3d" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-tighter">YBOT (Grey)</span>
               </button>
@@ -760,7 +758,7 @@ function SpeechToSignTab() {
                 )}
               >
                 <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
-                  <Image src="https://picsum.photos/seed/xbot-red/200/200" alt="XBOT" fill className="object-cover" />
+                  <Image src="https://picsum.photos/seed/xbot-3d/200/200" alt="XBOT" fill className="object-cover" data-ai-hint="robot 3d" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-tighter">XBOT (Red)</span>
               </button>
@@ -772,7 +770,7 @@ function SpeechToSignTab() {
                 )}
               >
                 <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
-                   <Image src="https://picsum.photos/seed/ybot-grey/200/200" alt="YBOT" fill className="object-cover" />
+                   <Image src="https://picsum.photos/seed/ybot-3d/200/200" alt="YBOT" fill className="object-cover" data-ai-hint="robot 3d" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-tighter">YBOT (Grey)</span>
               </button>
