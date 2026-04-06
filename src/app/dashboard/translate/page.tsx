@@ -245,6 +245,7 @@ function TextToSignTab() {
     ref.flag = false;
     ref.pending = false;
     ref.animations = [];
+    ref.characters = []; // Initialize characters array for defaultPose
     ref.scene = new THREE.Scene();
     ref.scene.background = new THREE.Color(0xdddddd);
 
@@ -357,7 +358,6 @@ function TextToSignTab() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 mt-4">
-      {/* Learning Controls */}
       <Card className="lg:col-span-4 h-full">
         <CardHeader>
           <CardTitle className="font-headline text-lg">Interactive Learning</CardTitle>
@@ -402,7 +402,6 @@ function TextToSignTab() {
         </CardContent>
       </Card>
 
-      {/* Animation Viewport */}
       <Card className="lg:col-span-5 relative overflow-hidden flex flex-col h-full min-h-[500px]">
         <CardHeader className="bg-muted/50 border-b">
           <CardTitle className="font-headline text-lg flex items-center gap-2">
@@ -414,7 +413,6 @@ function TextToSignTab() {
         </CardContent>
       </Card>
 
-      {/* Settings */}
       <Card className="lg:col-span-3 h-full">
         <CardHeader>
           <CardTitle className="font-headline text-lg flex items-center gap-2">
@@ -509,7 +507,7 @@ function SpeechToSignTab() {
     ref.flag = false;
     ref.pending = false;
     ref.animations = [];
-    ref.characters = [];
+    ref.characters = []; // Used by defaultPose
 
     ref.scene = new THREE.Scene();
     ref.scene.background = new THREE.Color(0xdddddd);
@@ -643,7 +641,6 @@ function SpeechToSignTab() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 mt-4">
-      {/* Controls Panel */}
       <Card className="lg:col-span-4 flex flex-col h-full">
         <CardHeader>
           <CardTitle className="font-headline text-lg">Speech Controls</CardTitle>
@@ -719,7 +716,6 @@ function SpeechToSignTab() {
         </CardContent>
       </Card>
 
-      {/* Animation Canvas */}
       <Card className="lg:col-span-5 relative overflow-hidden flex flex-col h-full min-h-[500px]">
         <CardHeader className="bg-muted/50 border-b">
           <CardTitle className="font-headline text-lg">3D Avatar View</CardTitle>
@@ -729,7 +725,6 @@ function SpeechToSignTab() {
         </CardContent>
       </Card>
 
-      {/* Settings Panel */}
       <Card className="lg:col-span-3 flex flex-col h-full">
         <CardHeader>
           <CardTitle className="font-headline text-lg">Settings</CardTitle>
