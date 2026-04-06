@@ -1,4 +1,3 @@
-
 'use client';
 
 import 'regenerator-runtime/runtime';
@@ -36,7 +35,7 @@ import { translateText } from '@/ai/flows/translate-text';
 import { translateMedia } from '@/ai/flows/translate-media';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
 
 // Three.js Imports
 import * as THREE from "three";
@@ -113,9 +112,11 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
   }, [botPath]);
 
   ref.animate = () => {
-    if (ref.animations.length === 0) {
+    if (!ref.avatar || ref.animations.length === 0) {
       ref.pending = false;
-      ref.renderer.render(ref.scene, ref.camera);
+      if (ref.renderer && ref.scene && ref.camera) {
+        ref.renderer.render(ref.scene, ref.camera);
+      }
       return;
     }
     requestAnimationFrame(ref.animate);
@@ -570,7 +571,7 @@ function TextToSignTab() {
                 )}
               >
                 <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
-                  <Image src="https://picsum.photos/seed/xbot-3d/200/200" alt="XBOT" fill className="object-cover" />
+                  <Image src="https://images.unsplash.com/photo-1546776310-eef45dd6d63c?w=400&h=400&fit=crop" alt="XBOT" fill className="object-cover" />
                 </div>
                 <span className="text-[10px] font-bold uppercase">XBOT</span>
               </button>
@@ -582,7 +583,7 @@ function TextToSignTab() {
                 )}
               >
                 <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative border">
-                   <Image src="https://picsum.photos/seed/ybot-3d/200/200" alt="YBOT" fill className="object-cover" />
+                   <Image src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop" alt="YBOT" fill className="object-cover" />
                 </div>
                 <span className="text-[10px] font-bold uppercase">YBOT</span>
               </button>
@@ -667,7 +668,8 @@ function SpeechToSignTab() {
               className="min-h-[80px]"
             />
             <Button variant="secondary" className="w-full" onClick={() => {
-              const val = (document.getElementById('speech-direct-input') as HTMLTextAreaElement).value;
+              const el = document.getElementById('speech-direct-input') as HTMLTextAreaElement;
+              const val = el?.value || "";
               setActiveSign(val);
               setProcessedText(val);
             }}>
@@ -694,11 +696,27 @@ function SpeechToSignTab() {
           <div className="space-y-4">
             <Label className="text-sm font-medium">Avatar</Label>
             <div className="grid grid-cols-2 gap-3">
-              <button onClick={() => setBotPath("/models/xbot.glb")} className={cn("border-2 rounded-lg p-2 transition-all", botPath === "/models/xbot.glb" ? "border-primary" : "border-transparent")}>
-                <div className="aspect-square relative rounded border"><Image src="https://picsum.photos/seed/xbot-3d/200/200" alt="XBOT" fill className="object-cover" /></div>
+              <button 
+                onClick={() => setBotPath("/models/xbot.glb")} 
+                className={cn(
+                  "border-2 rounded-lg p-2 transition-all", 
+                  botPath === "/models/xbot.glb" ? "border-primary" : "border-transparent"
+                )}
+              >
+                <div className="aspect-square relative rounded border">
+                  <Image src="https://images.unsplash.com/photo-1546776310-eef45dd6d63c?w=400&h=400&fit=crop" alt="XBOT" fill className="object-cover" />
+                </div>
               </button>
-              <button onClick={() => setBotPath("/models/ybot.glb")} className={cn("border-2 rounded-lg p-2 transition-all", botPath === "/models/ybot.glb" ? "border-primary" : "border-transparent")}>
-                <div className="aspect-square relative rounded border"><Image src="https://picsum.photos/seed/ybot-3d/200/200" alt="YBOT" fill className="object-cover" /></div>
+              <button 
+                onClick={() => setBotPath("/models/ybot.glb")} 
+                className={cn(
+                  "border-2 rounded-lg p-2 transition-all", 
+                  botPath === "/models/ybot.glb" ? "border-primary" : "border-transparent"
+                )}
+              >
+                <div className="aspect-square relative rounded border">
+                  <Image src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop" alt="YBOT" fill className="object-cover" />
+                </div>
               </button>
             </div>
           </div>
