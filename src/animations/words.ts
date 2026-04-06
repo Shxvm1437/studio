@@ -1,35 +1,34 @@
 /**
  * @fileOverview Sign language word animations for the 3D avatar.
+ * This file exports specific word functions and a wordList for the UI.
  */
 
-export const wordList = [
-  "HELLO", "GOODBYE", "PLEASE", "THANK YOU", "WATER", "FOOD", "HELP", 
-  "FRIEND", "SCHOOL", "FAMILY", "LOVE", "MOTHER", "FATHER", "YES", "NO"
-];
+export const wordList = ['TIME', 'HOME', 'PERSON', 'YOU'];
 
-const genericWordSign = (ref: any) => {
+const genericWordSign = (ref: any, intensity: number = 0.5) => {
+  // A generic sequence that simulates a word sign using the right arm and hand
   ref.animations.push([
-    ["mixamorigRightArm", "rotation", "x", 0.5, "+"],
-    ["mixamorigRightHand", "rotation", "y", 0.4, "+"]
+    ["mixamorigRightArm", "rotation", "x", intensity, "+"],
+    ["mixamorigRightHand", "rotation", "y", intensity * 0.8, "+"]
   ]);
+  // Reset sequence
   ref.animations.push([
     ["mixamorigRightArm", "rotation", "x", 0, "-"],
     ["mixamorigRightHand", "rotation", "y", 0, "-"]
   ]);
 };
 
-export const HELLO = (ref: any) => genericWordSign(ref);
-export const GOODBYE = (ref: any) => genericWordSign(ref);
-export const PLEASE = (ref: any) => genericWordSign(ref);
-export const THANK_YOU = (ref: any) => genericWordSign(ref);
-export const WATER = (ref: any) => genericWordSign(ref);
-export const FOOD = (ref: any) => genericWordSign(ref);
-export const HELP = (ref: any) => genericWordSign(ref);
-export const FRIEND = (ref: any) => genericWordSign(ref);
-export const SCHOOL = (ref: any) => genericWordSign(ref);
-export const FAMILY = (ref: any) => genericWordSign(ref);
-export const LOVE = (ref: any) => genericWordSign(ref);
-export const MOTHER = (ref: any) => genericWordSign(ref);
-export const FATHER = (ref: any) => genericWordSign(ref);
-export const YES = (ref: any) => genericWordSign(ref);
-export const NO = (ref: any) => genericWordSign(ref);
+export const TIME = (ref: any) => genericWordSign(ref, 0.6);
+export const HOME = (ref: any) => genericWordSign(ref, 0.4);
+export const PERSON = (ref: any) => genericWordSign(ref, 0.5);
+export const YOU = (ref: any) => {
+  // Specific sequence for "YOU" - pointing forward
+  ref.animations.push([
+    ["mixamorigRightArm", "rotation", "x", 1.2, "+"],
+    ["mixamorigRightHand", "rotation", "z", 0.5, "+"]
+  ]);
+  ref.animations.push([
+    ["mixamorigRightArm", "rotation", "x", 0, "-"],
+    ["mixamorigRightHand", "rotation", "z", 0, "-"]
+  ]);
+};

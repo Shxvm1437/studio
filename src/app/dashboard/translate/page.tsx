@@ -1,11 +1,9 @@
-
 'use client';
 
 import 'regenerator-runtime/runtime';
 import React, { useState, useRef, useEffect, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { 
   Camera, 
   Volume2, 
@@ -14,13 +12,12 @@ import {
   Mic, 
   MicOff,
   CircleDot, 
-  Type, 
-  Video, 
   Languages, 
   Sparkles,
   RotateCcw,
   Play,
-  Settings2
+  Settings2,
+  Video
 } from 'lucide-react';
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -29,7 +26,6 @@ import { Slider } from '@/components/ui/slider';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { textToSignVideo } from '@/ai/flows/text-to-sign-video';
 import { translateText } from '@/ai/flows/translate-text';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -506,8 +502,6 @@ function SpeechToSignTab() {
     listening,
     resetTranscript,
   } = useSpeechRecognition();
-
-  const { toast } = useToast();
 
   useEffect(() => {
     if (!canvasRef.current) return;
