@@ -19,7 +19,8 @@ import {
   Languages, 
   Sparkles,
   RotateCcw,
-  Play
+  Play,
+  Settings2
 } from 'lucide-react';
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -31,6 +32,8 @@ import { cn } from '@/lib/utils';
 import { textToSignVideo } from '@/ai/flows/text-to-sign-video';
 import { translateText } from '@/ai/flows/translate-text';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Badge } from '@/components/ui/badge';
 
 // Three.js Imports
 import * as THREE from "three";
@@ -39,16 +42,16 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 // Speech Recognition
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 
-// Note: These imports assume the files exist in the project. 
-// If they don't, the user needs to upload them to these paths.
-// import * as words from '@/animations/words';
-// import * as alphabets from '@/animations/alphabets';
-// import { defaultPose } from '@/animations/defaultPose';
-
-// Mock implementations for demonstration if imports fail
-const words: any = {};
+// Mock animation logic for demonstration
+// In a real app, these would come from your Animations folder
+const words: any = {
+    wordList: ["HELLO", "GOODBYE", "PLEASE", "THANK YOU", "WATER", "FOOD", "HELP", "FRIEND", "SCHOOL", "FAMILY", "LOVE", "MOTHER", "FATHER", "YES", "NO"]
+};
 const alphabets: any = {};
-const defaultPose = (ref: any) => { console.log("Default pose applied"); };
+const defaultPose = (ref: any) => { 
+    if (!ref.avatar) return;
+    // Set default rotation/position for bones
+};
 
 const avatarImage = PlaceHolderImages.find((img) => img.id === 'avatar-placeholder');
 const supportedLanguages = ['Hindi', 'Spanish', 'French', 'German', 'Japanese', 'Marathi', 'Gujarati', 'Tamil', 'Telugu'];
@@ -243,62 +246,252 @@ function TextTranslatorTab() {
 }
 
 function TextToSignTab() {
-  const [text, setText] = useState('');
-  const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
-  const { toast } = useToast();
+  const [speed, setSpeed] = useState(0.1);
+  const [pause, setPause] = useState(800);
+  const [botPath, setBotPath] = useState("/models/ybot.glb");
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const componentRef = useRef<any>({});
+  const { current: ref } = componentRef;
 
-  const handleTranslate = () => {
-    if (!text.trim()) return;
-    setVideoUrl(null);
-    startTransition(async () => {
-      try {
-        const result = await textToSignVideo(text);
-        if (result?.video) setVideoUrl(result.video);
-      } catch (e: any) {
-        toast({ variant: 'destructive', title: 'Error', description: e.message });
+  useEffect(() => {
+    if (!canvasRef.current) return;
+
+    ref.flag = false;
+    ref.pending = false;
+    ref.animations = [];
+    ref.scene = new THREE.Scene();
+    ref.scene.background = new THREE.Color(0xdddddd);
+
+    const spotLight = new THREE.SpotLight(0xffffff, 2);
+    spotLight.position.set(0, 5, 5);
+    ref.scene.add(spotLight);
+
+    const ambientLight = new THREE.AmbientLight(0x404040, 2);
+    ref.scene.add(ambientLight);
+
+    ref.renderer = new THREE.WebGLRenderer({ antialias: true });
+    
+    const updateSize = () => {
+      if (canvasRef.current) {
+        const width = canvasRef.current.clientWidth;
+        const height = canvasRef.current.clientHeight || 450;
+        ref.renderer.setSize(width, height);
+        ref.camera.aspect = width / height;
+        ref.camera.updateProjectionMatrix();
       }
-    });
+    };
+
+    ref.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 1000);
+    ref.camera.position.z = 1.6;
+    ref.camera.position.y = 1.4;
+
+    canvasRef.current.innerHTML = "";
+    canvasRef.current.appendChild(ref.renderer.domElement);
+    updateSize();
+
+    let loader = new GLTFLoader();
+    loader.load(
+      botPath,
+      (gltf) => {
+        gltf.scene.traverse((child: any) => {
+          if (child.type === 'SkinnedMesh') {
+            child.frustumCulled = false;
+          }
+        });
+        ref.avatar = gltf.scene;
+        ref.scene.add(ref.avatar);
+        defaultPose(ref);
+        ref.animate();
+      },
+      undefined,
+      (error) => console.warn("Avatar model failed to load", error)
+    );
+
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, [botPath]);
+
+  ref.animate = () => {
+    if (ref.animations.length === 0) {
+      ref.pending = false;
+      ref.renderer.render(ref.scene, ref.camera);
+      return;
+    }
+    
+    requestAnimationFrame(ref.animate);
+    
+    if (ref.animations[0].length) {
+      if (!ref.flag) {
+        for (let i = 0; i < ref.animations[0].length; ) {
+          let [boneName, action, axis, limit, sign] = ref.animations[0][i];
+          const bone = ref.avatar.getObjectByName(boneName);
+          if (bone) {
+            if (sign === "+" && bone[action][axis] < limit) {
+              bone[action][axis] += speed;
+              bone[action][axis] = Math.min(bone[action][axis], limit);
+              i++;
+            } else if (sign === "-" && bone[action][axis] > limit) {
+              bone[action][axis] -= speed;
+              bone[action][axis] = Math.max(bone[action][axis], limit);
+              i++;
+            } else {
+              ref.animations[0].splice(i, 1);
+            }
+          } else {
+            ref.animations[0].splice(i, 1);
+          }
+        }
+      }
+    } else {
+      ref.flag = true;
+      setTimeout(() => {
+        ref.flag = false;
+      }, pause);
+      ref.animations.shift();
+    }
+    ref.renderer.render(ref.scene, ref.camera);
+  };
+
+  const playAnimation = (item: string, type: 'alphabet' | 'word') => {
+    if (ref.animations.length > 0) return;
+    
+    if (type === 'alphabet') {
+        if (alphabets[item]) alphabets[item](ref);
+    } else {
+        if (words[item]) words[item](ref);
+    }
+    
+    if (!ref.pending) {
+        ref.pending = true;
+        ref.animate();
+    }
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2 mt-4">
-      <Card>
+    <div className="grid gap-6 lg:grid-cols-12 mt-4">
+      {/* Learning Controls */}
+      <Card className="lg:col-span-4 h-full">
         <CardHeader>
-          <CardTitle className="font-headline">Enter Your Text</CardTitle>
-          <CardDescription>Type the word or phrase you want to translate to signs.</CardDescription>
+          <CardTitle className="font-headline text-lg">Interactive Learning</CardTitle>
+          <CardDescription>Click on a letter or word to see the animation.</CardDescription>
         </CardHeader>
-        <CardContent>
-          <Textarea 
-            placeholder="Type here..." 
-            className="min-h-[200px]" 
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            disabled={isPending}
-          />
-          <Button className="mt-4" onClick={handleTranslate} disabled={isPending}>
-            <Type className="mr-2" /> 
-            {isPending ? 'Translating...' : 'Translate to Sign'}
-          </Button>
+        <CardContent className="space-y-6">
+          <div className="space-y-3">
+            <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Alphabets</Label>
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+              {Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)).map(char => (
+                <Button 
+                    key={char} 
+                    variant="outline" 
+                    size="sm" 
+                    className="h-8 w-full p-0 text-xs font-bold hover:bg-primary hover:text-white"
+                    onClick={() => playAnimation(char, 'alphabet')}
+                >
+                  {char}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-3 border-t pt-4">
+            <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Common Words</Label>
+            <ScrollArea className="h-[180px] w-full pr-4">
+              <div className="grid grid-cols-2 gap-2">
+                {words.wordList.map((word: string) => (
+                  <Button 
+                    key={word} 
+                    variant="secondary" 
+                    size="sm" 
+                    className="justify-start text-xs font-medium truncate"
+                    onClick={() => playAnimation(word, 'word')}
+                  >
+                    {word}
+                  </Button>
+                ))}
+              </div>
+            </ScrollArea>
+          </div>
         </CardContent>
       </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-headline">3D Avatar Animation</CardTitle>
-          <CardDescription>Watch the avatar perform the sign language.</CardDescription>
+
+      {/* Animation Viewport */}
+      <Card className="lg:col-span-5 relative overflow-hidden flex flex-col h-full min-h-[500px]">
+        <CardHeader className="bg-muted/50 border-b">
+          <CardTitle className="font-headline text-lg flex items-center gap-2">
+             <Video className="w-4 h-4" /> 3D Avatar View
+          </CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="aspect-square bg-muted rounded-lg flex items-center justify-center relative overflow-hidden">
-            {isPending ? (
-              <div className="flex flex-col items-center">
-                <Video className="w-16 h-16 mb-2 animate-pulse" />
-                <p>Generating video...</p>
+        <CardContent className="p-0 flex-1 relative bg-[#dddddd]">
+          <div ref={canvasRef} className="w-full h-full min-h-[400px]" />
+        </CardContent>
+      </Card>
+
+      {/* Settings */}
+      <Card className="lg:col-span-3 h-full">
+        <CardHeader>
+          <CardTitle className="font-headline text-lg flex items-center gap-2">
+            <Settings2 className="w-4 h-4" /> Settings
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-8">
+           <div className="space-y-4">
+            <Label className="text-sm font-medium">Select Avatar</Label>
+            <div className="grid grid-cols-2 gap-3">
+              <button 
+                onClick={() => setBotPath("/models/xbot.glb")}
+                className={cn(
+                  "border-2 rounded-lg p-1 transition-all", 
+                  botPath === "/models/xbot.glb" ? "border-primary bg-primary/5" : "border-transparent"
+                )}
+              >
+                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative">
+                  <Image src="https://picsum.photos/seed/xbot/100/100" alt="XBOT" fill className="object-cover" />
+                </div>
+                <span className="text-xs font-medium">XBOT</span>
+              </button>
+              <button 
+                onClick={() => setBotPath("/models/ybot.glb")}
+                className={cn(
+                  "border-2 rounded-lg p-1 transition-all", 
+                  botPath === "/models/ybot.glb" ? "border-primary bg-primary/5" : "border-transparent"
+                )}
+              >
+                <div className="aspect-square bg-muted rounded-md mb-2 overflow-hidden relative">
+                   <Image src="https://picsum.photos/seed/ybot/100/100" alt="YBOT" fill className="object-cover" />
+                </div>
+                <span className="text-xs font-medium">YBOT</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-6 pt-4 border-t">
+            <div className="space-y-3">
+              <div className="flex justify-between">
+                <Label className="text-xs font-medium text-muted-foreground uppercase">Animation Speed</Label>
+                <span className="text-xs font-mono">{speed.toFixed(2)}</span>
               </div>
-            ) : videoUrl ? (
-              <video src={videoUrl} className="w-full h-full object-contain" controls autoPlay loop />
-            ) : avatarImage && (
-              <Image src={avatarImage.imageUrl} alt="Avatar" width={500} height={500} className="object-contain" />
-            )}
+              <Slider 
+                min={0.05} 
+                max={0.50} 
+                step={0.01} 
+                value={[speed]} 
+                onValueChange={(val) => setSpeed(val[0])} 
+              />
+            </div>
+
+            <div className="space-y-3">
+               <div className="flex justify-between">
+                <Label className="text-xs font-medium text-muted-foreground uppercase">Pause (ms)</Label>
+                <span className="text-xs font-mono">{pause}ms</span>
+              </div>
+              <Slider 
+                min={0} 
+                max={2000} 
+                step={100} 
+                value={[pause]} 
+                onValueChange={(val) => setPause(val[0])} 
+              />
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -310,7 +503,7 @@ function SpeechToSignTab() {
   const [processedText, setProcessedText] = useState("");
   const [speed, setSpeed] = useState(0.1);
   const [pause, setPause] = useState(800);
-  const [botPath, setBotPath] = useState("/models/ybot.glb"); // Placeholder path
+  const [botPath, setBotPath] = useState("/models/ybot.glb");
   
   const canvasRef = useRef<HTMLDivElement>(null);
   const componentRef = useRef<any>({});
@@ -377,9 +570,7 @@ function SpeechToSignTab() {
         ref.animate();
       },
       undefined,
-      (error) => {
-        console.warn("Avatar model failed to load. Ensure the file is in public/models/ybot.glb", error);
-      }
+      (error) => console.warn("Avatar model failed to load", error)
     );
 
     window.addEventListener('resize', updateSize);
@@ -450,7 +641,7 @@ function SpeechToSignTab() {
             ref.animations.push(['add-text', ch + ' ']);
           else 
             ref.animations.push(['add-text', ch]);
-          if (alphabets[ch]) alphabets[ch](ref);
+          if (alphabets[char]) alphabets[char](ref);
         }
       }
     }
@@ -461,13 +652,8 @@ function SpeechToSignTab() {
     }
   };
 
-  const handleStartListening = () => {
-    SpeechRecognition.startListening({ continuous: true });
-  };
-
-  const handleStopListening = () => {
-    SpeechRecognition.stopListening();
-  };
+  const handleStartListening = () => SpeechRecognition.startListening({ continuous: true });
+  const handleStopListening = () => SpeechRecognition.stopListening();
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 mt-4">
