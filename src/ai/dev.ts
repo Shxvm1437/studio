@@ -9,3 +9,4 @@ import '@/ai/flows/chatbot.ts';
 import '@/ai/flows/text-to-sign-video.ts';
 import '@/ai/flows/translate-dashboard.ts';
 import '@/ai/flows/translate-text.ts';
+import '@/ai/flows/translate-media.ts';
