@@ -184,13 +184,13 @@ export default function CoursePage() {
 
         {/* Lessons Dialog for the Active Module */}
         <Dialog open={!!activeModule} onOpenChange={() => setActiveModule(null)}>
-          <DialogContent className="sm:max-w-2xl max-h-[80vh] flex flex-col p-0 overflow-hidden">
+          <DialogContent className="sm:max-w-2xl max-h-[85vh] flex flex-col p-0 overflow-hidden">
             <DialogHeader className="p-6 border-b bg-muted/30">
               <DialogTitle className="text-2xl font-headline">{activeModule?.title}</DialogTitle>
               <CardDescription>{activeModule?.description}</CardDescription>
             </DialogHeader>
             <ScrollArea className="flex-1 p-6">
-              <div className="space-y-3">
+              <div className="space-y-3 pr-4">
                 {activeModule?.lessons.map((lesson) => (
                   <div 
                     key={lesson.id} 

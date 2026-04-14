@@ -67,33 +67,6 @@
           "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776190106/family_member_tpyezj.mp4"
         }
       ]
-    },
-    {
-      "category": "Everyday Life",
-      "progress": 0,
-      "lessons": [
-        {
-          "id": "everyday-1",
-          "title": "Food and Drink",
-          "progress": 0,
-          "imageId": "learn-phrases",
-          "description": "Learn how to sign common food and drink items."
-        },
-        {
-          "id": "everyday-2",
-          "title": "Around the House",
-          "progress": 0,
-          "imageId": "learn-phrases",
-          "description": "Learn signs for objects and rooms in a house."
-        },
-        {
-          "id": "everyday-3",
-          "title": "Daily Activities",
-          "progress": 0,
-          "imageId": "learn-phrases",
-          "description": "Learn to sign about your daily routine."
-        }
-      ]
     }
   ],
   "study": {
