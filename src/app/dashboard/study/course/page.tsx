@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CheckCircle, Zap, GraduationCap, ArrowLeft, PlayCircle, BookOpen, Video } from 'lucide-react';
+import { CheckCircle, Zap, GraduationCap, ArrowLeft, PlayCircle, BookOpen, Video, ChevronRight } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import appData from '@/lib/app-data.json';
 import {
@@ -17,6 +17,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 type Lesson = {
   id: string;
@@ -27,6 +28,7 @@ type Lesson = {
 type Module = {
   id: string;
   title: string;
+  description?: string;
   lessons: Lesson[];
 };
 
@@ -60,6 +62,7 @@ export default function CoursePage() {
   const { levels } = appData.study;
   const [enrolledCourses, setEnrolledCourses] = useState(initialEnrolledCourses);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [activeModule, setActiveModule] = useState<Module | null>(null);
   const [activeVideo, setActiveVideo] = useState<Lesson | null>(null);
 
   const allCourses = useMemo(() => {
@@ -77,7 +80,7 @@ export default function CoursePage() {
         subjects: level.subjects,
         description: level.description,
         isEnrolled,
-        progress: isEnrolled ? Math.floor(Math.random() * 40) + 10 : 0,
+        progress: isEnrolled ? 35 : 0,
         imageUrl: img.imageUrl,
         imageHint: img.imageHint,
         modules: level.modules
@@ -96,9 +99,9 @@ export default function CoursePage() {
 
   if (selectedCourse) {
     return (
-      <div className="space-y-6 animate-in fade-in duration-500">
+      <div className="space-y-6 animate-in fade-in duration-500 pb-10">
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => setSelectedCourse(null)}>
+          <Button variant="ghost" size="icon" onClick={() => setSelectedCourse(null)} className="rounded-full">
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
@@ -107,87 +110,113 @@ export default function CoursePage() {
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 font-headline">
-                  <BookOpen className="text-primary" />
-                  Course Modules
-                </CardTitle>
-                <CardDescription>Follow the structured learning path to complete the batch.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-8">
-                {selectedCourse.modules ? (
-                  selectedCourse.modules.map((module, mIndex) => (
-                    <div key={module.id} className="space-y-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
+        <div className="grid gap-6 lg:grid-cols-4">
+          <div className="lg:col-span-3 space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
+              {selectedCourse.modules ? (
+                selectedCourse.modules.map((module, mIndex) => (
+                  <Card 
+                    key={module.id} 
+                    className="group cursor-pointer hover:border-primary/50 transition-all hover:shadow-lg border-2"
+                    onClick={() => setActiveModule(module)}
+                  >
+                    <CardHeader className="p-6">
+                      <div className="flex justify-between items-start mb-4">
+                        <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center font-bold text-primary text-xl">
                           {mIndex + 1}
                         </div>
-                        <h3 className="text-xl font-bold font-headline">{module.title}</h3>
+                        <Badge variant="secondary" className="bg-primary/5 text-primary border-none">
+                          {module.lessons.length} Lessons
+                        </Badge>
                       </div>
-                      <div className="grid gap-3 pl-11">
-                        {module.lessons.map((lesson, lIndex) => (
-                          <div 
-                            key={lesson.id} 
-                            className="flex items-center justify-between p-4 rounded-xl border bg-card hover:bg-accent transition-colors cursor-pointer group"
-                            onClick={() => setActiveVideo(lesson)}
-                          >
-                            <div className="flex items-center gap-3">
-                              <PlayCircle className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                              <div>
-                                <p className="text-sm font-bold">{lesson.title}</p>
-                                <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Lesson • 5 min</p>
-                              </div>
-                            </div>
-                            <Badge variant="outline" className="text-[9px]">START</Badge>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="text-center py-12 border-2 border-dashed rounded-xl">
-                    <Video className="w-12 h-12 text-muted-foreground mx-auto mb-2 opacity-20" />
-                    <p className="text-muted-foreground">Modules for this batch are being prepared.</p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+                      <CardTitle className="text-xl font-bold font-headline group-hover:text-primary transition-colors">
+                        {module.title}
+                      </CardTitle>
+                      <CardDescription className="line-clamp-2 mt-2">
+                        {module.description || "Master the foundational concepts of this learning module with detailed video study materials."}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardFooter className="px-6 pb-6 pt-0">
+                      <Button variant="ghost" className="w-full justify-between px-0 hover:bg-transparent text-primary font-bold">
+                        Start Learning
+                        <ChevronRight className="w-4 h-4" />
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                ))
+              ) : (
+                <div className="col-span-full text-center py-20 border-2 border-dashed rounded-3xl bg-muted/20">
+                  <Video className="w-16 h-16 text-muted-foreground mx-auto mb-4 opacity-20" />
+                  <p className="text-muted-foreground font-medium">Modules for this batch are being prepared.</p>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="space-y-6">
-            <Card className="sticky top-4">
+            <Card className="sticky top-4 border-2 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-lg font-headline">Course Progress</CardTitle>
+                <CardTitle className="text-lg font-headline">Overall Progress</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-bold">
-                    <span>COMPLETION</span>
-                    <span>{selectedCourse.progress}%</span>
+                    <span className="text-muted-foreground uppercase tracking-wider">Completion</span>
+                    <span className="text-primary">{selectedCourse.progress}%</span>
                   </div>
                   <Progress value={selectedCourse.progress} className="h-2" />
                 </div>
-                <div className="pt-4 space-y-3">
-                  <h4 className="text-xs font-bold uppercase text-muted-foreground tracking-widest">Included Skills</h4>
+                <div className="pt-4 space-y-3 border-t border-primary/5">
+                  <h4 className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">Target Skills</h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedCourse.subjects.map(s => (
-                      <Badge key={s} variant="secondary" className="px-3 py-1">{s}</Badge>
+                      <Badge key={s} variant="secondary" className="px-3 py-1 bg-muted/50 border-none text-[10px]">{s}</Badge>
                     ))}
                   </div>
                 </div>
               </CardContent>
-              <CardFooter>
-                <Button className="w-full" variant="outline">Download Syllabus</Button>
+              <CardFooter className="pt-0">
+                <Button className="w-full bg-primary/10 text-primary hover:bg-primary hover:text-white" variant="ghost">Download Syllabus</Button>
               </CardFooter>
             </Card>
           </div>
         </div>
 
+        {/* Lessons Dialog for the Active Module */}
+        <Dialog open={!!activeModule} onOpenChange={() => setActiveModule(null)}>
+          <DialogContent className="sm:max-w-2xl max-h-[80vh] flex flex-col p-0 overflow-hidden">
+            <DialogHeader className="p-6 border-b bg-muted/30">
+              <DialogTitle className="text-2xl font-headline">{activeModule?.title}</DialogTitle>
+              <CardDescription>{activeModule?.description}</CardDescription>
+            </DialogHeader>
+            <ScrollArea className="flex-1 p-6">
+              <div className="space-y-3">
+                {activeModule?.lessons.map((lesson) => (
+                  <div 
+                    key={lesson.id} 
+                    className="flex items-center justify-between p-4 rounded-xl border-2 bg-card hover:bg-accent transition-all cursor-pointer group"
+                    onClick={() => setActiveVideo(lesson)}
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
+                        <PlayCircle className="w-5 h-5 text-primary group-hover:text-white" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold group-hover:text-primary transition-colors">{lesson.title}</p>
+                        <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Tutorial • 5-10 min</p>
+                      </div>
+                    </div>
+                    <Badge variant="outline" className="text-[9px] border-primary/20 text-primary">WATCH</Badge>
+                  </div>
+                ))}
+              </div>
+            </ScrollArea>
+          </DialogContent>
+        </Dialog>
+
+        {/* Video Player Dialog */}
         <Dialog open={!!activeVideo} onOpenChange={() => setActiveVideo(null)}>
-          <DialogContent className="sm:max-w-4xl p-0 overflow-hidden bg-black border-none">
+          <DialogContent className="sm:max-w-4xl p-0 overflow-hidden bg-black border-none shadow-2xl">
             <DialogHeader className="p-4 bg-background border-b sr-only">
               <DialogTitle>{activeVideo?.title}</DialogTitle>
             </DialogHeader>
@@ -201,9 +230,12 @@ export default function CoursePage() {
                 />
               )}
             </div>
-            <div className="p-4 bg-background">
-              <h3 className="font-bold text-lg">{activeVideo?.title}</h3>
-              <p className="text-sm text-muted-foreground">Instructional video for {selectedCourse.levelTitle}</p>
+            <div className="p-6 bg-background flex justify-between items-center">
+              <div>
+                <h3 className="font-bold text-xl">{activeVideo?.title}</h3>
+                <p className="text-sm text-muted-foreground">Instructional demonstration for {selectedCourse.levelTitle}</p>
+              </div>
+              <Button onClick={() => setActiveVideo(null)} className="rounded-full">Mark as Complete</Button>
             </div>
           </DialogContent>
         </Dialog>
@@ -212,66 +244,72 @@ export default function CoursePage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="space-y-8 pb-10">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-primary/10 pb-6">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold font-headline">Common Batches</h1>
-          <p className="text-muted-foreground">Universal certification batches for all learners.</p>
+          <h1 className="text-4xl font-bold font-headline tracking-tight text-primary">Common Batches</h1>
+          <p className="text-muted-foreground text-lg italic">Universal certification levels for professional sign language mastery.</p>
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
         {allCourses.map(course => (
-          <Card key={course.id} className="flex flex-col overflow-hidden border-primary/10 hover:shadow-md transition-shadow">
-            <CardHeader className="p-0">
-              <div className="relative aspect-video">
+          <Card key={course.id} className="flex flex-col overflow-hidden border-2 border-primary/5 hover:border-primary/30 hover:shadow-xl transition-all duration-300 group">
+            <CardHeader className="p-0 relative">
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                   src={course.imageUrl}
                   alt={course.levelTitle}
                   data-ai-hint={course.imageHint}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                  {course.isEnrolled && (
                     <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px] flex items-center justify-center">
-                        <CheckCircle className="w-12 h-12 text-white drop-shadow-md" />
+                        <div className="bg-white/90 p-3 rounded-full shadow-2xl">
+                          <CheckCircle className="w-10 h-10 text-primary" />
+                        </div>
                     </div>
                 )}
               </div>
             </CardHeader>
-            <CardContent className="p-4 flex-grow space-y-3">
+            <CardContent className="p-6 flex-grow space-y-4">
               <div>
-                <CardTitle className="font-headline text-xl flex items-center gap-2">
+                <div className="flex items-center gap-2 mb-1">
                   <GraduationCap className="w-5 h-5 text-primary" />
+                  <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">{course.levelSubtitle}</span>
+                </div>
+                <CardTitle className="font-headline text-2xl font-bold">
                   {course.levelTitle}
                 </CardTitle>
-                <p className="text-xs font-semibold text-primary/70 uppercase tracking-wider mt-1">{course.levelSubtitle}</p>
               </div>
-              <p className="text-sm text-muted-foreground line-clamp-2 italic">
+              <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
                 {course.description}
               </p>
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {course.subjects.map(sub => (
-                  <Badge key={sub} variant="secondary" className="text-[10px] px-2 py-0">
+                  <Badge key={sub} variant="secondary" className="text-[9px] px-2 py-0 bg-muted/50 text-muted-foreground font-bold border-none uppercase">
                     {sub}
                   </Badge>
                 ))}
               </div>
             </CardContent>
-            <CardFooter className="p-4 pt-0 flex flex-col items-start gap-3">
+            <CardFooter className="p-6 pt-0 flex flex-col items-start gap-4">
               {course.isEnrolled ? (
-                <div className="w-full space-y-2">
-                  <div className="flex justify-between text-[10px] font-bold">
-                    <span>PROGRESS</span>
-                    <span>{course.progress}%</span>
+                <div className="w-full space-y-3">
+                  <div className="flex justify-between items-end">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Progress</span>
+                    <span className="text-xs font-black text-primary">{course.progress}%</span>
                   </div>
-                  <Progress value={course.progress} className="h-1.5 w-full" />
-                  <Button className="w-full font-bold" onClick={() => handleContinueLearning(course)}>Continue Learning</Button>
+                  <Progress value={course.progress} className="h-1.5 w-full bg-primary/10" />
+                  <Button className="w-full font-bold h-11 rounded-xl shadow-lg shadow-primary/10" onClick={() => handleContinueLearning(course)}>
+                    Continue Learning
+                  </Button>
                 </div>
               ) : (
-                <Button className="w-full font-bold" onClick={() => handleEnroll(course.id)}>
+                <Button className="w-full font-bold h-11 rounded-xl shadow-md bg-primary/10 text-primary hover:bg-primary hover:text-white border-none" onClick={() => handleEnroll(course.id)}>
                   <Zap className="mr-2 h-4 w-4" />
-                  Enroll Batch
+                  Enroll in Batch
                 </Button>
               )}
             </CardFooter>

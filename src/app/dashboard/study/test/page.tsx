@@ -59,24 +59,24 @@ export default function TestPage() {
   }, [filteredTests]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-10">
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2 border-primary/10 shadow-sm">
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl flex items-center gap-2">
-              <ClipboardCheck className="text-primary" />
-              Tests & Quizzes
+        <Card className="lg:col-span-2 border-primary/10 shadow-sm overflow-hidden">
+          <CardHeader className="bg-primary/5 border-b mb-6">
+            <CardTitle className="font-headline text-2xl flex items-center gap-2 text-primary">
+              <ClipboardCheck className="w-6 h-6" />
+              Assessments & Quizzes
             </CardTitle>
-            <CardDescription>Assess your skills across different batch levels.</CardDescription>
+            <CardDescription>Track and evaluate your skills across all certification batches.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <Select onValueChange={setLevelFilter} defaultValue="All">
-                <SelectTrigger className="w-full sm:w-[200px] bg-card">
+                <SelectTrigger className="w-full sm:w-[240px] bg-card border-2">
                   <SelectValue placeholder="Filter by Batch" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="All">All Batches</SelectItem>
+                  <SelectItem value="All">All Certification Batches</SelectItem>
                   {levels.map(l => <SelectItem key={l.id} value={l.title}>{l.title}</SelectItem>)}
                 </SelectContent>
               </Select>
@@ -84,32 +84,38 @@ export default function TestPage() {
             
             <Accordion type="single" collapsible className="w-full space-y-4" defaultValue={levels[0].title}>
               {Object.entries(groupedByLevel).map(([level, tests]) => (
-                <AccordionItem value={level} key={level} className="border rounded-xl px-4 bg-muted/30">
-                  <AccordionTrigger className="hover:no-underline py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                        <Trophy className="w-4 h-4 text-primary" />
+                <AccordionItem value={level} key={level} className="border-2 rounded-2xl px-4 bg-muted/20">
+                  <AccordionTrigger className="hover:no-underline py-5 group">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+                        <Trophy className="w-5 h-5 text-primary group-hover:text-white" />
                       </div>
-                      <span className="font-bold text-lg">{level}</span>
-                      <Badge variant="outline" className="ml-2">{tests.length} available</Badge>
+                      <div className="text-left">
+                        <span className="font-bold text-lg block leading-none">{level}</span>
+                        <span className="text-[10px] text-muted-foreground uppercase font-black tracking-widest mt-1">Universal Certification</span>
+                      </div>
+                      <Badge variant="outline" className="ml-2 bg-white/50 border-primary/20 text-primary">{tests.length} Quizzes</Badge>
                     </div>
                   </AccordionTrigger>
-                  <AccordionContent className="pb-4">
+                  <AccordionContent className="pb-6">
                     <div className="grid gap-4 sm:grid-cols-2">
                       {tests.map(test => (
-                        <div key={test.id} className="p-4 rounded-lg bg-card border border-primary/5 flex flex-col justify-between hover:border-primary/20 transition-all">
-                          <div>
-                            <div className="flex justify-between items-start mb-2">
-                              <h4 className="font-bold text-sm">{test.title}</h4>
-                              <Badge variant="secondary" className="text-[9px] uppercase">{test.duration} min</Badge>
-                            </div>
-                            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">{test.subject}</p>
+                        <Card key={test.id} className="p-5 bg-card border-2 border-primary/5 hover:border-primary/20 transition-all shadow-sm">
+                          <div className="flex justify-between items-start mb-3">
+                            <Badge variant="secondary" className="bg-primary/5 text-primary border-none text-[9px] uppercase tracking-tighter">
+                              {test.subject}
+                            </Badge>
+                            <Badge variant="outline" className="text-[9px] uppercase font-bold border-muted-foreground/20">
+                              {test.duration} MIN
+                            </Badge>
                           </div>
-                          <Button size="sm" className="mt-4 w-full h-8 text-xs font-bold bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
-                            <PlayCircle className="mr-2 h-3 w-3" />
-                            Start Quiz
+                          <h4 className="font-bold text-base mb-1">{test.title}</h4>
+                          <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-4">Level Assessment</p>
+                          <Button size="sm" className="w-full h-10 text-xs font-bold rounded-xl shadow-lg shadow-primary/5">
+                            <PlayCircle className="mr-2 h-4 w-4" />
+                            Start Examination
                           </Button>
-                        </div>
+                        </Card>
                       ))}
                     </div>
                   </AccordionContent>
@@ -119,44 +125,59 @@ export default function TestPage() {
           </CardContent>
         </Card>
 
-        <Card className="h-fit border-primary/10 shadow-sm">
-          <CardHeader>
-            <CardTitle className="font-headline text-xl flex items-center gap-2">
-              <History className="text-primary w-5 h-5" />
-              Recent Scores
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            <div className="border-t">
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-muted/50">
-                    <TableHead className="text-[10px] uppercase font-bold">Test</TableHead>
-                    <TableHead className="text-[10px] uppercase font-bold text-right">Score</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {testHistory.map(attempt => (
-                    <TableRow key={attempt.id} className="hover:bg-muted/30">
-                      <TableCell className="py-3">
-                        <p className="text-xs font-bold leading-none">{attempt.testTitle}</p>
-                        <p className="text-[9px] text-muted-foreground mt-1 uppercase">{attempt.level} • {attempt.date}</p>
-                      </TableCell>
-                      <TableCell className="text-right py-3">
-                        <Badge variant={attempt.score > 80 ? 'default' : 'secondary'} className="font-mono text-xs">
-                          {attempt.score}%
-                        </Badge>
-                      </TableCell>
+        <div className="space-y-6">
+          <Card className="h-fit border-2 shadow-sm">
+            <CardHeader>
+              <CardTitle className="font-headline text-xl flex items-center gap-2">
+                <History className="text-primary w-5 h-5" />
+                Score History
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="border-t">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="bg-muted/30">
+                      <TableHead className="text-[10px] uppercase font-black tracking-widest py-4">Assessment</TableHead>
+                      <TableHead className="text-[10px] uppercase font-black tracking-widest text-right py-4">Result</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </CardContent>
-          <CardFooter className="p-4 border-t">
-            <Button variant="ghost" className="w-full text-xs font-bold text-muted-foreground">View Full Analytics</Button>
-          </CardFooter>
-        </Card>
+                  </TableHeader>
+                  <TableBody>
+                    {testHistory.map(attempt => (
+                      <TableRow key={attempt.id} className="hover:bg-primary/5 transition-colors">
+                        <TableCell className="py-4">
+                          <p className="text-xs font-bold leading-none mb-1">{attempt.testTitle}</p>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[9px] text-primary font-black uppercase tracking-tighter">{attempt.level}</span>
+                            <span className="text-[9px] text-muted-foreground">|</span>
+                            <span className="text-[9px] text-muted-foreground uppercase">{attempt.date}</span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-right py-4">
+                          <Badge variant={attempt.score > 80 ? 'default' : 'secondary'} className={cn("font-mono text-xs", attempt.score > 80 ? "bg-green-600" : "")}>
+                            {attempt.score}%
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+            <CardFooter className="p-4 border-t bg-muted/10">
+              <Button variant="ghost" className="w-full text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">View Analytics</Button>
+            </CardFooter>
+          </Card>
+
+          <Card className="bg-primary/5 border-primary/10 border-2 border-dashed">
+            <CardContent className="p-6 text-center space-y-3">
+              <Trophy className="w-10 h-10 text-primary/40 mx-auto" />
+              <h3 className="font-bold text-sm">Certification Path</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">Complete all assessments in a batch to unlock your universal SAMVEDNA certificate.</p>
+              <Button size="sm" variant="outline" className="w-full rounded-xl border-primary/20 text-primary text-xs font-bold">Check Status</Button>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );

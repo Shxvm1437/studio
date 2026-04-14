@@ -108,23 +108,19 @@
           {
             "id": "beg-mod-1",
             "title": "Module 1: Foundational Basics",
+            "description": "Learn the essential building blocks of signing, including full alphabets and numbers.",
             "lessons": [
               { "id": "v1", "title": "The Full Alphabet", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190453/Learn_Every_ASL_Letter_Fast_qy4baw.mp4" },
-              { "id": "v2", "title": "Numbers 1 to 10", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190386/Learn_Numbers_110_in_American_Sign_Language_ASL_agxf4w.mp4" },
-              { "id": "v3", "title": "Basic Hello & Goodbye", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190079/Basic_Greeting_bmcq6o.mp4" },
-              { "id": "v4", "title": "Essential Yes/No Signs", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190069/Asking_question_nahtru.mp4" },
-              { "id": "v5", "title": "Understanding Hand Shapes", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190453/Learn_Every_ASL_Letter_Fast_qy4baw.mp4" }
+              { "id": "v2", "title": "Numbers 1 to 10", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190386/Learn_Numbers_110_in_American_Sign_Language_ASL_agxf4w.mp4" }
             ]
           },
           {
             "id": "beg-mod-2",
             "title": "Module 2: Daily Communications",
+            "description": "Start communicating with simple phrases, greetings, and introductions.",
             "lessons": [
               { "id": "v6", "title": "Personal Introduction", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190923/Introduction_ndbevs.mp4" },
-              { "id": "v7", "title": "Asking How Someone Is", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190069/Asking_question_nahtru.mp4" },
-              { "id": "v8", "title": "My Family Signs", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190106/family_member_tpyezj.mp4" },
-              { "id": "v9", "title": "Time and Days Basics", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190386/Learn_Numbers_110_in_American_Sign_Language_ASL_agxf4w.mp4" },
-              { "id": "v10", "title": "Common Daily Verbs", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190923/Introduction_ndbevs.mp4" }
+              { "id": "v7", "title": "Basic Greetings", "url": "https://res.cloudinary.com/dccckximg/video/upload/v1776190079/Basic_Greeting_bmcq6o.mp4" }
             ]
           }
         ]
