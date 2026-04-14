@@ -14,20 +14,23 @@ export default {
           css: {
             h1: {
               fontWeight: '700',
+              fontFamily: theme('fontFamily.headline').join(','),
             },
             h2: {
               fontWeight: '600',
+              fontFamily: theme('fontFamily.headline').join(','),
             },
             h3: {
               fontWeight: '600',
+              fontFamily: theme('fontFamily.headline').join(','),
             },
           },
         },
       }),
       fontFamily: {
-        body: ['Geist Sans', 'sans-serif'],
-        headline: ['Geist Sans', 'sans-serif'],
-        code: ['Roboto Mono', 'monospace'],
+        body: ['Inter', 'sans-serif'],
+        headline: ['PT Sans', 'sans-serif'],
+        code: ['monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -63,13 +66,6 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))',
-        },
         sidebar: {
           DEFAULT: 'hsl(var(--sidebar-background))',
           foreground: 'hsl(var(--sidebar-foreground))',

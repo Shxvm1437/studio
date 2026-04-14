@@ -4,80 +4,79 @@
 
 @layer base {
   :root {
-    /* Primary: #097C87 (Dark Jade) */
-    --primary: 185 88% 28%;
+    /* Primary: Sky Blue (#87CEEB used as base, refined for accessibility) */
+    --primary: 197 71% 45%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: #23CED9 (Cyan) */
-    --secondary: 184 72% 49%;
-    --secondary-foreground: 185 88% 10%;
+    /* Background: Light Gray (#F0F0F0) */
+    --background: 0 0% 94%;
+    --foreground: 200 50% 10%;
 
-    /* Accent: #FCA47C (Coral/Peach) */
-    --accent: 18 96% 73%;
-    --accent-foreground: 18 50% 20%;
-
-    /* Background: Very pale yellow paper (#F9D779 at 5% opacity) */
-    --background: 45 30% 99%;
-    --foreground: 185 50% 15%;
-
-    /* Card: White with a hint of jade */
+    /* Card: Pure White for contrast against gray background */
     --card: 0 0% 100%;
-    --card-foreground: 185 50% 15%;
+    --card-foreground: 200 50% 10%;
+
+    /* Accent: Soft Lavender (#E6E6FA) */
+    --accent: 240 67% 94%;
+    --accent-foreground: 240 40% 20%;
+
+    --secondary: 197 71% 90%;
+    --secondary-foreground: 197 71% 30%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 185 50% 15%;
+    --popover-foreground: 200 50% 10%;
 
-    --muted: 185 20% 94%;
-    --muted-foreground: 185 15% 45%;
+    --muted: 200 10% 90%;
+    --muted-foreground: 200 10% 40%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 185 15% 90%;
-    --input: 185 15% 90%;
-    --ring: 185 88% 28%;
+    --border: 200 15% 88%;
+    --input: 200 15% 88%;
+    --ring: 197 71% 45%;
     --radius: 0.75rem;
 
-    /* Sidebar: #A1CCA6 (Mint) at very high lightness */
-    --sidebar-background: 127 31% 96%;
-    --sidebar-foreground: 185 50% 20%;
-    --sidebar-primary: 185 88% 28%;
+    /* Sidebar specifically uses a light blue tint */
+    --sidebar-background: 197 40% 97%;
+    --sidebar-foreground: 200 50% 20%;
+    --sidebar-primary: 197 71% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 127 31% 90%;
-    --sidebar-accent-foreground: 185 50% 15%;
-    --sidebar-border: 127 31% 85%;
-    --sidebar-ring: 185 88% 28%;
+    --sidebar-accent: 197 40% 92%;
+    --sidebar-accent-foreground: 197 71% 30%;
+    --sidebar-border: 197 20% 90%;
+    --sidebar-ring: 197 71% 45%;
   }
 
   .dark {
-    --background: 185 40% 10%;
-    --foreground: 185 20% 98%;
-    --card: 185 40% 12%;
-    --card-foreground: 185 20% 98%;
-    --popover: 185 40% 12%;
-    --popover-foreground: 185 20% 98%;
-    --primary: 184 72% 49%;
-    --primary-foreground: 185 88% 10%;
-    --secondary: 185 30% 20%;
-    --secondary-foreground: 185 20% 98%;
-    --muted: 185 30% 18%;
-    --muted-foreground: 185 15% 65%;
-    --accent: 18 96% 73%;
-    --accent-foreground: 18 50% 10%;
+    --background: 200 50% 5%;
+    --foreground: 200 10% 98%;
+    --card: 200 50% 7%;
+    --card-foreground: 200 10% 98%;
+    --popover: 200 50% 7%;
+    --popover-foreground: 200 10% 98%;
+    --primary: 197 71% 60%;
+    --primary-foreground: 200 50% 5%;
+    --secondary: 200 30% 15%;
+    --secondary-foreground: 200 10% 98%;
+    --muted: 200 30% 15%;
+    --muted-foreground: 200 10% 65%;
+    --accent: 200 30% 15%;
+    --accent-foreground: 200 10% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 185 30% 20%;
-    --input: 185 30% 20%;
-    --ring: 184 72% 49%;
+    --border: 200 30% 15%;
+    --input: 200 30% 15%;
+    --ring: 197 71% 60%;
 
-    --sidebar-background: 185 45% 8%;
-    --sidebar-foreground: 185 20% 98%;
-    --sidebar-primary: 184 72% 49%;
-    --sidebar-primary-foreground: 185 88% 10%;
-    --sidebar-accent: 185 30% 15%;
-    --sidebar-accent-foreground: 185 20% 98%;
-    --sidebar-border: 185 30% 15%;
-    --sidebar-ring: 184 72% 49%;
+    --sidebar-background: 200 50% 4%;
+    --sidebar-foreground: 200 10% 98%;
+    --sidebar-primary: 197 71% 60%;
+    --sidebar-primary-foreground: 200 50% 5%;
+    --sidebar-accent: 200 30% 12%;
+    --sidebar-accent-foreground: 200 10% 98%;
+    --sidebar-border: 200 30% 12%;
+    --sidebar-ring: 197 71% 60%;
   }
 }
  
