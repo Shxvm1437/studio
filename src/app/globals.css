@@ -24,6 +24,16 @@
     --input: 210 15% 88%;
     --ring: 205 90% 45%;
     --radius: 0.5rem;
+
+    /* Sidebar specific variables */
+    --sidebar-background: 210 25% 97%;
+    --sidebar-foreground: 215 25% 27%;
+    --sidebar-primary: 205 90% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 16% 94%;
+    --sidebar-accent-foreground: 215 25% 27%;
+    --sidebar-border: 210 15% 88%;
+    --sidebar-ring: 205 90% 45%;
   }
 
   .dark {
@@ -46,6 +56,15 @@
     --border: 215 20% 25%;
     --input: 215 20% 25%;
     --ring: 205 90% 55%;
+
+    --sidebar-background: 215 28% 15%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 205 90% 55%;
+    --sidebar-primary-foreground: 215 25% 27%;
+    --sidebar-accent: 215 20% 25%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 215 20% 25%;
+    --sidebar-ring: 205 90% 55%;
   }
 }
  
