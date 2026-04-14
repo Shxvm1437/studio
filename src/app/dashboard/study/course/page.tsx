@@ -8,78 +8,86 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CheckCircle, Zap } from 'lucide-react';
+import { CheckCircle, Zap, GraduationCap } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import appData from '@/lib/app-data.json';
 
-type Subject = string;
+type Level = {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  subjects: string[];
+};
+
 type Board = string;
 
 type Course = {
   id: string;
-  grade: number;
+  levelTitle: string;
+  levelSubtitle: string;
   board: Board;
-  subjects: Subject[];
+  subjects: string[];
   isEnrolled: boolean;
   progress: number;
   imageUrl: string;
   imageHint: string;
+  description: string;
 };
 
 const initialEnrolledCourses = [
-    { grade: 3, board: 'State Board' },
-    { grade: 5, board: 'NIOS' },
+    { levelId: 'beginner', board: 'State Board' },
 ];
 
 export default function CoursePage() {
-  const { boards, subjectsByGrade } = appData.courses;
+  const { boards, levels } = appData.study;
   const [enrolledCourses, setEnrolledCourses] = useState(initialEnrolledCourses);
 
   const allCourses = useMemo(() => {
     const courses: Course[] = [];
-    const placeholderImage = PlaceHolderImages.find(img => img.id === 'learn-phrases');
+    const placeholderImages = PlaceHolderImages.filter(img => img.id.startsWith('learn-'));
 
-    for (const board of boards) {
-      for (let grade = 1; grade <= 10; grade++) {
-        const isEnrolled = enrolledCourses.some(c => c.grade === grade && c.board === board);
+    boards.forEach((board, bIndex) => {
+      levels.forEach((level: Level, lIndex: number) => {
+        const isEnrolled = enrolledCourses.some(c => c.levelId === level.id && c.board === board);
+        const img = placeholderImages[(bIndex + lIndex) % placeholderImages.length] || placeholderImages[0];
+        
         courses.push({
-          id: `${board.toLowerCase().replace(' ', '-')}-grade-${grade}`,
-          grade,
+          id: `${board.toLowerCase().replace(' ', '-')}-${level.id}`,
+          levelTitle: level.title,
+          levelSubtitle: level.subtitle,
           board,
-          subjects: (subjectsByGrade as Record<string, Subject[]>)[grade] || [],
+          subjects: level.subjects,
+          description: level.description,
           isEnrolled,
-          progress: isEnrolled ? Math.floor(Math.random() * 80) + 10 : 0,
-          imageUrl: placeholderImage?.imageUrl || 'https://picsum.photos/seed/course/600/400',
-          imageHint: placeholderImage?.imageHint || 'learning',
+          progress: isEnrolled ? Math.floor(Math.random() * 40) + 10 : 0,
+          imageUrl: img.imageUrl,
+          imageHint: img.imageHint,
         });
-      }
-    }
+      });
+    });
     return courses;
-  }, [boards, subjectsByGrade, enrolledCourses]);
+  }, [boards, levels, enrolledCourses]);
     
   const [boardFilter, setBoardFilter] = useState<Board | 'All'>('All');
 
   const filteredCourses = useMemo(() => {
-    return allCourses
-      .filter(course => boardFilter === 'All' || course.board === boardFilter)
-      .sort((a, b) => a.grade - b.grade);
+    return allCourses.filter(course => boardFilter === 'All' || course.board === boardFilter);
   }, [allCourses, boardFilter]);
 
-  const handleEnroll = (grade: number, board: Board) => {
-    setEnrolledCourses(prev => [...prev, { grade, board }]);
+  const handleEnroll = (levelId: string, board: Board) => {
+    setEnrolledCourses(prev => [...prev, { levelId, board }]);
   };
-
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold font-headline">Course Batches</h1>
-        <p className="text-muted-foreground">Browse and enroll in grade-specific batches for your board.</p>
-      </div>
-
-      <div className="flex justify-end">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold font-headline">Course Batches</h1>
+          <p className="text-muted-foreground">Professional certification batches for all major boards.</p>
+        </div>
         <Select onValueChange={(value) => setBoardFilter(value as Board | 'All')} defaultValue="All">
-          <SelectTrigger className="w-full sm:w-[200px]">
+          <SelectTrigger className="w-full sm:w-[200px] bg-card">
             <SelectValue placeholder="Filter by board" />
           </SelectTrigger>
           <SelectContent>
@@ -93,40 +101,59 @@ export default function CoursePage() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filteredCourses.map(course => (
-          <Card key={course.id} className="flex flex-col overflow-hidden">
+          <Card key={course.id} className="flex flex-col overflow-hidden border-primary/10 hover:shadow-md transition-shadow">
             <CardHeader className="p-0">
               <div className="relative aspect-video">
                 <Image
                   src={course.imageUrl}
-                  alt={`Grade ${course.grade} - ${course.board}`}
+                  alt={course.levelTitle}
                   data-ai-hint={course.imageHint}
                   fill
                   className="object-cover"
                 />
                  {course.isEnrolled && (
-                    <div className="absolute inset-0 bg-primary/20 flex items-center justify-center">
-                        <CheckCircle className="w-12 h-12 text-white/90" />
+                    <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px] flex items-center justify-center">
+                        <CheckCircle className="w-12 h-12 text-white drop-shadow-md" />
                     </div>
                 )}
+                <Badge className="absolute top-2 left-2 bg-background/90 text-foreground backdrop-blur-sm">
+                  {course.board}
+                </Badge>
               </div>
             </CardHeader>
-            <CardContent className="p-4 flex-grow">
-              <Badge variant="secondary" className="mb-2">{course.board}</Badge>
-              <CardTitle className="font-headline text-lg mb-2">Grade {course.grade}</CardTitle>
-              <CardDescription className="text-xs">
-                Includes: {course.subjects.join(', ')}
-              </CardDescription>
+            <CardContent className="p-4 flex-grow space-y-3">
+              <div>
+                <CardTitle className="font-headline text-xl flex items-center gap-2">
+                  <GraduationCap className="w-5 h-5 text-primary" />
+                  {course.levelTitle}
+                </CardTitle>
+                <p className="text-xs font-semibold text-primary/70 uppercase tracking-wider mt-1">{course.levelSubtitle}</p>
+              </div>
+              <p className="text-sm text-muted-foreground line-clamp-2 italic">
+                {course.description}
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-2">
+                {course.subjects.map(sub => (
+                  <Badge key={sub} variant="secondary" className="text-[10px] px-2 py-0">
+                    {sub}
+                  </Badge>
+                ))}
+              </div>
             </CardContent>
             <CardFooter className="p-4 pt-0 flex flex-col items-start gap-3">
               {course.isEnrolled ? (
-                <>
-                  <Progress value={course.progress} className="h-2 w-full" />
-                  <Button className="w-full">Continue Learning</Button>
-                </>
+                <div className="w-full space-y-2">
+                  <div className="flex justify-between text-[10px] font-bold">
+                    <span>PROGRESS</span>
+                    <span>{course.progress}%</span>
+                  </div>
+                  <Progress value={course.progress} className="h-1.5 w-full" />
+                  <Button className="w-full font-bold">Continue Learning</Button>
+                </div>
               ) : (
-                <Button className="w-full" onClick={() => handleEnroll(course.grade, course.board)}>
-                  <Zap className="mr-2" />
-                  Enroll Now
+                <Button className="w-full font-bold" onClick={() => handleEnroll(course.id.split('-').pop()!, course.board)}>
+                  <Zap className="mr-2 h-4 w-4" />
+                  Enroll Batch
                 </Button>
               )}
             </CardFooter>
@@ -136,5 +163,3 @@ export default function CoursePage() {
     </div>
   );
 }
-
-  

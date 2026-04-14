@@ -96,31 +96,44 @@
       ]
     }
   ],
-  "courses": {
+  "study": {
     "boards": ["State Board", "RCL", "NIOS"],
-    "subjectsByGrade": {
-      "1": ["English", "Maths", "Life Skills", "Communication"],
-      "2": ["English", "Maths", "Life Skills", "Communication"],
-      "3": ["English", "Maths", "Science", "Life Skills", "Communication"],
-      "4": ["English", "Maths", "Science", "Life Skills", "Communication"],
-      "5": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
-      "6": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
-      "7": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
-      "8": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
-      "9": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
-      "10": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"]
-    }
-  },
-  "tests": {
-    "boards": ["State Board", "RCL", "NIOS"],
-    "subjects": ["English", "Maths", "Science", "Social Studies", "Life Skills", "Communication"],
-    "testTypes": ["Unit Test", "Mid-Term", "Final Exam"]
+    "levels": [
+      {
+        "id": "beginner",
+        "title": "Beginner",
+        "subtitle": "Basic Sign Language",
+        "description": "Master alphabets, numbers, and fundamental greetings.",
+        "subjects": ["Alphabets", "Numbers", "Greetings"]
+      },
+      {
+        "id": "intermediate",
+        "title": "Intermediate",
+        "subtitle": "Conversational Skills",
+        "description": "Build conversational fluency and sentence structure.",
+        "subjects": ["Conversations", "Sentence Construction", "Expressions"]
+      },
+      {
+        "id": "advance",
+        "title": "Advance",
+        "subtitle": "Advanced Sign Language",
+        "description": "Complex vocabulary, high-speed signing, and abstract concepts.",
+        "subjects": ["Grammar", "Contextual Signs", "Rapid Response"]
+      },
+      {
+        "id": "professional",
+        "title": "Professional",
+        "subtitle": "Professional Sign Language",
+        "description": "Technical signing for legal, medical, and educational fields.",
+        "subjects": ["Interpretation", "Ethics", "Technical Terminology"]
+      }
+    ],
+    "testTypes": ["Unit Test", "Assessment", "Final Exam"]
   },
   "testHistory": [
-    { "id": "1", "testTitle": "Maths Unit Test", "grade": 5, "subject": "Maths", "date": "2024-07-15", "score": 85 },
-    { "id": "2", "testTitle": "Science Mid-Term", "grade": 7, "subject": "Science", "date": "2024-07-12", "score": 72 },
-    { "id": "3", "testTitle": "English Unit Test", "grade": 5, "subject": "English", "date": "2024-07-10", "score": 91 },
-    { "id": "4", "testTitle": "Social Studies Unit Test", "grade": 8, "subject": "Social Studies", "date": "2024-07-09", "score": 68 }
+    { "id": "1", "testTitle": "Beginner Vocabulary", "level": "Beginner", "subject": "Vocabulary", "date": "2024-07-15", "score": 85 },
+    { "id": "2", "testTitle": "Intermediate Grammar", "level": "Intermediate", "subject": "Grammar", "date": "2024-07-12", "score": 72 },
+    { "id": "3", "testTitle": "Professional Ethics", "level": "Professional", "subject": "Ethics", "date": "2024-07-10", "score": 91 }
   ],
   "materials": [
     {
@@ -143,27 +156,6 @@
       "type": "Article",
       "category": "Intermediate",
       "description": "A quick reference guide for common conversational phrases in ASL."
-    },
-    {
-      "id": "material-4",
-      "title": "Advanced Classifiers Explained",
-      "type": "E-Book",
-      "category": "Advanced",
-      "description": "An in-depth look at ASL classifiers and their usage."
-    },
-    {
-      "id": "material-5",
-      "title": "ASL Storytelling Techniques",
-      "type": "Video",
-      "category": "Advanced",
-      "description": "Learn how to tell engaging stories using expressive sign language."
-    },
-    {
-      "id": "material-6",
-      "title": "Glossary of Medical Terms in ASL",
-      "type": "Article",
-      "category": "Intermediate",
-      "description": "An article listing important medical signs for healthcare communication."
     }
   ],
   "features": [
@@ -178,40 +170,12 @@
     {
       "title": "Interactive Learning Modules",
       "description": "Master sign language at your own pace with our structured lessons, quizzes, and progress tracking."
-    },
-    {
-      "title": "AI-Powered Accuracy",
-      "description": "Our AI understands context to provide nuanced and accurate translations, which you can help improve."
-    },
-    {
-        "title": "Customizable Avatars",
-        "description": "Personalize your 3D avatar to create a more engaging and relatable learning experience."
-    },
-    {
-        "title": "SAMVEDNA Assist",
-        "description": "An intelligent AI chatbot to help learners, teachers, and parents on their educational journey."
     }
   ],
   "faqs": [
     {
         "question": "What is SAMVEDNA?",
-        "answer": "SAMVEDNA is an AI-powered platform for real-time sign language translation, learning, and communication, designed to empower the deaf and mute community."
-    },
-    {
-        "question": "How does the real-time translation work?",
-        "answer": "Our platform uses your device's camera to capture sign language gestures and our advanced AI model translates them into text and speech in real-time."
-    },
-    {
-        "question": "Can I use SAMVEDNA to learn sign language?",
-        "answer": "Yes! We offer a comprehensive set of interactive learning modules, quizzes, and progress tracking to help you master sign language at your own pace."
-    },
-    {
-        "question": "How do I customize my avatar?",
-        "answer": "You can personalize your 3D avatar from the 'Avatar' section in your dashboard. You can change skin tone, hairstyle, and clothing."
-    },
-    {
-        "question": "Is my data secure?",
-        "answer": "We take data privacy and security very seriously. All your data is encrypted and stored securely. Please refer to our Privacy Policy for more details."
+        "answer": "SAMVEDNA is an AI-powered platform for real-time sign language translation, learning, and communication."
     }
   ]
 }
