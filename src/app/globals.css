@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    /* Primary: Sky Blue (#87CEEB used as base, refined for accessibility) */
-    --primary: 197 71% 45%;
+    /* Primary: Vibrant Professional Sky Blue */
+    --primary: 197 90% 40%;
     --primary-foreground: 0 0% 100%;
 
-    /* Background: Light Gray (#F0F0F0) */
+    /* Background: Light Gray "Web Paper" (#F0F0F0) */
     --background: 0 0% 94%;
     --foreground: 200 50% 10%;
 
-    /* Card: Pure White for contrast against gray background */
+    /* Card: Pure White for crisp contrast */
     --card: 0 0% 100%;
     --card-foreground: 200 50% 10%;
 
@@ -20,13 +20,13 @@
     --accent: 240 67% 94%;
     --accent-foreground: 240 40% 20%;
 
-    --secondary: 197 71% 90%;
-    --secondary-foreground: 197 71% 30%;
+    --secondary: 197 90% 92%;
+    --secondary-foreground: 197 90% 20%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 200 50% 10%;
 
-    --muted: 200 10% 90%;
+    --muted: 200 15% 90%;
     --muted-foreground: 200 10% 40%;
 
     --destructive: 0 84.2% 60.2%;
@@ -34,18 +34,18 @@
 
     --border: 200 15% 88%;
     --input: 200 15% 88%;
-    --ring: 197 71% 45%;
+    --ring: 197 90% 40%;
     --radius: 0.75rem;
 
-    /* Sidebar specifically uses a light blue tint */
+    /* Sidebar uses a very light blue tint */
     --sidebar-background: 197 40% 97%;
     --sidebar-foreground: 200 50% 20%;
-    --sidebar-primary: 197 71% 45%;
+    --sidebar-primary: 197 90% 40%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 197 40% 92%;
-    --sidebar-accent-foreground: 197 71% 30%;
+    --sidebar-accent-foreground: 197 90% 25%;
     --sidebar-border: 197 20% 90%;
-    --sidebar-ring: 197 71% 45%;
+    --sidebar-ring: 197 90% 40%;
   }
 
   .dark {
@@ -55,7 +55,7 @@
     --card-foreground: 200 10% 98%;
     --popover: 200 50% 7%;
     --popover-foreground: 200 10% 98%;
-    --primary: 197 71% 60%;
+    --primary: 197 90% 55%;
     --primary-foreground: 200 50% 5%;
     --secondary: 200 30% 15%;
     --secondary-foreground: 200 10% 98%;
@@ -67,16 +67,16 @@
     --destructive-foreground: 0 0% 98%;
     --border: 200 30% 15%;
     --input: 200 30% 15%;
-    --ring: 197 71% 60%;
+    --ring: 197 90% 55%;
 
     --sidebar-background: 200 50% 4%;
     --sidebar-foreground: 200 10% 98%;
-    --sidebar-primary: 197 71% 60%;
+    --sidebar-primary: 197 90% 55%;
     --sidebar-primary-foreground: 200 50% 5%;
     --sidebar-accent: 200 30% 12%;
     --sidebar-accent-foreground: 200 10% 98%;
     --sidebar-border: 200 30% 12%;
-    --sidebar-ring: 197 71% 60%;
+    --sidebar-ring: 197 90% 55%;
   }
 }
  
@@ -96,14 +96,8 @@
   }
 
   @keyframes gradient-animation {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 }

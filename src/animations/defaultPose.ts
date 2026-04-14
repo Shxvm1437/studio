@@ -1,15 +1,14 @@
 /**
- * @fileOverview Sets the default pose for the 3D avatar bones.
+ * @fileOverview Sets the default pose for the 3D avatar bones based on user provided rotations.
  */
 
 export const defaultPose = (ref: any) => {
-    // Ensure characters array exists
     if (!ref.characters) {
         ref.characters = [];
     }
     
-    ref.characters.push(' ')
-    let animations: any[] = []
+    ref.characters.push(' ');
+    let animations: any[] = [];
     
     // Bone rotation sequences provided by user
     animations.push(["mixamorigNeck", "rotation", "x", Math.PI/12, "+"]);
@@ -22,7 +21,7 @@ export const defaultPose = (ref: any) => {
 
     if (ref.pending === false) {
       ref.pending = true;
-      // Trigger animation loop if it's not already running
+      // Trigger animation loop
       if (typeof ref.animate === 'function') {
         ref.animate();
       }
