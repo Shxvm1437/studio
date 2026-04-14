@@ -44,6 +44,7 @@ const defaultContent = {
     close: "Close",
     startLesson: "Start Lesson",
     lessonCompleted: "Lesson Completed",
+    watchAgain: "Watch Again",
     generating: "Generating video...",
     progress: "Progress"
 };
@@ -277,9 +278,9 @@ export default function LearnPage() {
                 </div>
                 <DialogFooter>
                     <Button onClick={handleDialogClose} variant="outline">{translatedContent.close}</Button>
-                    <Button onClick={handleStartLesson} disabled={isTranslating || selectedLesson.completed}>
+                    <Button onClick={handleStartLesson} disabled={isTranslating}>
                         {isTranslating ? <CircleDashed className="mr-2 animate-spin"/> : <PlayCircle className="mr-2"/>}
-                        {isTranslating ? '...' : selectedLesson.completed ? translatedContent.lessonCompleted : translatedContent.startLesson}
+                        {isTranslating ? '...' : selectedLesson.completed ? (translatedContent.watchAgain || 'Watch Again') : translatedContent.startLesson}
                     </Button>
                 </DialogFooter>
                 </>
