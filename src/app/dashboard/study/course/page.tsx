@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CheckCircle, Zap, GraduationCap, ArrowLeft, PlayCircle, BookOpen, Video, ChevronRight } from 'lucide-react';
+import { CheckCircle, Zap, GraduationCap, ArrowLeft, PlayCircle, Video, ChevronRight } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import appData from '@/lib/app-data.json';
 import {
@@ -203,10 +203,10 @@ export default function CoursePage() {
                       </div>
                       <div>
                         <p className="text-sm font-bold group-hover:text-primary transition-colors">{lesson.title}</p>
-                        <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Tutorial • 5-10 min</p>
+                        <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Tutorial • ISL Official</p>
                       </div>
                     </div>
-                    <Badge variant="outline" className="text-[9px] border-primary/20 text-primary uppercase font-bold">Watch</Badge>
+                    <Badge variant="outline" className="text-[9px] border-primary/20 text-primary uppercase font-bold">Watch Now</Badge>
                   </div>
                 ))}
               </div>

@@ -103,16 +103,16 @@
         "title": "Beginner Batch",
         "subtitle": "Basic Sign Language",
         "description": "Master alphabets, numbers, and fundamental greetings in this foundational batch.",
-        "subjects": ["Alphabets", "Numbers", "Basic Greetings"],
+        "subjects": ["ISL Foundations", "Everyday Communication", "Certification"],
         "modules": [
           {
             "id": "beg-mod-1",
             "title": "Module 1: ISL Foundations",
-            "description": "Introduction to Indian Sign Language, Alphabets, Numbers and Basic Words.",
+            "description": "Master the core building blocks of Indian Sign Language including introduction, alphabets, and basic vocabulary.",
             "lessons": [
               { "id": "isl-1", "title": "1. ISL - Introduction", "url": "https://www.youtube.com/embed/JPV-vboWfhY?si=g6rRFOj8xrb3a9ji" },
               { "id": "isl-2", "title": "2. ISL - Alphabet", "url": "https://www.youtube.com/embed/qcdivQfA41Y?si=b_polycTFlL5pkkK" },
-              { "id": "isl-3", "title": "3. ISL - Numbers", "url": "https://www.youtube.com/embed/vnH2BmcSRMA?si=Agq4DSL6RUsUtnh-" },
+              { "id": "isl-3", "title": "3. ISL - Numbers - Learn with Pragya", "url": "https://www.youtube.com/embed/vnH2BmcSRMA?si=Agq4DSL6RUsUtnh-" },
               { "id": "isl-4", "title": "4. ISL - Basic Words 1", "url": "https://www.youtube.com/embed/VtbYvVDItvg?si=Zl3JpSEraCnROnbk" },
               { "id": "isl-5", "title": "5. ISL - Basic Words 2", "url": "https://www.youtube.com/embed/lffGJ29IhZQ?si=QdVKCy-I3HivKuu-" },
               { "id": "isl-6", "title": "6. ISL - Basic Words 3", "url": "https://www.youtube.com/embed/bIkHfFlu4VU?si=U83QYUqWRYjwrGeW" }
@@ -121,7 +121,7 @@
           {
             "id": "beg-mod-2",
             "title": "Module 2: Everyday Communication",
-            "description": "Learn about colours, relations, time and standard courses in ISL.",
+            "description": "Expand your skills with common signs for colors, family relations, time, and advanced ISL courses.",
             "lessons": [
               { "id": "isl-7", "title": "7. ISL - Colours", "url": "https://www.youtube.com/embed/qtrBGmioR2Q?si=llXd2qYggiDpIOMl" },
               { "id": "isl-8", "title": "8. ISL - Relations", "url": "https://www.youtube.com/embed/drs0_jcKr5w?si=DLJLFgqk6-v8z_qa" },
