@@ -18,14 +18,16 @@
           "title": "Numbers 1-10",
           "progress": 0,
           "imageId": "learn-alphabet",
-          "description": "Master the signs for numbers from one to ten."
+          "description": "Master the signs for numbers from one to ten.",
+          "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776190386/Learn_Numbers_110_in_American_Sign_Language_ASL_agxf4w.mp4"
         },
         {
           "id": "basics-3",
           "title": "Basic Greetings",
           "progress": 0,
           "imageId": "learn-greetings",
-          "description": "Discover how to say 'hello', 'goodbye', and other common greetings."
+          "description": "Discover how to say 'hello', 'goodbye', and other common greetings.",
+          "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776190079/Basic_Greeting_bmcq6o.mp4"
         },
         {
           "id": "basics-4",
