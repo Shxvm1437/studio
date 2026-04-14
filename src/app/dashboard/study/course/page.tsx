@@ -100,8 +100,8 @@ export default function CoursePage() {
   if (selectedCourse) {
     return (
       <div className="space-y-6 animate-in fade-in duration-500 pb-10">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => setSelectedCourse(null)} className="rounded-full">
+        <div className="flex items-center gap-4 border-b pb-6">
+          <Button variant="outline" size="icon" onClick={() => setSelectedCourse(null)} className="rounded-full">
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
@@ -167,7 +167,7 @@ export default function CoursePage() {
                   <Progress value={selectedCourse.progress} className="h-2" />
                 </div>
                 <div className="pt-4 space-y-3 border-t border-primary/5">
-                  <h4 className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">Target Skills</h4>
+                  <h4 className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">Skills Covered</h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedCourse.subjects.map(s => (
                       <Badge key={s} variant="secondary" className="px-3 py-1 bg-muted/50 border-none text-[10px]">{s}</Badge>
@@ -206,7 +206,7 @@ export default function CoursePage() {
                         <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Tutorial • 5-10 min</p>
                       </div>
                     </div>
-                    <Badge variant="outline" className="text-[9px] border-primary/20 text-primary">WATCH</Badge>
+                    <Badge variant="outline" className="text-[9px] border-primary/20 text-primary uppercase font-bold">Watch</Badge>
                   </div>
                 ))}
               </div>
@@ -222,20 +222,29 @@ export default function CoursePage() {
             </DialogHeader>
             <div className="aspect-video w-full bg-black">
               {activeVideo && (
-                <video 
-                  src={activeVideo.url} 
-                  className="w-full h-full" 
-                  controls 
-                  autoPlay 
-                />
+                activeVideo.url.includes('youtube.com') || activeVideo.url.includes('youtu.be') ? (
+                  <iframe 
+                    src={activeVideo.url} 
+                    className="w-full h-full border-none"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowFullScreen
+                  />
+                ) : (
+                  <video 
+                    src={activeVideo.url} 
+                    className="w-full h-full" 
+                    controls 
+                    autoPlay 
+                  />
+                )
               )}
             </div>
-            <div className="p-6 bg-background flex justify-between items-center">
+            <div className="p-6 bg-background flex flex-col sm:flex-row justify-between items-center gap-4">
               <div>
                 <h3 className="font-bold text-xl">{activeVideo?.title}</h3>
                 <p className="text-sm text-muted-foreground">Instructional demonstration for {selectedCourse.levelTitle}</p>
               </div>
-              <Button onClick={() => setActiveVideo(null)} className="rounded-full">Mark as Complete</Button>
+              <Button onClick={() => setActiveVideo(null)} className="rounded-full px-8">Mark as Complete</Button>
             </div>
           </DialogContent>
         </Dialog>

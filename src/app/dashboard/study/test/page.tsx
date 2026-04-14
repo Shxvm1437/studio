@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from '@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ClipboardCheck, History, PlayCircle, Trophy } from 'lucide-react';
 import appData from '@/lib/app-data.json';
+import { cn } from '@/lib/utils';
 
 type Test = {
   id: string;
@@ -138,14 +139,14 @@ export default function TestPage() {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-muted/30">
-                      <TableHead className="text-[10px] uppercase font-black tracking-widest py-4">Assessment</TableHead>
-                      <TableHead className="text-[10px] uppercase font-black tracking-widest text-right py-4">Result</TableHead>
+                      <TableHead className="text-[10px] uppercase font-black tracking-widest py-4 px-4">Assessment</TableHead>
+                      <TableHead className="text-[10px] uppercase font-black tracking-widest text-right py-4 px-4">Result</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {testHistory.map(attempt => (
                       <TableRow key={attempt.id} className="hover:bg-primary/5 transition-colors">
-                        <TableCell className="py-4">
+                        <TableCell className="py-4 px-4">
                           <p className="text-xs font-bold leading-none mb-1">{attempt.testTitle}</p>
                           <div className="flex items-center gap-2">
                             <span className="text-[9px] text-primary font-black uppercase tracking-tighter">{attempt.level}</span>
@@ -153,7 +154,7 @@ export default function TestPage() {
                             <span className="text-[9px] text-muted-foreground uppercase">{attempt.date}</span>
                           </div>
                         </TableCell>
-                        <TableCell className="text-right py-4">
+                        <TableCell className="text-right py-4 px-4">
                           <Badge variant={attempt.score > 80 ? 'default' : 'secondary'} className={cn("font-mono text-xs", attempt.score > 80 ? "bg-green-600" : "")}>
                             {attempt.score}%
                           </Badge>
