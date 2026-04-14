@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -8,6 +7,9 @@ import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebas
 import { collection, query, orderBy, limit, where, QueryConstraint } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { TrendingUp, Users, MessageSquare } from 'lucide-react';
 
 const categories = ["All", "Question", "Signing Tip", "Lesson Discussion", "General"];
 
@@ -22,7 +24,7 @@ export default function CommunityPage() {
     const postsCollection = collection(firestore, 'communityPosts');
     const constraints: QueryConstraint[] = [
         orderBy('createdAt', 'desc'),
-        limit(20)
+        limit(30)
     ];
 
     if (categoryFilter !== 'All') {
@@ -37,31 +39,16 @@ export default function CommunityPage() {
   const isLoading = isUserLoading || arePostsLoading;
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-bold font-headline">Community Forum</h1>
-        <p className="text-muted-foreground">
-          A calm, distraction-free space to ask questions and share knowledge.
-        </p>
-      </div>
-
-      <div className="grid lg:grid-cols-3 gap-8 items-start">
-        <div className="lg:col-span-1 space-y-6">
-            <CreatePostForm />
-            <div className="p-6 border rounded-lg bg-accent/50">
-              <h3 className="font-bold text-lg text-accent-foreground">Welcome to the Community</h3>
-              <p className="text-sm text-accent-foreground/80 mt-2">
-                This is a safe space for learning. Ask questions, share tips, and collaborate with others. Remember to be kind and respectful.
-              </p>
-            </div>
+    <div className="max-w-5xl mx-auto space-y-6 pb-10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4">
+        <div>
+          <h1 className="text-3xl font-bold font-headline tracking-tight">Community Feed</h1>
+          <p className="text-muted-foreground">Connect, share, and learn with fellow signers.</p>
         </div>
-
-        <div className="lg:col-span-2 space-y-4">
-          <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-bold font-headline">Recent Posts</h2>
-            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Filter by category" />
+        <div className="flex items-center gap-2">
+           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+              <SelectTrigger className="w-[160px] h-9 bg-card">
+                <SelectValue placeholder="Category" />
               </SelectTrigger>
               <SelectContent>
                 {categories.map(cat => (
@@ -69,24 +56,89 @@ export default function CommunityPage() {
                 ))}
               </SelectContent>
             </Select>
-          </div>
+        </div>
+      </div>
 
-          {isLoading ? (
-            <div className="space-y-4">
-              <Skeleton className="h-32 w-full rounded-lg" />
-              <Skeleton className="h-32 w-full rounded-lg" />
-              <Skeleton className="h-32 w-full rounded-lg" />
+      <div className="grid lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-8 space-y-6">
+          <CreatePostForm />
+          
+          <div className="space-y-6">
+            {isLoading ? (
+              <div className="space-y-6">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <Skeleton className="h-10 w-10 rounded-full" />
+                      <div className="space-y-2">
+                        <Skeleton className="h-4 w-24" />
+                        <Skeleton className="h-3 w-16" />
+                      </div>
+                    </div>
+                    <Skeleton className="h-[400px] w-full rounded-xl" />
+                  </div>
+                ))}
+              </div>
+            ) : posts && posts.length > 0 ? (
+              posts.map(post => (
+                <PostCard key={post.id} post={post} />
+              ))
+            ) : (
+              <div className="text-center py-20 bg-card border rounded-xl shadow-sm">
+                  <MessageSquare className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-20" />
+                  <p className="text-lg font-medium">No posts yet in this category</p>
+                  <p className="text-sm text-muted-foreground mt-1">Be the first to share something with the community!</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="hidden lg:block lg:col-span-4 space-y-6">
+          <div className="sticky top-4 space-y-6">
+            <div className="p-6 border rounded-xl bg-card shadow-sm">
+              <h3 className="font-bold text-lg flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-primary" />
+                Community Trends
+              </h3>
+              <div className="mt-4 space-y-4">
+                {["#ASLBasics", "#Fingerspelling", "#SigningTips", "#DeafCulture"].map((tag) => (
+                  <div key={tag} className="flex justify-between items-center group cursor-pointer">
+                    <span className="text-sm font-medium group-hover:text-primary transition-colors">{tag}</span>
+                    <span className="text-xs text-muted-foreground">2.4k posts</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          ) : posts && posts.length > 0 ? (
-            posts.map(post => (
-              <PostCard key={post.id} post={post} />
-            ))
-          ) : (
-            <div className="text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg">
-                <p>No posts found for this category.</p>
-                <p className="text-sm">Be the first to start a conversation!</p>
+
+            <div className="p-6 border rounded-xl bg-card shadow-sm">
+              <h3 className="font-bold text-lg flex items-center gap-2">
+                <Users className="w-5 h-5 text-primary" />
+                Suggested Signers
+              </h3>
+              <div className="mt-4 space-y-4">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-accent animate-pulse" />
+                      <div className="space-y-1">
+                        <p className="text-xs font-bold">User_{i}42</p>
+                        <p className="text-[10px] text-muted-foreground">Expert Signer</p>
+                      </div>
+                    </div>
+                    <button className="text-xs font-bold text-primary hover:underline">Follow</button>
+                  </div>
+                ))}
+              </div>
             </div>
-          )}
+
+            <div className="text-[10px] text-muted-foreground px-2 flex flex-wrap gap-x-3 gap-y-1">
+              <span>About</span>
+              <span>Help</span>
+              <span>Privacy</span>
+              <span>Terms</span>
+              <span>&copy; 2024 SAMVEDNA FROM SOCIAL</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
