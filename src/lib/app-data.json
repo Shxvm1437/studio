@@ -97,43 +97,42 @@
     }
   ],
   "study": {
-    "boards": ["State Board", "RCL", "NIOS"],
     "levels": [
       {
         "id": "beginner",
-        "title": "Beginner",
+        "title": "Beginner Batch",
         "subtitle": "Basic Sign Language",
-        "description": "Master alphabets, numbers, and fundamental greetings.",
+        "description": "Master alphabets, numbers, and fundamental greetings in this foundational batch.",
         "subjects": ["Alphabets", "Numbers", "Greetings"]
       },
       {
         "id": "intermediate",
-        "title": "Intermediate",
+        "title": "Intermediate Batch",
         "subtitle": "Conversational Skills",
-        "description": "Build conversational fluency and sentence structure.",
+        "description": "Build conversational fluency and sentence structure for daily interactions.",
         "subjects": ["Conversations", "Sentence Construction", "Expressions"]
       },
       {
         "id": "advance",
-        "title": "Advance",
+        "title": "Advance Batch",
         "subtitle": "Advanced Sign Language",
-        "description": "Complex vocabulary, high-speed signing, and abstract concepts.",
+        "description": "Learn complex vocabulary, high-speed signing, and abstract concepts.",
         "subjects": ["Grammar", "Contextual Signs", "Rapid Response"]
       },
       {
         "id": "professional",
-        "title": "Professional",
+        "title": "Professional Batch",
         "subtitle": "Professional Sign Language",
-        "description": "Technical signing for legal, medical, and educational fields.",
+        "description": "Technical signing for legal, medical, and educational interpretation fields.",
         "subjects": ["Interpretation", "Ethics", "Technical Terminology"]
       }
     ],
     "testTypes": ["Unit Test", "Assessment", "Final Exam"]
   },
   "testHistory": [
-    { "id": "1", "testTitle": "Beginner Vocabulary", "level": "Beginner", "subject": "Vocabulary", "date": "2024-07-15", "score": 85 },
-    { "id": "2", "testTitle": "Intermediate Grammar", "level": "Intermediate", "subject": "Grammar", "date": "2024-07-12", "score": 72 },
-    { "id": "3", "testTitle": "Professional Ethics", "level": "Professional", "subject": "Ethics", "date": "2024-07-10", "score": 91 }
+    { "id": "1", "testTitle": "Beginner Vocabulary", "level": "Beginner Batch", "subject": "Vocabulary", "date": "2024-07-15", "score": 85 },
+    { "id": "2", "testTitle": "Intermediate Grammar", "level": "Intermediate Batch", "subject": "Grammar", "date": "2024-07-12", "score": 72 },
+    { "id": "3", "testTitle": "Professional Ethics", "level": "Professional Batch", "subject": "Ethics", "date": "2024-07-10", "score": 91 }
   ],
   "materials": [
     {

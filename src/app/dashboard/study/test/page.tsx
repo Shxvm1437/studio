@@ -15,7 +15,6 @@ type Test = {
   id: string;
   title: string;
   level: string;
-  board: string;
   subject: string;
   type: string;
   duration: number;
@@ -23,39 +22,34 @@ type Test = {
 
 export default function TestPage() {
   const { study: studyConfig, testHistory } = appData;
-  const { boards, levels, testTypes } = studyConfig;
+  const { levels, testTypes } = studyConfig;
 
   const allTests = useMemo((): Test[] => {
     const tests: Test[] = [];
-    boards.forEach(board => {
-      levels.forEach(level => {
-        level.subjects.forEach(subject => {
-          testTypes.forEach(type => {
-            tests.push({
-              id: `${board.toLowerCase().replace(' ', '-')}-${level.id}-${subject.toLowerCase()}-${type.toLowerCase().replace(' ', '-')}`,
-              title: `${subject} ${type}`,
-              level: level.title,
-              board,
-              subject,
-              type,
-              duration: type === 'Unit Test' ? 20 : type === 'Assessment' ? 45 : 90,
-            });
+    levels.forEach(level => {
+      level.subjects.forEach(subject => {
+        testTypes.forEach(type => {
+          tests.push({
+            id: `${level.id}-${subject.toLowerCase()}-${type.toLowerCase().replace(' ', '-')}`,
+            title: `${subject} ${type}`,
+            level: level.title,
+            subject,
+            type,
+            duration: type === 'Unit Test' ? 20 : type === 'Assessment' ? 45 : 90,
           });
         });
       });
     });
     return tests;
-  }, [boards, levels, testTypes]);
+  }, [levels, testTypes]);
 
   const [levelFilter, setLevelFilter] = useState<string | 'All'>('All');
-  const [boardFilter, setBoardFilter] = useState<string | 'All'>('All');
 
   const filteredTests = useMemo(() => {
     return allTests.filter(test => 
-      (levelFilter === 'All' || test.level === levelFilter) &&
-      (boardFilter === 'All' || test.board === boardFilter)
+      (levelFilter === 'All' || test.level === levelFilter)
     );
-  }, [allTests, levelFilter, boardFilter]);
+  }, [allTests, levelFilter]);
 
   const groupedByLevel = useMemo(() => {
     return filteredTests.reduce((acc, test) => {
@@ -73,26 +67,17 @@ export default function TestPage() {
               <ClipboardCheck className="text-primary" />
               Tests & Quizzes
             </CardTitle>
-            <CardDescription>Assess your skills across different batch levels and boards.</CardDescription>
+            <CardDescription>Assess your skills across different batch levels.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <Select onValueChange={setLevelFilter} defaultValue="All">
                 <SelectTrigger className="w-full sm:w-[200px] bg-card">
-                  <SelectValue placeholder="Filter by Level" />
+                  <SelectValue placeholder="Filter by Batch" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="All">All Levels</SelectItem>
-                  {levels.map(l => <SelectItem key={level.id} value={l.title}>{l.title}</SelectItem>)}
-                </SelectContent>
-              </Select>
-              <Select onValueChange={setBoardFilter} defaultValue="All">
-                <SelectTrigger className="w-full sm:w-[200px] bg-card">
-                  <SelectValue placeholder="Filter by Board" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="All">All Boards</SelectItem>
-                  {boards.map(b => <SelectItem key={b} value={b}>{b}</SelectItem>)}
+                  <SelectItem value="All">All Batches</SelectItem>
+                  {levels.map(l => <SelectItem key={l.id} value={l.title}>{l.title}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
@@ -105,7 +90,7 @@ export default function TestPage() {
                       <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                         <Trophy className="w-4 h-4 text-primary" />
                       </div>
-                      <span className="font-bold text-lg">{level} Level</span>
+                      <span className="font-bold text-lg">{level}</span>
                       <Badge variant="outline" className="ml-2">{tests.length} available</Badge>
                     </div>
                   </AccordionTrigger>
@@ -118,7 +103,7 @@ export default function TestPage() {
                               <h4 className="font-bold text-sm">{test.title}</h4>
                               <Badge variant="secondary" className="text-[9px] uppercase">{test.duration} min</Badge>
                             </div>
-                            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">{test.board} • {test.subject}</p>
+                            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">{test.subject}</p>
                           </div>
                           <Button size="sm" className="mt-4 w-full h-8 text-xs font-bold bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
                             <PlayCircle className="mr-2 h-3 w-3" />
