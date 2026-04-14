@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useTransition, useEffect } from 'react';
@@ -54,6 +55,7 @@ type Lesson = {
   imageId: string;
   description: string;
   completed: boolean;
+  videoUrl?: string;
 };
 
 type LessonCategory = {
@@ -127,7 +129,15 @@ export default function LearnPage() {
     setVideoUrl(null);
     startTranslation(async () => {
       try {
-        const result = await textToSignVideo(`Lesson: ${selectedLesson.title}.`);
+        // Check if the lesson has a pre-defined video URL (like Cloudinary)
+        if (selectedLesson.videoUrl) {
+          setVideoUrl(selectedLesson.videoUrl);
+        } else {
+          const result = await textToSignVideo(`Lesson: ${selectedLesson.title}.`);
+          if (result?.video) {
+            setVideoUrl(result.video);
+          }
+        }
         
         // Save progress to Firestore
         const progressDocRef = doc(firestore, `users/${user.uid}/userProgress/${selectedLesson.id}`);
@@ -136,10 +146,6 @@ export default function LearnPage() {
           completed: true,
           startedAt: new Date().toISOString()
         }, { merge: true });
-
-        if (result?.video) {
-          setVideoUrl(result.video);
-        }
 
       } catch (e: any) {
         console.error(e);
@@ -250,7 +256,7 @@ export default function LearnPage() {
                     <DialogDescription>{selectedLesson.description}</DialogDescription>
                 </DialogHeader>
                 <div className="my-4">
-                    <div className="aspect-video bg-muted rounded-lg relative overflow-hidden flex items-center justify-center">
+                    <div className="aspect-video bg-muted rounded-lg relative overflow-hidden flex items-center justify-center border">
                         {isTranslating ? (
                             <div className="flex flex-col items-center text-muted-foreground">
                                 <CircleDashed className="w-16 h-16 mb-2 animate-spin" />
