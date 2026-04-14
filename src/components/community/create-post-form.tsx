@@ -89,6 +89,8 @@ export function CreatePostForm() {
       commentCount: 0
     };
 
+    // In a real app, you would upload to storage first. 
+    // Here we use the data URI for immediate feedback.
     if (file && filePreview) {
         if (file.type.startsWith('image/')) {
             postData.imageUrl = filePreview;

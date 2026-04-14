@@ -22,7 +22,9 @@ import {
   X,
   History,
   Info,
-  ChevronRight
+  ChevronRight,
+  CircleDashed,
+  Search
 } from 'lucide-react';
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -44,7 +46,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 // Speech Recognition
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 
-// Real Animations
+// Custom Animations
 import * as alphabets from '@/animations/alphabets';
 import * as words from '@/animations/words';
 import { defaultPose } from '@/animations/defaultPose';
@@ -57,13 +59,17 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
   useEffect(() => {
     if (!canvasRef.current) return;
 
+    // Reset ref state
     ref.flag = false;
     ref.pending = false;
     ref.animations = [];
     ref.characters = [];
+    
+    // Scene setup
     ref.scene = new THREE.Scene();
     ref.scene.background = new THREE.Color(0xdddddd);
 
+    // Lighting
     const spotLight = new THREE.SpotLight(0xffffff, 2);
     spotLight.position.set(0, 5, 5);
     ref.scene.add(spotLight);
@@ -71,6 +77,7 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
     const ambientLight = new THREE.AmbientLight(0x404040, 2);
     ref.scene.add(ambientLight);
 
+    // Renderer
     ref.renderer = new THREE.WebGLRenderer({ antialias: true });
     
     const updateSize = () => {
@@ -83,15 +90,18 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
       }
     };
 
+    // Camera
     ref.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 1000);
     ref.camera.position.z = 1.6;
     ref.camera.position.y = 1.4;
 
+    // Canvas attachment
     canvasRef.current.innerHTML = "";
     canvasRef.current.appendChild(ref.renderer.domElement);
     updateSize();
 
-    let loader = new GLTFLoader();
+    // Model Loading
+    const loader = new GLTFLoader();
     loader.load(
       botPath,
       (gltf) => {
@@ -100,17 +110,21 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
         });
         ref.avatar = gltf.scene;
         ref.scene.add(ref.avatar);
-        defaultPose(ref);
+        defaultPose(ref); // Apply initial custom pose
         ref.animate();
       },
       undefined,
-      (error) => console.warn("Avatar model failed to load", error)
+      (error) => console.error("Avatar failed to load:", error)
     );
 
     window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
+    return () => {
+      window.removeEventListener('resize', updateSize);
+      if (ref.renderer) ref.renderer.dispose();
+    };
   }, [botPath]);
 
+  // Animation Loop Engine
   ref.animate = () => {
     if (!ref.avatar || ref.animations.length === 0) {
       ref.pending = false;
@@ -123,28 +137,23 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
     
     if (ref.animations[0].length) {
       if (!ref.flag) {
-        // Special case for 'add-text' marker from autoPlayText
-        if (ref.animations[0][0] === 'add-text') {
-          ref.animations.shift();
-        } else {
-          for (let i = 0; i < ref.animations[0].length; ) {
-            let [boneName, action, axis, limit, sign] = ref.animations[0][i];
-            const bone = ref.avatar?.getObjectByName(boneName);
-            if (bone) {
-              if (sign === "+" && bone[action][axis] < limit) {
-                bone[action][axis] += speed;
-                bone[action][axis] = Math.min(bone[action][axis], limit);
-                i++;
-              } else if (sign === "-" && bone[action][axis] > limit) {
-                bone[action][axis] -= speed;
-                bone[action][axis] = Math.max(bone[action][axis], limit);
-                i++;
-              } else {
-                ref.animations[0].splice(i, 1);
-              }
+        for (let i = 0; i < ref.animations[0].length; ) {
+          let [boneName, action, axis, limit, sign] = ref.animations[0][i];
+          const bone = ref.avatar?.getObjectByName(boneName);
+          if (bone) {
+            if (sign === "+" && bone[action][axis] < limit) {
+              bone[action][axis] += speed;
+              bone[action][axis] = Math.min(bone[action][axis], limit);
+              i++;
+            } else if (sign === "-" && bone[action][axis] > limit) {
+              bone[action][axis] -= speed;
+              bone[action][axis] = Math.max(bone[action][axis], limit);
+              i++;
             } else {
               ref.animations[0].splice(i, 1);
             }
+          } else {
+            ref.animations[0].splice(i, 1);
           }
         }
       }
@@ -156,6 +165,7 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
     ref.renderer.render(ref.scene, ref.camera);
   };
 
+  // Text Animation Driver
   useEffect(() => {
     if (autoPlayText && ref.avatar) {
       const str = autoPlayText.toUpperCase();
@@ -163,11 +173,9 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
       ref.animations = [];
       for (let word of strWords) {
         if ((words as any)[word]) {
-          ref.animations.push(['add-text', word + ' ']);
           (words as any)[word](ref);
         } else {
           for (const ch of word.split('')) {
-            ref.animations.push(['add-text', ch]);
             if ((alphabets as any)[ch]) (alphabets as any)[ch](ref);
           }
         }
@@ -179,7 +187,7 @@ function AvatarView({ botPath, speed, pause, autoPlayText }: { botPath: string, 
     }
   }, [autoPlayText]);
 
-  return <div ref={canvasRef} className="w-full h-full rounded-md overflow-hidden bg-[#dddddd]" />;
+  return <div ref={canvasRef} className="w-full h-full rounded-md overflow-hidden bg-[#dddddd] shadow-inner" />;
 }
 
 function RealTimeTab() {
@@ -434,7 +442,7 @@ function TextTranslatorTab() {
                 </SelectContent>
               </Select>
             </div>
-            <Button onClick={handleTranslateText} disabled={isPending || !text.trim()} className="rounded-full h-11 px-8 bg-primary shadow-lg hover:bg-primary/90 transition-all">
+            <Button onClick={handleTranslateNow} disabled={isPending || !text.trim()} className="rounded-full h-11 px-8 bg-primary shadow-lg hover:bg-primary/90 transition-all">
               {isPending ? <CircleDot className="animate-spin mr-2" /> : <Languages className="mr-2" />}
               Translate Now
             </Button>
@@ -502,7 +510,8 @@ function SignLibraryTab() {
 
   const playAnimation = (item: string) => {
     setActiveSign(item);
-    setTimeout(() => setActiveSign(null), 100);
+    // Tiny delay to ensure state change triggers the AvatarView effect
+    setTimeout(() => setActiveSign(null), 10);
   };
 
   return (
