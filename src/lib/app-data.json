@@ -47,21 +47,24 @@
           "title": "Introducing Yourself",
           "progress": 0,
           "imageId": "learn-greetings",
-          "description": "Learn how to sign your name and introduce yourself to others."
+          "description": "Learn how to sign your name and introduce yourself to others.",
+          "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776190923/Introduction_ndbevs.mp4"
         },
         {
           "id": "convo-2",
           "title": "Asking Questions",
           "progress": 0,
           "imageId": "learn-phrases",
-          "description": "Learn to ask 'who', 'what', 'where', 'when', and 'why'."
+          "description": "Learn to ask 'who', 'what', 'where', 'when', and 'why'.",
+          "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776190069/Asking_question_nahtru.mp4"
         },
         {
           "id": "convo-3",
           "title": "Family Members",
           "progress": 0,
           "imageId": "learn-greetings",
-          "description": "Learn the signs for mother, father, sister, brother, and more."
+          "description": "Learn the signs for mother, father, sister, brother, and more.",
+          "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776190106/family_member_tpyezj.mp4"
         }
       ]
     },
