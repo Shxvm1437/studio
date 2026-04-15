@@ -133,7 +133,7 @@ export default function CoursePage() {
                         {module.title}
                       </CardTitle>
                       <CardDescription className="line-clamp-2 mt-2">
-                        {module.description || "Master the foundational concepts of this learning module with detailed video study materials."}
+                        {module.description || "Master the foundational concepts of this learning module with detailed instructional materials."}
                       </CardDescription>
                     </CardHeader>
                     <CardFooter className="px-6 pb-6 pt-0">
@@ -169,7 +169,7 @@ export default function CoursePage() {
                 <div className="pt-4 space-y-3 border-t border-primary/5">
                   <h4 className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">Skills Covered</h4>
                   <div className="flex flex-wrap gap-2">
-                    {selectedCourse.subjects.map(s => (
+                    {selectedCourse.subjects.map((s) => (
                       <Badge key={s} variant="secondary" className="px-3 py-1 bg-muted/50 border-none text-[10px]">{s}</Badge>
                     ))}
                   </div>
@@ -202,9 +202,9 @@ export default function CoursePage() {
                         <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
                           <PlayCircle className="w-5 h-5 text-primary group-hover:text-white" />
                         </div>
-                        <div>
-                          <p className="text-sm font-bold group-hover:text-primary transition-colors">{lesson.title}</p>
-                          <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Tutorial • ISL Official</p>
+                        <div className="max-w-[300px]">
+                          <p className="text-sm font-bold group-hover:text-primary transition-colors line-clamp-1">{lesson.title}</p>
+                          <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Tutorial • Universal ISL</p>
                         </div>
                       </div>
                       <Badge variant="outline" className="text-[9px] border-primary/20 text-primary uppercase font-bold">Watch Now</Badge>
@@ -248,7 +248,7 @@ export default function CoursePage() {
             <div className="p-6 bg-background flex flex-col sm:flex-row justify-between items-center gap-4">
               <div>
                 <h3 className="font-bold text-xl">{activeVideo?.title}</h3>
-                <p className="text-sm text-muted-foreground">Instructional demonstration for {selectedCourse.levelTitle}</p>
+                <p className="text-sm text-muted-foreground">Certified ISL Instructional Demonstration</p>
               </div>
               <Button onClick={() => setActiveVideo(null)} className="rounded-full px-8">Mark as Complete</Button>
             </div>
@@ -262,13 +262,13 @@ export default function CoursePage() {
     <div className="space-y-8 pb-10">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-primary/10 pb-6">
         <div className="space-y-1">
-          <h1 className="text-4xl font-bold font-headline tracking-tight text-primary">Common Batches</h1>
+          <h1 className="text-4xl font-bold font-headline tracking-tight text-primary">Universal Batches</h1>
           <p className="text-muted-foreground text-lg italic">Universal certification levels for professional sign language mastery.</p>
         </div>
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
-        {allCourses.map(course => (
+        {allCourses.map((course) => (
           <Card key={course.id} className="flex flex-col overflow-hidden border-2 border-primary/5 hover:border-primary/30 hover:shadow-xl transition-all duration-300 group">
             <CardHeader className="p-0 relative">
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -302,7 +302,7 @@ export default function CoursePage() {
                 {course.description}
               </p>
               <div className="flex flex-wrap gap-1.5 pt-2">
-                {course.subjects.map(sub => (
+                {course.subjects.map((sub) => (
                   <Badge key={sub} variant="secondary" className="text-[9px] px-2 py-0 bg-muted/50 text-muted-foreground font-bold border-none uppercase">
                     {sub}
                   </Badge>

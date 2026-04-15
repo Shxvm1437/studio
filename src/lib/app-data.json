@@ -74,14 +74,14 @@
       {
         "id": "beginner",
         "title": "Beginner Batch",
-        "subtitle": "Basic Sign Language",
-        "description": "Master alphabets, numbers, and fundamental greetings in this foundational batch.",
+        "subtitle": "Universal Certification - Level 1",
+        "description": "Master foundational building blocks of Indian Sign Language including introduction, alphabets, and basic vocabulary.",
         "subjects": ["ISL Foundations", "Everyday Communication", "Certification"],
         "modules": [
           {
             "id": "beg-mod-1",
             "title": "Module 1: ISL Foundations",
-            "description": "Master the core building blocks of Indian Sign Language including introduction, alphabets, and basic vocabulary.",
+            "description": "Core building blocks including introductions and the manual alphabet.",
             "lessons": [
               { "id": "isl-1", "title": "1. ISL - Introduction", "url": "https://www.youtube.com/embed/JPV-vboWfhY?si=g6rRFOj8xrb3a9ji" },
               { "id": "isl-2", "title": "2. ISL - Alphabet", "url": "https://www.youtube.com/embed/qcdivQfA41Y?si=b_polycTFlL5pkkK" },
@@ -94,7 +94,7 @@
           {
             "id": "beg-mod-2",
             "title": "Module 2: Everyday Communication",
-            "description": "Expand your skills with common signs for colors, family relations, time, and advanced ISL courses.",
+            "description": "Expand skills with signs for colors, family, and standard time references.",
             "lessons": [
               { "id": "isl-7", "title": "7. ISL - Colours", "url": "https://www.youtube.com/embed/qtrBGmioR2Q?si=llXd2qYggiDpIOMl" },
               { "id": "isl-8", "title": "8. ISL - Relations", "url": "https://www.youtube.com/embed/drs0_jcKr5w?si=DLJLFgqk6-v8z_qa" },
@@ -109,14 +109,14 @@
       {
         "id": "intermediate",
         "title": "Intermediate Batch",
-        "subtitle": "Conversational Skills",
-        "description": "Build conversational fluency and sentence structure for daily interactions.",
+        "subtitle": "Universal Certification - Level 2",
+        "description": "Build conversational fluency and sentence structure for nuanced daily interactions.",
         "subjects": ["Conversations", "Sentences", "Expressions"],
         "modules": [
           {
             "id": "int-mod-1",
             "title": "Module 1: Conversational Foundations",
-            "description": "Transition from basic words to fluid conversational phrases.",
+            "description": "Transition from basic words to fluid conversational phrases and etiquette.",
             "lessons": [
               { "id": "int-1-0", "title": "1.0 Guideline", "url": "https://www.youtube.com/embed/5PF6JXzYyUI?si=geShNsSa9LIVSvSI" },
               { "id": "int-1-1", "title": "Module 1.1 – Manners and etiquettes", "url": "https://www.youtube.com/embed/n42ohSmbAFI?si=qzR-TbxuC5OaLDdd" },
@@ -126,26 +126,30 @@
           },
           {
             "id": "int-mod-2",
-            "title": "Module 2: Sentence Structure",
-            "description": "Master the grammar and syntax of sign language sentences.",
-            "lessons": []
+            "title": "Module 2: Self & Expressions",
+            "description": "Learn to introduce yourself professionally and express complex emotions.",
+            "lessons": [
+              { "id": "int-2-1", "title": "Module 2.1 – Understanding the ISL manual alphabet", "url": "https://www.youtube.com/embed/0emXzSDO61U?si=Ql1nYBtjs1r_hGWz" },
+              { "id": "int-2-2", "title": "Module 2.2 – Introducing oneself (name, work, place, etc.)", "url": "https://www.youtube.com/embed/mc_NxVJlhi8?si=gfoOHbtWvDn0hGWP" },
+              { "id": "int-2-3", "title": "Module 2.3 – Expressing likes and dislikes, feelings and emotions", "url": "https://www.youtube.com/embed/N88aAdNtZu4?si=iIxwqPcIvZ166Q24" }
+            ]
           },
           {
             "id": "int-mod-3",
             "title": "Module 3: Social Interactions",
-            "description": "Communicate effectively in various social environments.",
+            "description": "Communicate effectively in various social and community environments.",
             "lessons": []
           },
           {
             "id": "int-mod-4",
             "title": "Module 4: Workplace Communication",
-            "description": "Professional signing for office and career settings.",
+            "description": "Professional signing for career settings and office environments.",
             "lessons": []
           },
           {
             "id": "int-mod-5",
             "title": "Module 5: Certification Prep",
-            "description": "Final review and preparation for the Intermediate Batch assessment.",
+            "description": "Final review and preparation for the Intermediate universal assessment.",
             "lessons": []
           }
         ]
@@ -153,14 +157,14 @@
       {
         "id": "advance",
         "title": "Advance Batch",
-        "subtitle": "Advanced Signs",
-        "description": "Learn complex vocabulary, high-speed signing, and abstract concepts.",
+        "subtitle": "Universal Certification - Level 3",
+        "description": "Learn complex vocabulary, high-speed signing, and abstract conceptual communication.",
         "subjects": ["Grammar", "Contextual Signs", "Rapid Response"]
       },
       {
         "id": "professional",
         "title": "Professional Batch",
-        "subtitle": "Certification Prep",
+        "subtitle": "Expert Interpretation",
         "description": "Technical signing for legal, medical, and educational interpretation fields.",
         "subjects": ["Interpretation", "Technical Terminology", "Ethics"]
       }
@@ -175,24 +179,24 @@
   "materials": [
     {
       "id": "material-1",
-      "title": "ASL E-Book for Beginners",
+      "title": "ISL E-Book for Beginners",
       "type": "E-Book",
       "category": "Beginner",
-      "description": "A comprehensive guide covering the fundamentals of ASL."
+      "description": "A comprehensive guide covering the fundamentals of ISL."
     },
     {
       "id": "material-2",
       "title": "Fingerspelling Video Tutorial",
       "type": "Video",
       "category": "Beginner",
-      "description": "A high-definition video demonstrating each letter of the ASL alphabet."
+      "description": "A high-definition video demonstrating each letter of the ISL alphabet."
     },
     {
       "id": "material-3",
       "title": "Conversational Phrases Cheatsheet",
       "type": "Article",
       "category": "Intermediate",
-      "description": "A quick reference guide for common conversational phrases in ASL."
+      "description": "A quick reference guide for common conversational phrases in ISL."
     }
   ],
   "features": [
