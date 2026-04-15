@@ -111,7 +111,74 @@
         "title": "Intermediate Batch",
         "subtitle": "Conversational Skills",
         "description": "Build conversational fluency and sentence structure for daily interactions.",
-        "subjects": ["Conversations", "Sentences", "Expressions"]
+        "subjects": ["Conversations", "Sentences", "Expressions"],
+        "modules": [
+          {
+            "id": "int-mod-1",
+            "title": "Module 1: Conversational Foundations",
+            "description": "Transition from basic words to fluid conversational phrases.",
+            "lessons": [
+              { "id": "int-1-1", "title": "1. Daily Greetings 2.0", "url": "" },
+              { "id": "int-1-2", "title": "2. Common Questions", "url": "" },
+              { "id": "int-1-3", "title": "3. Directional Signs", "url": "" },
+              { "id": "int-1-4", "title": "4. Time & Duration", "url": "" },
+              { "id": "int-1-5", "title": "5. Food & Dining", "url": "" },
+              { "id": "int-1-6", "title": "6. Intermediate Review", "url": "" }
+            ]
+          },
+          {
+            "id": "int-mod-2",
+            "title": "Module 2: Sentence Structure",
+            "description": "Master the grammar and syntax of sign language sentences.",
+            "lessons": [
+              { "id": "int-2-1", "title": "1. Subject-Verb-Object", "url": "" },
+              { "id": "int-2-2", "title": "2. Topic-Comment Structure", "url": "" },
+              { "id": "int-2-3", "title": "3. Negation & Affirmation", "url": "" },
+              { "id": "int-2-4", "title": "4. Plurals & Quantifiers", "url": "" },
+              { "id": "int-2-5", "title": "5. Descriptive Adjectives", "url": "" },
+              { "id": "int-2-6", "title": "6. Complex Sentence Practice", "url": "" }
+            ]
+          },
+          {
+            "id": "int-mod-3",
+            "title": "Module 3: Social Interactions",
+            "description": "Communicate effectively in various social environments.",
+            "lessons": [
+              { "id": "int-3-1", "title": "1. Making Friends", "url": "" },
+              { "id": "int-3-2", "title": "2. Sharing Hobbies", "url": "" },
+              { "id": "int-3-3", "title": "3. Community Events", "url": "" },
+              { "id": "int-3-4", "title": "4. Expressing Opinions", "url": "" },
+              { "id": "int-3-5", "title": "5. Cultural Nuances", "url": "" },
+              { "id": "int-3-6", "title": "6. Group Discussion", "url": "" }
+            ]
+          },
+          {
+            "id": "int-mod-4",
+            "title": "Module 4: Workplace Communication",
+            "description": "Professional signing for office and career settings.",
+            "lessons": [
+              { "id": "int-4-1", "title": "1. Office Vocabulary", "url": "" },
+              { "id": "int-4-2", "title": "2. Meetings & Briefings", "url": "" },
+              { "id": "int-4-3", "title": "3. Professional Ethics", "url": "" },
+              { "id": "int-4-4", "title": "4. Collaboration Signs", "url": "" },
+              { "id": "int-4-5", "title": "5. Technical Terms", "url": "" },
+              { "id": "int-4-6", "title": "6. Presentation Skills", "url": "" }
+            ]
+          },
+          {
+            "id": "int-mod-5",
+            "title": "Module 5: Intermediate Certification Prep",
+            "description": "Final review and preparation for the Intermediate Batch assessment.",
+            "lessons": [
+              { "id": "int-5-1", "title": "1. Comprehensive Vocabulary", "url": "" },
+              { "id": "int-5-2", "title": "2. Speed Signing Practice", "url": "" },
+              { "id": "int-5-3", "title": "3. Contextual Understanding", "url": "" },
+              { "id": "int-5-4", "title": "4. Mock Interview", "url": "" },
+              { "id": "int-5-5", "title": "5. Assessment Walkthrough", "url": "" },
+              { "id": "int-5-6", "title": "6. Final Review", "url": "" }
+            ]
+          }
+        ]
       },
       {
         "id": "advance",
