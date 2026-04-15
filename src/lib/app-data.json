@@ -387,9 +387,25 @@
           },
           {
             "id": "adv-mod-5",
-            "title": "Module 5: Narrative & Fluency",
-            "description": "Building high-speed fluency and mastery in long-form storytelling and abstract debates.",
-            "lessons": []
+            "title": "Module 5: Complex Conversational Scenarios",
+            "description": "Engage in advanced role-playing dialogues covering domestic, academic, and medical contexts.",
+            "lessons": [
+              {
+                "id": "adv-10-1",
+                "title": "Module 10.1 – Conversation between mother and daughter",
+                "url": "https://www.youtube.com/embed/xyfCxBxtkNg?si=h3xb3R08VCmRQOSU"
+              },
+              {
+                "id": "adv-10-2",
+                "title": "Module 10.2 – Conversation between teacher and student",
+                "url": "https://www.youtube.com/embed/jD6x6mp8y3Q?si=yAk6JH5nL3H-lHq1"
+              },
+              {
+                "id": "adv-10-3",
+                "title": "Module 10.3 – Conversation between doctor and patient",
+                "url": "https://www.youtube.com/embed/FUE2HWmUIS8?si=Xh-ByLXBjtOu_cTf"
+              }
+            ]
           }
         ]
       },
