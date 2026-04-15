@@ -129,7 +129,7 @@
             "title": "Module 2: Self & Expressions",
             "description": "Learn to introduce yourself professionally and express complex emotions.",
             "lessons": [
-              { "id": "int-2-1", "title": "Module 2.1 – ISL Manual Alphabet", "url": "https://www.youtube.com/embed/0emXzSDO61U?si=Ql1nYBtjs1r_hGWz" },
+              { "id": "int-2-1", "title": "Module 2.1 – Understanding the ISL manual alphabet", "url": "https://www.youtube.com/embed/0emXzSDO61U?si=Ql1nYBtjs1r_hGWz" },
               { "id": "int-2-2", "title": "Module 2.2 – Introducing oneself", "url": "https://www.youtube.com/embed/mc_NxVJlhi8?si=gfoOHbtWvDn0hGWP" },
               { "id": "int-2-3", "title": "Module 2.3 – Expressing Emotions", "url": "https://www.youtube.com/embed/N88aAdNtZu4?si=iIxwqPcIvZ166Q24" }
             ]
@@ -149,8 +149,8 @@
             "title": "Module 4: Everyday Objects & Concepts",
             "description": "Learn to describe objects and handle concepts like money, time, and quantities.",
             "lessons": [
-              { "id": "int-4-1", "title": "Module 4.1 – Describing Objects", "url": "https://www.youtube.com/embed/1-5lDI6Xwks?si=n_zeXF6U__NUU8Bo" },
-              { "id": "int-4-2", "title": "Module 4.2 – Numbers and Money", "url": "https://www.youtube.com/embed/1fGEDf7FSXY?si=Dlfo7eQ7f92GrpNx" },
+              { "id": "int-4-1", "title": "Module 4.1 – Colors, Shapes and Size", "url": "https://www.youtube.com/embed/1-5lDI6Xwks?si=n_zeXF6U__NUU8Bo" },
+              { "id": "int-4-2", "title": "Module 4.2 – Number concept and money", "url": "https://www.youtube.com/embed/1fGEDf7FSXY?si=Dlfo7eQ7f92GrpNx" },
               { "id": "int-4-3", "title": "Module 4.3 – Time and Calendar", "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm" }
             ]
           },
@@ -159,7 +159,7 @@
             "title": "Module 5: Sentence Construction",
             "description": "Learn the mechanics of forming sentences, questions, and negative statements in ISL.",
             "lessons": [
-              { "id": "int-5-1", "title": "Module 5.1 – Simple sentence/statement", "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm" },
+              { "id": "int-5-1", "title": "Module 5.1 – Making simple sentence/statement", "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm" },
               { "id": "int-5-2", "title": "Module 5.2 – Making simple questions", "url": "https://www.youtube.com/embed/s812LFXz31E?si=zEX4i4Xs3_C7PJsk" },
               { "id": "int-5-3", "title": "Module 5.3 – Simple negative sentences", "url": "https://www.youtube.com/embed/jOB1gKI9iJ8?si=fCZNSeqdoPap064e" }
             ]
@@ -175,68 +175,37 @@
         "modules": [
           {
             "id": "adv-mod-1",
-            "title": "Module 1: Professional Vocabulary",
-            "description": "Expand your vocabulary into specialized professional and technical signing.",
+            "title": "Module 1: Advanced Vocabulary",
+            "description": "Focusing on categorized signs for fruits, animals, and academic environments.",
             "lessons": [
-              { "id": "adv-1-1", "title": "Lesson 1.1: Technical Foundations", "url": "" },
-              { "id": "adv-1-2", "title": "Lesson 1.2: Industry Terminology", "url": "" },
-              { "id": "adv-1-3", "title": "Lesson 1.3: Abstract Concept Signs", "url": "" },
-              { "id": "adv-1-4", "title": "Lesson 1.4: Professional Jargon", "url": "" },
-              { "id": "adv-1-5", "title": "Lesson 1.5: Vocabulary Integration", "url": "" },
-              { "id": "adv-1-6", "title": "Lesson 1.6: Review & Assessment", "url": "" }
+              { "id": "adv-6-1", "title": "Module 6.1 – Fruits and vegetables", "url": "https://www.youtube.com/embed/srmpYnQ4DGM?si=CXHworEm09oc9zOf" },
+              { "id": "adv-6-2", "title": "Module 6.2 – Bird and Animals", "url": "https://www.youtube.com/embed/TUs4C5VTUxI?si=mtYsOxkYz5EOfJj4" },
+              { "id": "adv-6-3", "title": "Module 6.3 – School related terms", "url": "https://www.youtube.com/embed/-asOc3_nEzE?si=bA303w2xIEBHsVoK" }
             ]
           },
           {
             "id": "adv-mod-2",
             "title": "Module 2: Advanced ISL Grammar",
             "description": "Deep dive into the nuances of Indian Sign Language syntax and spatial grammar.",
-            "lessons": [
-              { "id": "adv-2-1", "title": "Lesson 2.1: Spatial References", "url": "" },
-              { "id": "adv-2-2", "title": "Lesson 2.2: Classifiers in Detail", "url": "" },
-              { "id": "adv-2-3", "title": "Lesson 2.3: Non-Manual Markers", "url": "" },
-              { "id": "adv-2-4", "title": "Lesson 2.4: Temporal Aspects", "url": "" },
-              { "id": "adv-2-5", "title": "Lesson 2.5: Complex Sentence Flow", "url": "" },
-              { "id": "adv-2-6", "title": "Lesson 2.6: Grammar Mastery", "url": "" }
-            ]
+            "lessons": []
           },
           {
             "id": "adv-mod-3",
             "title": "Module 3: Contextual Expressions",
             "description": "Learn to interpret and use signs that change meaning based on social and situational context.",
-            "lessons": [
-              { "id": "adv-3-1", "title": "Lesson 3.1: Situational Signing", "url": "" },
-              { "id": "adv-3-2", "title": "Lesson 3.2: Formal vs Informal", "url": "" },
-              { "id": "adv-3-3", "title": "Lesson 3.3: Emotional Nuance", "url": "" },
-              { "id": "adv-3-4", "title": "Lesson 3.4: Cultural Expressions", "url": "" },
-              { "id": "adv-3-5", "title": "Lesson 3.5: Contextual Shift Review", "url": "" },
-              { "id": "adv-3-6", "title": "Lesson 3.6: Expression Workshop", "url": "" }
-            ]
+            "lessons": []
           },
           {
             "id": "adv-mod-4",
             "title": "Module 4: Interpretation Techniques",
             "description": "Foundational strategies for simultaneous and consecutive sign language interpretation.",
-            "lessons": [
-              { "id": "adv-4-1", "title": "Lesson 4.1: Active Listening", "url": "" },
-              { "id": "adv-4-2", "title": "Lesson 4.2: Visual Mapping", "url": "" },
-              { "id": "adv-4-3", "title": "Lesson 4.3: Speed and Clarity", "url": "" },
-              { "id": "adv-4-4", "title": "Lesson 4.4: Error Correction", "url": "" },
-              { "id": "adv-4-5", "title": "Lesson 4.5: Live Practice", "url": "" },
-              { "id": "adv-4-6", "title": "Lesson 4.6: Interpretation Ethics", "url": "" }
-            ]
+            "lessons": []
           },
           {
             "id": "adv-mod-5",
             "title": "Module 5: Narrative & Fluency",
             "description": "Building high-speed fluency and mastery in long-form storytelling and abstract debates.",
-            "lessons": [
-              { "id": "adv-5-1", "title": "Lesson 5.1: Storytelling Basics", "url": "" },
-              { "id": "adv-5-2", "title": "Lesson 5.2: Character Placement", "url": "" },
-              { "id": "adv-5-3", "title": "Lesson 5.3: Abstract Argumentation", "url": "" },
-              { "id": "adv-5-4", "title": "Lesson 5.4: Debate & Discourse", "url": "" },
-              { "id": "adv-5-5", "title": "Lesson 5.5: Final Fluency Drill", "url": "" },
-              { "id": "adv-5-6", "title": "Lesson 5.6: Advance Batch Capstone", "url": "" }
-            ]
+            "lessons": []
           }
         ]
       },
