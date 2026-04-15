@@ -171,7 +171,74 @@
         "title": "Advance Batch",
         "subtitle": "Universal Certification - Level 3",
         "description": "Learn complex vocabulary, high-speed signing, and abstract conceptual communication.",
-        "subjects": ["Grammar", "Contextual Signs", "Rapid Response"]
+        "subjects": ["Grammar", "Contextual Signs", "Rapid Response"],
+        "modules": [
+          {
+            "id": "adv-mod-1",
+            "title": "Module 1: Professional Vocabulary",
+            "description": "Expand your vocabulary into specialized professional and technical signing.",
+            "lessons": [
+              { "id": "adv-1-1", "title": "Lesson 1.1: Technical Foundations", "url": "" },
+              { "id": "adv-1-2", "title": "Lesson 1.2: Industry Terminology", "url": "" },
+              { "id": "adv-1-3", "title": "Lesson 1.3: Abstract Concept Signs", "url": "" },
+              { "id": "adv-1-4", "title": "Lesson 1.4: Professional Jargon", "url": "" },
+              { "id": "adv-1-5", "title": "Lesson 1.5: Vocabulary Integration", "url": "" },
+              { "id": "adv-1-6", "title": "Lesson 1.6: Review & Assessment", "url": "" }
+            ]
+          },
+          {
+            "id": "adv-mod-2",
+            "title": "Module 2: Advanced ISL Grammar",
+            "description": "Deep dive into the nuances of Indian Sign Language syntax and spatial grammar.",
+            "lessons": [
+              { "id": "adv-2-1", "title": "Lesson 2.1: Spatial References", "url": "" },
+              { "id": "adv-2-2", "title": "Lesson 2.2: Classifiers in Detail", "url": "" },
+              { "id": "adv-2-3", "title": "Lesson 2.3: Non-Manual Markers", "url": "" },
+              { "id": "adv-2-4", "title": "Lesson 2.4: Temporal Aspects", "url": "" },
+              { "id": "adv-2-5", "title": "Lesson 2.5: Complex Sentence Flow", "url": "" },
+              { "id": "adv-2-6", "title": "Lesson 2.6: Grammar Mastery", "url": "" }
+            ]
+          },
+          {
+            "id": "adv-mod-3",
+            "title": "Module 3: Contextual Expressions",
+            "description": "Learn to interpret and use signs that change meaning based on social and situational context.",
+            "lessons": [
+              { "id": "adv-3-1", "title": "Lesson 3.1: Situational Signing", "url": "" },
+              { "id": "adv-3-2", "title": "Lesson 3.2: Formal vs Informal", "url": "" },
+              { "id": "adv-3-3", "title": "Lesson 3.3: Emotional Nuance", "url": "" },
+              { "id": "adv-3-4", "title": "Lesson 3.4: Cultural Expressions", "url": "" },
+              { "id": "adv-3-5", "title": "Lesson 3.5: Contextual Shift Review", "url": "" },
+              { "id": "adv-3-6", "title": "Lesson 3.6: Expression Workshop", "url": "" }
+            ]
+          },
+          {
+            "id": "adv-mod-4",
+            "title": "Module 4: Interpretation Techniques",
+            "description": "Foundational strategies for simultaneous and consecutive sign language interpretation.",
+            "lessons": [
+              { "id": "adv-4-1", "title": "Lesson 4.1: Active Listening", "url": "" },
+              { "id": "adv-4-2", "title": "Lesson 4.2: Visual Mapping", "url": "" },
+              { "id": "adv-4-3", "title": "Lesson 4.3: Speed and Clarity", "url": "" },
+              { "id": "adv-4-4", "title": "Lesson 4.4: Error Correction", "url": "" },
+              { "id": "adv-4-5", "title": "Lesson 4.5: Live Practice", "url": "" },
+              { "id": "adv-4-6", "title": "Lesson 4.6: Interpretation Ethics", "url": "" }
+            ]
+          },
+          {
+            "id": "adv-mod-5",
+            "title": "Module 5: Narrative & Fluency",
+            "description": "Building high-speed fluency and mastery in long-form storytelling and abstract debates.",
+            "lessons": [
+              { "id": "adv-5-1", "title": "Lesson 5.1: Storytelling Basics", "url": "" },
+              { "id": "adv-5-2", "title": "Lesson 5.2: Character Placement", "url": "" },
+              { "id": "adv-5-3", "title": "Lesson 5.3: Abstract Argumentation", "url": "" },
+              { "id": "adv-5-4", "title": "Lesson 5.4: Debate & Discourse", "url": "" },
+              { "id": "adv-5-5", "title": "Lesson 5.5: Final Fluency Drill", "url": "" },
+              { "id": "adv-5-6", "title": "Lesson 5.6: Advance Batch Capstone", "url": "" }
+            ]
+          }
+        ]
       },
       {
         "id": "professional",
