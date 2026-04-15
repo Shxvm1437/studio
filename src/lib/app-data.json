@@ -76,19 +76,47 @@
         "title": "Beginner Batch",
         "subtitle": "Universal Certification - Level 1",
         "description": "Master foundational building blocks of Indian Sign Language including introduction, alphabets, and basic vocabulary.",
-        "subjects": ["ISL Foundations", "Everyday Communication", "Certification"],
+        "subjects": [
+          "ISL Foundations",
+          "Everyday Communication",
+          "Certification"
+        ],
         "modules": [
           {
             "id": "beg-mod-1",
             "title": "Module 1: ISL Foundations",
             "description": "Core building blocks including introductions and the manual alphabet.",
             "lessons": [
-              { "id": "isl-1", "title": "1. ISL - Introduction", "url": "https://www.youtube.com/embed/JPV-vboWfhY?si=g6rRFOj8xrb3a9ji" },
-              { "id": "isl-2", "title": "2. ISL - Alphabet", "url": "https://www.youtube.com/embed/qcdivQfA41Y?si=b_polycTFlL5pkkK" },
-              { "id": "isl-3", "title": "3. ISL - Numbers - Learn with Pragya", "url": "https://www.youtube.com/embed/vnH2BmcSRMA?si=Agq4DSL6RUsUtnh-" },
-              { "id": "isl-4", "title": "4. ISL - Basic Words 1", "url": "https://www.youtube.com/embed/VtbYvVDItvg?si=Zl3JpSEraCnROnbk" },
-              { "id": "isl-5", "title": "5. ISL - Basic Words 2", "url": "https://www.youtube.com/embed/lffGJ29IhZQ?si=QdVKCy-I3HivKuu-" },
-              { "id": "isl-6", "title": "6. ISL - Basic Words 3", "url": "https://www.youtube.com/embed/bIkHfFlu4VU?si=gwSGeGqImYmKtxNQ" }
+              {
+                "id": "isl-1",
+                "title": "1. ISL - Introduction",
+                "url": "https://www.youtube.com/embed/JPV-vboWfhY?si=g6rRFOj8xrb3a9ji"
+              },
+              {
+                "id": "isl-2",
+                "title": "2. ISL - Alphabet",
+                "url": "https://www.youtube.com/embed/qcdivQfA41Y?si=b_polycTFlL5pkkK"
+              },
+              {
+                "id": "isl-3",
+                "title": "3. ISL - Numbers - Learn with Pragya",
+                "url": "https://www.youtube.com/embed/vnH2BmcSRMA?si=Agq4DSL6RUsUtnh-"
+              },
+              {
+                "id": "isl-4",
+                "title": "4. ISL - Basic Words 1",
+                "url": "https://www.youtube.com/embed/VtbYvVDItvg?si=Zl3JpSEraCnROnbk"
+              },
+              {
+                "id": "isl-5",
+                "title": "5. ISL - Basic Words 2",
+                "url": "https://www.youtube.com/embed/lffGJ29IhZQ?si=QdVKCy-I3HivKuu-"
+              },
+              {
+                "id": "isl-6",
+                "title": "6. ISL - Basic Words 3",
+                "url": "https://www.youtube.com/embed/bIkHfFlu4VU?si=gwSGeGqImYmKtxNQ"
+              }
             ]
           },
           {
@@ -96,12 +124,36 @@
             "title": "Module 2: Everyday Communication",
             "description": "Expand skills with signs for colors, family, and standard time references.",
             "lessons": [
-              { "id": "isl-7", "title": "7. ISL - Colours", "url": "https://www.youtube.com/embed/qtrBGmioR2Q?si=llXd2qYggiDpIOMl" },
-              { "id": "isl-8", "title": "8. ISL - Relations", "url": "https://www.youtube.com/embed/drs0_jcKr5w?si=DLJLFgqk6-v8z_qa" },
-              { "id": "isl-9", "title": "9. ISL - Days of the week", "url": "https://www.youtube.com/embed/XPRtZQSKL-4?si=V9QJvFfBrmTf_vtR" },
-              { "id": "isl-10", "title": "10. ISL - Months", "url": "https://www.youtube.com/embed/x58C6-ZtW_8?si=IrsLYzFuFvj9KuBJ" },
-              { "id": "isl-11", "title": "11. ISL - Standard Signs", "url": "https://www.youtube.com/embed/-Eh3ktA52jw?si=C6xkG-3GtDX9jIQD" },
-              { "id": "isl-12", "title": "12. ISL - Courses in ISL", "url": "https://www.youtube.com/embed/ZE7EFgd0IWs?si=-iZLE4lA2SOP7xAo" }
+              {
+                "id": "isl-7",
+                "title": "7. ISL - Colours",
+                "url": "https://www.youtube.com/embed/qtrBGmioR2Q?si=llXd2qYggiDpIOMl"
+              },
+              {
+                "id": "isl-8",
+                "title": "8. ISL - Relations",
+                "url": "https://www.youtube.com/embed/drs0_jcKr5w?si=DLJLFgqk6-v8z_qa"
+              },
+              {
+                "id": "isl-9",
+                "title": "9. ISL - Days of the week",
+                "url": "https://www.youtube.com/embed/XPRtZQSKL-4?si=V9QJvFfBrmTf_vtR"
+              },
+              {
+                "id": "isl-10",
+                "title": "10. ISL - Months",
+                "url": "https://www.youtube.com/embed/x58C6-ZtW_8?si=IrsLYzFuFvj9KuBJ"
+              },
+              {
+                "id": "isl-11",
+                "title": "11. ISL - Standard Signs",
+                "url": "https://www.youtube.com/embed/-Eh3ktA52jw?si=C6xkG-3GtDX9jIQD"
+              },
+              {
+                "id": "isl-12",
+                "title": "12. ISL - Courses in ISL",
+                "url": "https://www.youtube.com/embed/ZE7EFgd0IWs?si=-iZLE4lA2SOP7xAo"
+              }
             ]
           }
         ]
@@ -111,17 +163,37 @@
         "title": "Intermediate Batch",
         "subtitle": "Universal Certification - Level 2",
         "description": "Build conversational fluency and sentence structure for nuanced daily interactions.",
-        "subjects": ["Conversations", "Sentences", "Expressions"],
+        "subjects": [
+          "Conversations",
+          "Sentences",
+          "Expressions"
+        ],
         "modules": [
           {
             "id": "int-mod-1",
             "title": "Module 1: Conversational Foundations",
             "description": "Transition from basic words to fluid conversational phrases and etiquette.",
             "lessons": [
-              { "id": "int-1-0", "title": "1.0 Guideline", "url": "https://www.youtube.com/embed/5PF6JXzYyUI?si=geShNsSa9LIVSvSI" },
-              { "id": "int-1-1", "title": "Module 1.1 – Manners and etiquettes", "url": "https://www.youtube.com/embed/n42ohSmbAFI?si=qzR-TbxuC5OaLDdd" },
-              { "id": "int-1-2", "title": "Module 1.2 – Greeting and salutations", "url": "https://www.youtube.com/embed/5vHmvYA8Z6Q?si=_MiD6fFjvvrmneu-" },
-              { "id": "int-1-3", "title": "Module 1.3 – Some polite useful phrases", "url": "https://www.youtube.com/embed/neE5Fg4FVtA?si=eCvnF78n_rZbMJNZ" }
+              {
+                "id": "int-1-0",
+                "title": "1.0 Guideline",
+                "url": "https://www.youtube.com/embed/5PF6JXzYyUI?si=geShNsSa9LIVSvSI"
+              },
+              {
+                "id": "int-1-1",
+                "title": "Module 1.1 – Manners and etiquettes",
+                "url": "https://www.youtube.com/embed/n42ohSmbAFI?si=qzR-TbxuC5OaLDdd"
+              },
+              {
+                "id": "int-1-2",
+                "title": "Module 1.2 – Greeting and salutations",
+                "url": "https://www.youtube.com/embed/5vHmvYA8Z6Q?si=_MiD6fFjvvrmneu-"
+              },
+              {
+                "id": "int-1-3",
+                "title": "Module 1.3 – Some polite useful phrases",
+                "url": "https://www.youtube.com/embed/neE5Fg4FVtA?si=eCvnF78n_rZbMJNZ"
+              }
             ]
           },
           {
@@ -129,9 +201,21 @@
             "title": "Module 2: Self & Expressions",
             "description": "Learn to introduce yourself professionally and express complex emotions.",
             "lessons": [
-              { "id": "int-2-1", "title": "Module 2.1 – Understanding the ISL manual alphabet", "url": "https://www.youtube.com/embed/0emXzSDO61U?si=Ql1nYBtjs1r_hGWz" },
-              { "id": "int-2-2", "title": "Module 2.2 – Introducing oneself", "url": "https://www.youtube.com/embed/mc_NxVJlhi8?si=gfoOHbtWvDn0hGWP" },
-              { "id": "int-2-3", "title": "Module 2.3 – Expressing Emotions", "url": "https://www.youtube.com/embed/N88aAdNtZu4?si=iIxwqPcIvZ166Q24" }
+              {
+                "id": "int-2-1",
+                "title": "Module 2.1 – Understanding the ISL manual alphabet",
+                "url": "https://www.youtube.com/embed/0emXzSDO61U?si=Ql1nYBtjs1r_hGWz"
+              },
+              {
+                "id": "int-2-2",
+                "title": "Module 2.2 – Introducing oneself",
+                "url": "https://www.youtube.com/embed/mc_NxVJlhi8?si=gfoOHbtWvDn0hGWP"
+              },
+              {
+                "id": "int-2-3",
+                "title": "Module 2.3 – Expressing Emotions",
+                "url": "https://www.youtube.com/embed/N88aAdNtZu4?si=iIxwqPcIvZ166Q24"
+              }
             ]
           },
           {
@@ -139,9 +223,21 @@
             "title": "Module 3: People and Relations",
             "description": "Master signs for different relationships, food items, and social hierarchies.",
             "lessons": [
-              { "id": "int-3-1", "title": "Module 3.1 – People and relations", "url": "https://www.youtube.com/embed/pBTPi7fG0Gs?si=UIFpvJkQXiVQujIC" },
-              { "id": "int-3-2", "title": "Module 3.2 – Food items", "url": "https://www.youtube.com/embed/TFLz5Antqq4?si=o16EqVNm-Zj3U3Mo" },
-              { "id": "int-3-3", "title": "Module 3.3 – Daily routine", "url": "https://www.youtube.com/embed/RdAUR8z2mmM?si=dIWkG_aE1NLe283P" }
+              {
+                "id": "int-3-1",
+                "title": "Module 3.1 – People and relations",
+                "url": "https://www.youtube.com/embed/pBTPi7fG0Gs?si=UIFpvJkQXiVQujIC"
+              },
+              {
+                "id": "int-3-2",
+                "title": "Module 3.2 – Food items",
+                "url": "https://www.youtube.com/embed/TFLz5Antqq4?si=o16EqVNm-Zj3U3Mo"
+              },
+              {
+                "id": "int-3-3",
+                "title": "Module 3.3 – Daily routine",
+                "url": "https://www.youtube.com/embed/RdAUR8z2mmM?si=dIWkG_aE1NLe283P"
+              }
             ]
           },
           {
@@ -149,9 +245,21 @@
             "title": "Module 4: Everyday Objects & Concepts",
             "description": "Learn to describe objects and handle concepts like money, time, and quantities.",
             "lessons": [
-              { "id": "int-4-1", "title": "Module 4.1 – Colors, Shapes and Size", "url": "https://www.youtube.com/embed/1-5lDI6Xwks?si=n_zeXF6U__NUU8Bo" },
-              { "id": "int-4-2", "title": "Module 4.2 – Number concept and money", "url": "https://www.youtube.com/embed/1fGEDf7FSXY?si=Dlfo7eQ7f92GrpNx" },
-              { "id": "int-4-3", "title": "Module 4.3 – Time and Calendar", "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm" }
+              {
+                "id": "int-4-1",
+                "title": "Module 4.1 – Colors, Shapes and Size",
+                "url": "https://www.youtube.com/embed/1-5lDI6Xwks?si=n_zeXF6U__NUU8Bo"
+              },
+              {
+                "id": "int-4-2",
+                "title": "Module 4.2 – Number concept and money",
+                "url": "https://www.youtube.com/embed/1fGEDf7FSXY?si=Dlfo7eQ7f92GrpNx"
+              },
+              {
+                "id": "int-4-3",
+                "title": "Module 4.3 – Time and Calendar",
+                "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm"
+              }
             ]
           },
           {
@@ -159,9 +267,21 @@
             "title": "Module 5: Sentence Construction",
             "description": "Learn the mechanics of forming sentences, questions, and negative statements in ISL.",
             "lessons": [
-              { "id": "int-5-1", "title": "Module 5.1 – Making simple sentence/statement", "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm" },
-              { "id": "int-5-2", "title": "Module 5.2 – Making simple questions", "url": "https://www.youtube.com/embed/s812LFXz31E?si=zEX4i4Xs3_C7PJsk" },
-              { "id": "int-5-3", "title": "Module 5.3 – Simple negative sentences", "url": "https://www.youtube.com/embed/jOB1gKI9iJ8?si=fCZNSeqdoPap064e" }
+              {
+                "id": "int-5-1",
+                "title": "Module 5.1 – Making simple sentence/statement",
+                "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm"
+              },
+              {
+                "id": "int-5-2",
+                "title": "Module 5.2 – Making simple questions",
+                "url": "https://www.youtube.com/embed/s812LFXz31E?si=zEX4i4Xs3_C7PJsk"
+              },
+              {
+                "id": "int-5-3",
+                "title": "Module 5.3 – Simple negative sentences",
+                "url": "https://www.youtube.com/embed/jOB1gKI9iJ8?si=fCZNSeqdoPap064e"
+              }
             ]
           }
         ]
@@ -171,23 +291,55 @@
         "title": "Advance Batch",
         "subtitle": "Universal Certification - Level 3",
         "description": "Learn complex vocabulary, high-speed signing, and abstract conceptual communication.",
-        "subjects": ["Grammar", "Contextual Signs", "Rapid Response"],
+        "subjects": [
+          "Grammar",
+          "Contextual Signs",
+          "Rapid Response"
+        ],
         "modules": [
           {
             "id": "adv-mod-1",
             "title": "Module 1: Advanced Vocabulary",
             "description": "Focusing on categorized signs for fruits, animals, and academic environments.",
             "lessons": [
-              { "id": "adv-6-1", "title": "Module 6.1 – Fruits and vegetables", "url": "https://www.youtube.com/embed/srmpYnQ4DGM?si=CXHworEm09oc9zOf" },
-              { "id": "adv-6-2", "title": "Module 6.2 – Bird and Animals", "url": "https://www.youtube.com/embed/TUs4C5VTUxI?si=mtYsOxkYz5EOfJj4" },
-              { "id": "adv-6-3", "title": "Module 6.3 – School related terms", "url": "https://www.youtube.com/embed/-asOc3_nEzE?si=bA303w2xIEBHsVoK" }
+              {
+                "id": "adv-6-1",
+                "title": "Module 6.1 – Fruits and vegetables",
+                "url": "https://www.youtube.com/embed/srmpYnQ4DGM?si=CXHworEm09oc9zOf"
+              },
+              {
+                "id": "adv-6-2",
+                "title": "Module 6.2 – Bird and Animals",
+                "url": "https://www.youtube.com/embed/TUs4C5VTUxI?si=mtYsOxkYz5EOfJj4"
+              },
+              {
+                "id": "adv-6-3",
+                "title": "Module 6.3 – School related terms",
+                "url": "https://www.youtube.com/embed/-asOc3_nEzE?si=bA303w2xIEBHsVoK"
+              }
             ]
           },
           {
             "id": "adv-mod-2",
-            "title": "Module 2: Advanced ISL Grammar",
-            "description": "Deep dive into the nuances of Indian Sign Language syntax and spatial grammar.",
-            "lessons": []
+            "title": "Module 2: Health, Jobs & Transport",
+            "description": "Focused signs for medical conditions, various professional roles, and means of travel.",
+            "lessons": [
+              {
+                "id": "adv-7-1",
+                "title": "Module 7.1 – Health and name of diseases",
+                "url": "https://www.youtube.com/embed/dMq2-nhVE6A?si=d7q97T8q4XS5J703"
+              },
+              {
+                "id": "adv-7-2",
+                "title": "Module 7.2 – Job and Professions",
+                "url": "https://www.youtube.com/embed/higjcR7-1dg?si=sL2DHIomFSK9lY-I"
+              },
+              {
+                "id": "adv-7-3",
+                "title": "Module 7.3 – Means of Transportation",
+                "url": "https://www.youtube.com/embed/PVUqiQcTjTw?si=X50B4ADWn21njXu7"
+              }
+            ]
           },
           {
             "id": "adv-mod-3",
@@ -214,15 +366,44 @@
         "title": "Professional Batch",
         "subtitle": "Expert Interpretation",
         "description": "Technical signing for legal, medical, and educational interpretation fields.",
-        "subjects": ["Interpretation", "Technical Terminology", "Ethics"]
+        "subjects": [
+          "Interpretation",
+          "Technical Terminology",
+          "Ethics"
+        ]
       }
     ],
-    "testTypes": ["Unit Test", "Assessment", "Final Exam"]
+    "testTypes": [
+      "Unit Test",
+      "Assessment",
+      "Final Exam"
+    ]
   },
   "testHistory": [
-    { "id": "1", "testTitle": "Beginner Vocabulary", "level": "Beginner Batch", "subject": "Vocabulary", "date": "2024-07-15", "score": 85 },
-    { "id": "2", "testTitle": "Intermediate Grammar", "level": "Intermediate Batch", "subject": "Grammar", "date": "2024-07-12", "score": 72 },
-    { "id": "3", "testTitle": "Professional Ethics", "level": "Professional Batch", "subject": "Ethics", "date": "2024-07-10", "score": 91 }
+    {
+      "id": "1",
+      "testTitle": "Beginner Vocabulary",
+      "level": "Beginner Batch",
+      "subject": "Vocabulary",
+      "date": "2024-07-15",
+      "score": 85
+    },
+    {
+      "id": "2",
+      "testTitle": "Intermediate Grammar",
+      "level": "Intermediate Batch",
+      "subject": "Grammar",
+      "date": "2024-07-12",
+      "score": 72
+    },
+    {
+      "id": "3",
+      "testTitle": "Professional Ethics",
+      "level": "Professional Batch",
+      "subject": "Ethics",
+      "date": "2024-07-10",
+      "score": 91
+    }
   ],
   "materials": [
     {
@@ -263,8 +444,8 @@
   ],
   "faqs": [
     {
-        "question": "What is SAMVEDNA?",
-        "answer": "SAMVEDNA is an AI-powered platform for real-time sign language translation, learning, and communication."
+      "question": "What is SAMVEDNA?",
+      "answer": "SAMVEDNA is an AI-powered platform for real-time sign language translation, learning, and communication."
     }
   ]
 }
