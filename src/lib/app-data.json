@@ -365,9 +365,25 @@
           },
           {
             "id": "adv-mod-4",
-            "title": "Module 4: Interpretation Techniques",
-            "description": "Foundational strategies for simultaneous and consecutive sign language interpretation.",
-            "lessons": []
+            "title": "Module 4: Games, Weather & Actions",
+            "description": "Learn signs for sports, weather conditions, and common action verbs.",
+            "lessons": [
+              {
+                "id": "adv-9-1",
+                "title": "Module 9.1 – Games and Sports",
+                "url": "https://www.youtube.com/embed/Ua_VvaTpcCg?si=WXCUqK6XIv0pogux"
+              },
+              {
+                "id": "adv-9-2",
+                "title": "Module 9.2 – Weather and climate",
+                "url": "https://www.youtube.com/embed/SffwKp1cPUQ?si=EUvjBfnRvQnKw7wy"
+              },
+              {
+                "id": "adv-9-3",
+                "title": "Module 9.3 – Action words",
+                "url": "https://www.youtube.com/embed/AtCr2PYk5fQ?si=HtPyWsLa_OYrbiF_"
+              }
+            ]
           },
           {
             "id": "adv-mod-5",
