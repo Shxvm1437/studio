@@ -120,7 +120,7 @@
             "lessons": [
               { "id": "int-1-0", "title": "1.0 Guideline", "url": "https://www.youtube.com/embed/5PF6JXzYyUI?si=geShNsSa9LIVSvSI" },
               { "id": "int-1-1", "title": "Module 1.1 – Manners and etiquettes", "url": "https://www.youtube.com/embed/n42ohSmbAFI?si=qzR-TbxuC5OaLDdd" },
-              { "id": "int-1-2", "title": "Module 1.2 – Greeting and salutations in ISL", "url": "https://www.youtube.com/embed/5vHmvYA8Z6Q?si=_MiD6fFjvvrmneu-" },
+              { "id": "int-1-2", "title": "Module 1.2 – Greeting and salutations", "url": "https://www.youtube.com/embed/5vHmvYA8Z6Q?si=_MiD6fFjvvrmneu-" },
               { "id": "int-1-3", "title": "Module 1.3 – Some polite useful phrases", "url": "https://www.youtube.com/embed/neE5Fg4FVtA?si=eCvnF78n_rZbMJNZ" }
             ]
           },
@@ -129,19 +129,19 @@
             "title": "Module 2: Self & Expressions",
             "description": "Learn to introduce yourself professionally and express complex emotions.",
             "lessons": [
-              { "id": "int-2-1", "title": "Module 2.1 – Understanding the ISL manual alphabet", "url": "https://www.youtube.com/embed/0emXzSDO61U?si=Ql1nYBtjs1r_hGWz" },
-              { "id": "int-2-2", "title": "Module 2.2 – Introducing oneself (name, work, place, etc.)", "url": "https://www.youtube.com/embed/mc_NxVJlhi8?si=gfoOHbtWvDn0hGWP" },
-              { "id": "int-2-3", "title": "Module 2.3 – Expressing likes and dislikes, feelings and emotions", "url": "https://www.youtube.com/embed/N88aAdNtZu4?si=iIxwqPcIvZ166Q24" }
+              { "id": "int-2-1", "title": "Module 2.1 – ISL Manual Alphabet", "url": "https://www.youtube.com/embed/0emXzSDO61U?si=Ql1nYBtjs1r_hGWz" },
+              { "id": "int-2-2", "title": "Module 2.2 – Introducing oneself", "url": "https://www.youtube.com/embed/mc_NxVJlhi8?si=gfoOHbtWvDn0hGWP" },
+              { "id": "int-2-3", "title": "Module 2.3 – Expressing Emotions", "url": "https://www.youtube.com/embed/N88aAdNtZu4?si=iIxwqPcIvZ166Q24" }
             ]
           },
           {
             "id": "int-mod-3",
             "title": "Module 3: People and Relations",
-            "description": "Master signs for different relationships, family members, and social hierarchies.",
+            "description": "Master signs for different relationships, food items, and social hierarchies.",
             "lessons": [
               { "id": "int-3-1", "title": "Module 3.1 – People and relations", "url": "https://www.youtube.com/embed/pBTPi7fG0Gs?si=UIFpvJkQXiVQujIC" },
               { "id": "int-3-2", "title": "Module 3.2 – Food items", "url": "https://www.youtube.com/embed/TFLz5Antqq4?si=o16EqVNm-Zj3U3Mo" },
-              { "id": "int-3-3", "title": "Module 3.3 – Daily routine and everyday items", "url": "https://www.youtube.com/embed/RdAUR8z2mmM?si=dIWkG_aE1NLe283P" }
+              { "id": "int-3-3", "title": "Module 3.3 – Daily routine", "url": "https://www.youtube.com/embed/RdAUR8z2mmM?si=dIWkG_aE1NLe283P" }
             ]
           },
           {
@@ -149,16 +149,20 @@
             "title": "Module 4: Everyday Objects & Concepts",
             "description": "Learn to describe objects and handle concepts like money, time, and quantities.",
             "lessons": [
-              { "id": "int-4-1", "title": "Module 4.1 – Describing colors, shapes and size of objects", "url": "https://www.youtube.com/embed/1-5lDI6Xwks?si=n_zeXF6U__NUU8Bo" },
-              { "id": "int-4-2", "title": "Module 4.2 – Number concept and money", "url": "https://www.youtube.com/embed/1fGEDf7FSXY?si=Dlfo7eQ7f92GrpNx" },
-              { "id": "int-4-3", "title": "Module 4.3 – Time and Calendar items", "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm" }
+              { "id": "int-4-1", "title": "Module 4.1 – Describing Objects", "url": "https://www.youtube.com/embed/1-5lDI6Xwks?si=n_zeXF6U__NUU8Bo" },
+              { "id": "int-4-2", "title": "Module 4.2 – Numbers and Money", "url": "https://www.youtube.com/embed/1fGEDf7FSXY?si=Dlfo7eQ7f92GrpNx" },
+              { "id": "int-4-3", "title": "Module 4.3 – Time and Calendar", "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm" }
             ]
           },
           {
             "id": "int-mod-5",
-            "title": "Module 5: Certification Prep",
-            "description": "Final review and preparation for the Intermediate universal assessment.",
-            "lessons": []
+            "title": "Module 5: Sentence Construction",
+            "description": "Learn the mechanics of forming sentences, questions, and negative statements in ISL.",
+            "lessons": [
+              { "id": "int-5-1", "title": "Module 5.1 – Simple sentence/statement", "url": "https://www.youtube.com/embed/MCFEXhMbkxU?si=J6Tbqa8ZdxW3fsKm" },
+              { "id": "int-5-2", "title": "Module 5.2 – Making simple questions", "url": "https://www.youtube.com/embed/s812LFXz31E?si=zEX4i4Xs3_C7PJsk" },
+              { "id": "int-5-3", "title": "Module 5.3 – Simple negative sentences", "url": "https://www.youtube.com/embed/jOB1gKI9iJ8?si=fCZNSeqdoPap064e" }
+            ]
           }
         ]
       },
