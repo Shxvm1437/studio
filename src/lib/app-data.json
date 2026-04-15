@@ -343,9 +343,25 @@
           },
           {
             "id": "adv-mod-3",
-            "title": "Module 3: Contextual Expressions",
-            "description": "Learn to interpret and use signs that change meaning based on social and situational context.",
-            "lessons": []
+            "title": "Module 3: Festivals & Geography",
+            "description": "Learn signs for Indian festivals, famous landmarks, and the states of India.",
+            "lessons": [
+              {
+                "id": "adv-8-1",
+                "title": "Module 8.1 – Festivals and Celebrations",
+                "url": "https://www.youtube.com/embed/SzkdC5-KUtc?si=HGe56aC_BlUzQvFf"
+              },
+              {
+                "id": "adv-8-2",
+                "title": "Module 8.2 – Famous place and language",
+                "url": "https://www.youtube.com/embed/UsgXG15T35k?si=2TNcscTl0Dvb6npn"
+              },
+              {
+                "id": "adv-8-3",
+                "title": "Module 8.3 – Country and states of India",
+                "url": "https://www.youtube.com/embed/A-glx15JuWE?si=S1HyOgKPsNkZvcWB"
+              }
+            ]
           },
           {
             "id": "adv-mod-4",
