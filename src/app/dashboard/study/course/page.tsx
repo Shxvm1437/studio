@@ -113,7 +113,7 @@ export default function CoursePage() {
         <div className="grid gap-6 lg:grid-cols-4">
           <div className="lg:col-span-3 space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
-              {selectedCourse.modules ? (
+              {selectedCourse.modules && selectedCourse.modules.length > 0 ? (
                 selectedCourse.modules.map((module, mIndex) => (
                   <Card 
                     key={module.id} 
@@ -187,28 +187,34 @@ export default function CoursePage() {
           <DialogContent className="sm:max-w-2xl max-h-[85vh] flex flex-col p-0 overflow-hidden">
             <DialogHeader className="p-6 border-b bg-muted/30">
               <DialogTitle className="text-2xl font-headline">{activeModule?.title}</DialogTitle>
-              <CardDescription>{activeModule?.description}</CardDescription>
+              <p className="text-sm text-muted-foreground">{activeModule?.description}</p>
             </DialogHeader>
             <ScrollArea className="flex-1 p-6">
               <div className="space-y-3 pr-4">
-                {activeModule?.lessons.map((lesson) => (
-                  <div 
-                    key={lesson.id} 
-                    className="flex items-center justify-between p-4 rounded-xl border-2 bg-card hover:bg-accent transition-all cursor-pointer group"
-                    onClick={() => setActiveVideo(lesson)}
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
-                        <PlayCircle className="w-5 h-5 text-primary group-hover:text-white" />
+                {activeModule?.lessons && activeModule.lessons.length > 0 ? (
+                  activeModule.lessons.map((lesson) => (
+                    <div 
+                      key={lesson.id} 
+                      className="flex items-center justify-between p-4 rounded-xl border-2 bg-card hover:bg-accent transition-all cursor-pointer group"
+                      onClick={() => setActiveVideo(lesson)}
+                    >
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
+                          <PlayCircle className="w-5 h-5 text-primary group-hover:text-white" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-bold group-hover:text-primary transition-colors">{lesson.title}</p>
+                          <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Tutorial • ISL Official</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-sm font-bold group-hover:text-primary transition-colors">{lesson.title}</p>
-                        <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Video Tutorial • ISL Official</p>
-                      </div>
+                      <Badge variant="outline" className="text-[9px] border-primary/20 text-primary uppercase font-bold">Watch Now</Badge>
                     </div>
-                    <Badge variant="outline" className="text-[9px] border-primary/20 text-primary uppercase font-bold">Watch Now</Badge>
+                  ))
+                ) : (
+                  <div className="text-center py-10 opacity-50">
+                    <p className="text-sm italic">Lessons are coming soon.</p>
                   </div>
-                ))}
+                )}
               </div>
             </ScrollArea>
           </DialogContent>
@@ -217,7 +223,7 @@ export default function CoursePage() {
         {/* Video Player Dialog */}
         <Dialog open={!!activeVideo} onOpenChange={() => setActiveVideo(null)}>
           <DialogContent className="sm:max-w-4xl p-0 overflow-hidden bg-black border-none shadow-2xl">
-            <DialogHeader className="p-4 bg-background border-b sr-only">
+            <DialogHeader className="sr-only">
               <DialogTitle>{activeVideo?.title}</DialogTitle>
             </DialogHeader>
             <div className="aspect-video w-full bg-black">
