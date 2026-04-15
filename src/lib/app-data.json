@@ -136,9 +136,13 @@
           },
           {
             "id": "int-mod-3",
-            "title": "Module 3: Social Interactions",
-            "description": "Communicate effectively in various social and community environments.",
-            "lessons": []
+            "title": "Module 3: People and Relations",
+            "description": "Master signs for different relationships, family members, and social hierarchies.",
+            "lessons": [
+              { "id": "int-3-1", "title": "Module 3.1 – People and relations", "url": "https://www.youtube.com/embed/pBTPi7fG0Gs?si=UIFpvJkQXiVQujIC" },
+              { "id": "int-3-2", "title": "Module 3.2 – Food items", "url": "https://www.youtube.com/embed/TFLz5Antqq4?si=o16EqVNm-Zj3U3Mo" },
+              { "id": "int-3-3", "title": "Module 3.3 – Daily routine and everyday items", "url": "https://www.youtube.com/embed/RdAUR8z2mmM?si=dIWkG_aE1NLe283P" }
+            ]
           },
           {
             "id": "int-mod-4",
