@@ -68,6 +68,33 @@
           "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776190106/family_member_tpyezj.mp4"
         }
       ]
+    },
+    {
+      "category": "Everyday Life",
+      "progress": 0,
+      "lessons": [
+        {
+          "id": "everyday-1",
+          "title": "Food and drink",
+          "progress": 0,
+          "imageId": "learn-phrases",
+          "description": "Learn the signs for common food items and beverages."
+        },
+        {
+          "id": "everyday-2",
+          "title": "Around the house",
+          "progress": 0,
+          "imageId": "learn-phrases",
+          "description": "Master signs for household objects and rooms."
+        },
+        {
+          "id": "everyday-3",
+          "title": "Daily activities",
+          "progress": 0,
+          "imageId": "learn-phrases",
+          "description": "Learn to sign your daily routines and common chores."
+        }
+      ]
     }
   ],
   "study": {
