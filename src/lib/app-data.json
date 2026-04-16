@@ -78,21 +78,24 @@
           "title": "Food and drink",
           "progress": 0,
           "imageId": "learn-phrases",
-          "description": "Learn the signs for common food items and beverages."
+          "description": "Learn the signs for common food items and beverages.",
+          "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776329431/YTDown.com_Shorts_SIGN-LANGUAGE-Cook-Eat-Drink-Go-Study-si_Media_VdEVHvzaruM_001_720p_mxz2j0.mp4"
         },
         {
           "id": "everyday-2",
           "title": "Around the house",
           "progress": 0,
           "imageId": "learn-phrases",
-          "description": "Master signs for household objects and rooms."
+          "description": "Master signs for household objects and rooms.",
+          "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776329442/YTDown.com_Shorts_10-Home-Signs-in-ASL_Media_ZOjyrEgHJl4_002_720p_qj9w9n.mp4"
         },
         {
           "id": "everyday-3",
           "title": "Daily activities",
           "progress": 0,
           "imageId": "learn-phrases",
-          "description": "Learn to sign your daily routines and common chores."
+          "description": "Learn to sign your daily routines and common chores.",
+          "videoUrl": "https://res.cloudinary.com/dccckximg/video/upload/v1776329442/YTDown.com_Shorts_Daily-Routines-in-American-Sign-Language_Media_clOgDGFEVAU_001_480p_ywgfbk.mp4"
         }
       ]
     }
