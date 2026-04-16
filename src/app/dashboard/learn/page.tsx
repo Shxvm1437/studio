@@ -130,7 +130,7 @@ export default function LearnPage() {
     setVideoUrl(null);
     startTranslation(async () => {
       try {
-        // Check if the lesson has a pre-defined video URL (like Cloudinary)
+        // Check if the lesson has a pre-defined video URL (like Cloudinary or YouTube)
         if (selectedLesson.videoUrl) {
           setVideoUrl(selectedLesson.videoUrl);
         } else {
@@ -264,7 +264,16 @@ export default function LearnPage() {
                                 <p>{translatedContent.loading}</p>
                             </div>
                         ) : videoUrl ? (
-                            <video src={videoUrl} className="w-full h-full object-contain" controls autoPlay loop />
+                            videoUrl.includes('embed') || videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be') ? (
+                              <iframe 
+                                src={videoUrl} 
+                                className="w-full h-full border-none" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowFullScreen
+                              />
+                            ) : (
+                              <video src={videoUrl} className="w-full h-full object-contain" controls autoPlay loop />
+                            )
                         ) : selectedLessonImage && (
                             <Image
                                 src={selectedLessonImage.imageUrl}

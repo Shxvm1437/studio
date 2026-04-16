@@ -34,7 +34,8 @@
           "title": "Colors",
           "progress": 0,
           "imageId": "learn-phrases",
-          "description": "Learn the signs for primary colors."
+          "description": "Learn the signs for primary colors.",
+          "videoUrl": "https://player.cloudinary.com/embed/?cloud_name=dccckximg&public_id=color_ahbof5"
         }
       ]
     },
